@@ -1,5 +1,5 @@
 import { Component } from "@angular/core";
-import { RouterLink } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 
 @Component({
   standalone: true,
@@ -91,8 +91,14 @@ import { RouterLink } from "@angular/router";
         We may update this policy from time to time. Updates will be posted on
         this page with a revised “Last updated” date.
       </p>
-      <a routerLink="/">Back to Home</a>
+      <a (click)="goBack()" class="cursor-pointer">Back</a>
     </div>
   `,
 })
-export class PrivacyPolicy {}
+export class PrivacyPolicy {
+  constructor(private router: Router) {}
+
+  goBack() {
+    history.back();
+  }
+}
