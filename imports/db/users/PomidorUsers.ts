@@ -3,7 +3,7 @@ import type { PomidorUser } from "../../data/users/PomidorUser";
 import { Meteor } from "meteor/meteor";
 
 export const pomidorUsers =
-  Meteor.users as any as Mongo.Collection<PomidorUser>;
+  Meteor.users as any as Mongo.Collection<PomidorUser>; //TODO this is a POJO, not a class object
 
 export function getPomidorUser(): PomidorUser | null {
   return (Meteor.user?.() as PomidorUser | null | undefined) ?? null;

@@ -231,9 +231,6 @@ export class UsersEditor implements OnInit, OnDestroy {
 
       const pojos = pomidorUsers.find({}).fetch() as unknown as ServerPojo[];
       if (!ready) return;
-      console.log(
-        `debug: usersEditor tracker: length of pojos = ${pojos.length}, ready: ${ready}`,
-      );
       const users = pojos.map((pojo) =>
         PoolFactory.instance.getPool(PomidorUser).createOrUpdate(pojo),
       );

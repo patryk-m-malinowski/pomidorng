@@ -35,11 +35,12 @@ export class PomidorUser extends MsoObject {
     username: string;
     password: string;
   }): Promise<void> {
+    let id = await Accounts.createUserAsync({ username, password });
+
     //Meteor sets the createdAt when calling Accounts.createUserAsync
     //However, we still have to set it here so we don't get an exception that it is not defined
     //When we call copyInitValues
     this.createdAt = new Date();
-    let id = await Accounts.createUserAsync({ username, password });
     //Later, we will register the user in our MsoObject system as well
     //but this is not needed right now
     try {
@@ -57,10 +58,10 @@ export class PomidorUser extends MsoObject {
       await pomidorUsers.updateAsync(id, {
         $set: updates,
       });
-      this.registered = true;
     } catch (e) {
       // If there is an error, we should remove the user from Accounts to avoid partially-created accounts
       await Meteor.users.removeAsync(id);
+      this._id = null;
       throw e;
     } finally {
       this.registering = false;

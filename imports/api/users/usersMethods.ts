@@ -109,7 +109,7 @@ Meteor.methods({
         }
         throw e;
       }
-      return { userId: user._id };
+      return { userId: user._id ?? undefined };
     }
 
     //Ensure this is mutexed per IP so we can reliably stop abuse of the registration system.

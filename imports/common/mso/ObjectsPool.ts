@@ -77,7 +77,7 @@ export default class ObjectsPool<T extends MsoObject> {
    * @returns
    */
   addObject(obj: T) {
-    if (obj._id === undefined) {
+    if (!obj._id) {
       throw new Error("Cannot add object without _id to the pool.");
     }
     if (this.getById(obj._id)) {
@@ -93,7 +93,7 @@ export default class ObjectsPool<T extends MsoObject> {
    * @param obj
    */
   removeObject(obj: T) {
-    if (obj._id === undefined) {
+    if (!obj._id) {
       throw new Error("Cannot remove object without _id from the pool.");
     }
     delete this.itemsById[obj._id];

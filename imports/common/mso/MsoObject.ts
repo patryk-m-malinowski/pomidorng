@@ -3,6 +3,7 @@ import { signal, type WritableSignal } from "@angular/core";
 import { ServerPojo } from "./ObjectsPool";
 import { PoolFactory } from "./PoolFactory";
 import { Random } from "meteor/random";
+import { Tracker } from "meteor/tracker";
 
 export interface ClassMeta {
   collectionName: string;
@@ -78,38 +79,46 @@ export default abstract class MsoObject {
   /**
    * Whether it's updating with data from the server
    */
-  private isUpdating = false;
-  //The two below have to be protected because the PomidorUser class needs access to them,
+  private updatingFromServer = 0;
+
+  //Has to be protected because the PomidorUser class needs access to it,
   //because registration of that class is special.
-  //TODO decouple this from Pomidor
+  //I will create a generic MSO user class in the future.
   protected registering = false;
-  protected registered = false;
-  public _id?: string;
+  public _id: string | null = null;
   private propertySignals: Record<string, WritableSignal<any>> = {};
   private lastUserPropertySetAt: Record<string, number> = {};
   private queuedServerPropertyUpdates: Record<
     string,
     { value: any; timer: ReturnType<typeof setTimeout> }
   > = {};
+  private pendingServerData: ServerPojo | null = null;
   private deleted = false;
   /**
    * Defined on the prototype
    */
   declare [symProperties]: Record<string, PropertyMeta>;
 
+  public get registered(): boolean {
+    return !!this._id && !this.registering;
+  }
+
   /**
    * Internal use only. Do not call manually.
    * @param source
    */
-  public update(source: ServerPojo): void {
-    this.registered = true;
-    this.isUpdating = true;
+  public update(source: ServerPojo, force?: boolean): void {
+    if (this.registering && !force) {
+      this.pendingServerData = source;
+      return;
+    }
+    this.updatingFromServer++;
     try {
       for (let prop in source) {
         this.setPropertyFromServer(prop, (source as any)[prop]);
       }
     } finally {
-      this.isUpdating = false;
+      this.updatingFromServer--;
     }
   }
 
@@ -122,6 +131,9 @@ export default abstract class MsoObject {
     }
     if (this.registering) {
       throw new Error(`Object is already in the process of registering.`);
+    }
+    if (this.registered) {
+      throw new Error(`Object is already registered.`);
     }
     this.registering = true;
 
@@ -166,6 +178,14 @@ export default abstract class MsoObject {
 
           break;
         }
+
+        //Wait for any pending server updates so we have the most recent data before applying pending server data:
+        await new Promise((r) => Tracker.afterFlush(r));
+
+        if (this.pendingServerData) {
+          this.update(this.pendingServerData, true);
+          this.pendingServerData = null;
+        }
       }
       const id = this._id;
       if (typeof id !== "string") {
@@ -173,7 +193,9 @@ export default abstract class MsoObject {
           `Failed to register object, invalid id returned: ${id}. Please make sure your server method returns the id.`,
         );
       }
-      this.registered = true;
+    } catch (e) {
+      this._id = null;
+      throw e;
     } finally {
       pool.removePendingRegistration(promise);
       resolve();
@@ -207,6 +229,9 @@ export default abstract class MsoObject {
       .removeObject(this);
   }
 
+  /**
+   * Gets the value of a remote property. Same as the native getter.
+   */
   public getRemoteProperty(propertyKey: string): any {
     const signal = this.propertySignals[propertyKey];
     let value = signal();
@@ -221,11 +246,17 @@ export default abstract class MsoObject {
     return value;
   }
 
+  /**
+   * Sets the value of the remote property.
+   * Same as native setter.
+   * @param propertyKey
+   * @param value
+   */
   public setRemoteProperty(propertyKey: string, value: any): void {
     const signal = this.propertySignals[propertyKey];
     let oldValue = signal();
     if (value !== oldValue) {
-      if (!this.isUpdating) {
+      if (!this.updatingFromServer) {
         this.lastUserPropertySetAt[propertyKey] = Date.now();
       }
       signal.set(value);
@@ -234,12 +265,12 @@ export default abstract class MsoObject {
   }
 
   private onPropertyChange(propertyKey: string, value: any, oldValue: any) {
-    if (this.isUpdating) {
+    if (this.updatingFromServer) {
       return;
     }
     if (this.registering) {
       throw new Error(
-        `Currently, it is not possible to change properties while the object is registering. We are looking at improving this in the future.`,
+        `It is not possible to change properties while the object is registering..`,
       );
     }
     if (!this._id) {
@@ -271,6 +302,10 @@ export default abstract class MsoObject {
   }
 
   private setPropertyFromServer(propertyKey: string, value: any): void {
+    if (propertyKey === "_id") {
+      this._id = value;
+      return;
+    }
     const userCooldownMs = 2000;
     const attemptApply = () => {
       const queued = this.queuedServerPropertyUpdates[propertyKey];
@@ -323,13 +358,5 @@ export default abstract class MsoObject {
       }
       this.propertySignals[propertyKey].set(value);
     }
-  }
-
-  /**
-   * This method is only mean to be called by PomidorUser
-   * because its registration process is special compared to other objects.
-   */
-  protected makeRegistered(): void {
-    this.registered = true;
   }
 }

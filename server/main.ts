@@ -19,7 +19,7 @@ async function cleanupOldUsers() {
     .toArray();
   await Promise.all(
     toDelete.map((user) => {
-      return deletePomidorUser(user._id);
+      return deletePomidorUser(user._id!);
     }),
   );
 
@@ -29,5 +29,5 @@ async function cleanupOldUsers() {
 cleanupOldUsers();
 
 Accounts.onLogin((info: { user: PomidorUser }) => {
-  pomidorUsers.updateAsync(info.user._id, { $set: { lastLogin: new Date() } });
+  pomidorUsers.updateAsync(info.user._id!, { $set: { lastLogin: new Date() } });
 });
