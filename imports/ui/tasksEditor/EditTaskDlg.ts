@@ -75,24 +75,26 @@ export type EditTaskDlgMode = "new" | "edit";
 
           <div class="flex gap-1 items-center">
             Assigned to:
-            <div class="flex gap-1 items-center justify-start w-64">
-              <div class="flex-1 overflow-hidden">
+            <div class="flex items-center justify-start">
+              <div class="flex-1">
                 @if (currentTask.assignedTo; as assignedTo) {
                   <pom-user-field [userId]="assignedTo" [showIcon]="true" />
                 } @else {
-                  <span class="italic">Unassigned</span>
+                  <span class="italic pr-1">Unassigned</span>
                 }
               </div>
               <button
+                class="com-patrykmalinowski-avocado-inline-button"
                 type="button"
                 aria-label="Select User"
                 cursorTooltip="Select User"
                 (click)="selectUser(currentTask)"
               >
-                <mat-icon>edit</mat-icon>
+                <mat-icon>settings</mat-icon>
               </button>
               @if (currentTask.assignedTo) {
                 <button
+                  class="com-patrykmalinowski-avocado-inline-button"
                   type="button"
                   aria-label="Unassign User"
                   cursorTooltip="Unassign User"

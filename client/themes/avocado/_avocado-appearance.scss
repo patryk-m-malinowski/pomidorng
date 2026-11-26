@@ -177,6 +177,26 @@ fieldset {
     color: var(--avocado-color-text);
     border: 1px solid var(--avocado-color-window-border);
   }
+  &-inline-button {
+    @apply p-0.5 border-none;    
+    background: none;
+    color: var(--avocado-color-inline-button-text);
+    height: auto;  
+
+    &:hover:not(:disabled):not(:active) {
+      transition: background-color 0.2s ease;
+      background-color: var(--avocado-color-inline-button-background-hover);
+    }
+
+    &:active {
+      background-color: var(--avocado-color-inline-button-background-pressed);
+    }
+
+    &:disabled {
+      color: var(--avocado-color-inline-button-disabled-text);
+      background: none;
+    }
+  }
 }
 
 //THIRD-PARTY

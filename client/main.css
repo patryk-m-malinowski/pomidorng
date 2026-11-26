@@ -1,6 +1,6 @@
 @import "./tailwind.css";
 @layer base {
-  body:not(.com-patrykmalinowski-avocado-dark-theme) {
+  body {
     --avocado-color-anchor: blue;
     --avocado-color-background: #fffae6;
     --avocado-color-border: black;
@@ -20,6 +20,10 @@
     --avocado-color-error-message: red;
     --avocado-color-focus: var(--avocado-color-button);
     --avocado-color-groupbox-border: black;
+    --avocado-color-inline-button-background-hover: #d5d5d580;
+    --avocado-color-inline-button-background-pressed: #bbbbbb;
+    --avocado-color-inline-button-disabled-text: #cccccc;
+    --avocado-color-inline-button-text: #686868;
     --avocado-color-menu-item-selected: var(--avocado-color-selection);
     --avocado-color-menu-item-hover: #cfe8ff;
     --avocado-color-selection: #92cbff;
@@ -52,6 +56,10 @@
     --avocado-color-error-message: red;
     --avocado-color-focus: var(--avocado-color-button);
     --avocado-color-groupbox-border: #6d6d6d;
+    --avocado-color-inline-button-background-hover: #505050;
+    --avocado-color-inline-button-background-pressed: #d5d5d580;
+    --avocado-color-inline-button-disabled-text: #4a4a4a;
+    --avocado-color-inline-button-text: #b4b4b4;
     --avocado-color-menu-item-selected: var(--avocado-color-selection);
     --avocado-color-menu-item-hover: #082947;
     --avocado-color-selection: #35597a;
@@ -231,6 +239,23 @@
     background-color: var(--avocado-color-box);
     color: var(--avocado-color-text);
     border: 1px solid var(--avocado-color-window-border);
+  }
+  .com-patrykmalinowski-avocado-inline-button {
+    @apply p-0.5 border-none;
+    background: none;
+    color: var(--avocado-color-inline-button-text);
+    height: auto;
+  }
+  .com-patrykmalinowski-avocado-inline-button:hover:not(:disabled):not(:active) {
+    transition: background-color 0.2s ease;
+    background-color: var(--avocado-color-inline-button-background-hover);
+  }
+  .com-patrykmalinowski-avocado-inline-button:active {
+    background-color: var(--avocado-color-inline-button-background-pressed);
+  }
+  .com-patrykmalinowski-avocado-inline-button:disabled {
+    color: var(--avocado-color-inline-button-disabled-text);
+    background: none;
   }
   .cdk-overlay-container {
     user-select: none;

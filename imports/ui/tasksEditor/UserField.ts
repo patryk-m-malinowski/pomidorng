@@ -16,8 +16,14 @@ import { asyncComputedSignal } from "../../client/util/asyncComputedSignal";
       @if (showIcon()) {
         <mat-icon [style.color]="color()">account_circle</mat-icon>
       }
-      <span class="flex-1 overflow-hidden text-ellipsis text-nowrap">
-        {{ text() }}
+      <span class="flex-1 overflow-hidden text-ellipsis text-nowrap pr-1">
+        @if (user().pending) {
+          <i>(loading...)</i>
+        } @else if (user().value === null) {
+          <i>(deleted user)</i>
+        } @else {
+          {{ user().value.username }}
+        }
       </span>
     </div>
   `,
@@ -27,17 +33,12 @@ export class UserField {
   readonly showIcon = input(true);
   readonly className = input("");
 
-  private readonly user = asyncComputedSignal<string, PomidorUser | null>(
+  readonly user = asyncComputedSignal<string, PomidorUser | null>(
     this.userId,
-    async (id) => (id ? ((await pomidorUsers.findOneAsync(id)) as any) : null),
+    async (id) => (await pomidorUsers.findOneAsync(id)) ?? null,
   );
 
   readonly color = computed(() => idToColor(this.userId()));
-  readonly text = computed(() => {
-    const { value, pending } = this.user();
-    if (pending) return "(loading...)";
-    return value ? value.username : "(deleted user)";
-  });
 }
 
 function idToColor(id: string): string {

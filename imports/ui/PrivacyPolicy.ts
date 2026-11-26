@@ -5,7 +5,6 @@ import { Router, RouterLink } from "@angular/router";
   standalone: true,
   selector: "pom-privacy-policy",
   host: { class: "block flex-1 min-h-0 overflow-y-auto" },
-  imports: [RouterLink],
   template: `
     <div class="com-patrykmalinowski-pomidor-privacy-policy p-5">
       <h1>Privacy Policy</h1>

@@ -17,7 +17,7 @@ import { UsersEditor } from "#pomidor/ui/users/UsersEditor";
   standalone: true,
   imports: [CommonModule, CdkPortal, HeaderTabs, HeaderMenu, MatIcon],
   host: {
-    class: "h-full",
+    class: "h-full min-h-0",
   },
   template: `
     @for (pageEntry of pageEntries; track pageEntry[0]) {
