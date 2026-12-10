@@ -1,18 +1,16 @@
 import type { Mongo } from "meteor/mongo";
-import type { PomidorUser } from "../../data/users/PomidorUser";
 import { Meteor } from "meteor/meteor";
+import { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
 
-export const pomidorUsers =
-  Meteor.users as any as Mongo.Collection<PomidorUser>; //TODO this is a POJO, not a class object
+export const pomidorUsers = Meteor.users as any as Mongo.Collection<ServerPojo>;
 
-export function getPomidorUser(): PomidorUser | null {
-  return (Meteor.user?.() as PomidorUser | null | undefined) ?? null;
+export function getPomidorUser(): ServerPojo | null {
+  if (Meteor.isServer) {
+    throw new Error("getPomidorUser should not be called on the server");
+  }
+  return Meteor.user() as ServerPojo | null;
 }
 
-export async function getPomidorUserAsync(): Promise<PomidorUser | null> {
-  if (!Meteor.userAsync) {
-    return getPomidorUser();
-  }
-
-  return (await Meteor.userAsync()) as PomidorUser | null;
+export async function getPomidorUserAsync(): Promise<ServerPojo | null> {
+  return (await Meteor.userAsync()) as ServerPojo | null;
 }

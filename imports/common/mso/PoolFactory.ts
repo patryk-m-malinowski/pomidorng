@@ -8,7 +8,7 @@ export class PoolFactory {
   private constructor() {}
 
   public getPool<T extends MsoObject>(clazz: new () => T): ObjectsPool<T> {
-    const classMeta: ClassMeta = MsoObject.getClazzMeta(clazz);
+    const classMeta: ClassMeta = MsoObject.getClassMeta(clazz);
 
     let pool = this.poolByColName[classMeta.collectionName];
     if (!pool) {

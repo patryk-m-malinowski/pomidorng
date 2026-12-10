@@ -13,7 +13,10 @@ export function mutexPerUser<Args extends any[], ThisType, ReturnType>(
     const userId = Meteor.userId();
 
     if (!userId) {
-      throw new Meteor.Error("not-authorized");
+      throw new Meteor.Error(
+        "not-authorized",
+        "mutexPerUser can only be used for authenticated users",
+      );
     }
 
     return await mutex.queue(userId, () => fn.apply(this, args));

@@ -23,6 +23,14 @@ import CommonDialogsService from "./CommonDialogsService";
 export class CommonDialogs implements AfterViewInit, OnDestroy {
   private readonly dialogsService = inject(CommonDialogsService);
 
+  constructor() {
+    if (Meteor.isAppTest) {
+      window.pomidorTestApi.commonDialogs = {
+        service: this.dialogsService,
+      };
+    }
+  }
+
   @ViewChild("confirmDlg")
   private confirmDlg?: CommonDlg;
 

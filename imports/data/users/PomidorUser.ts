@@ -12,14 +12,14 @@ export class PomidorUser extends MsoObject {
   /**
    * This property is special, so we don't want it to be sent to the server
    */
-  @MsoObject.Property({ client: "readonly", init: "" })
+  @MsoObject.Property({ client: "readonly" })
   declare username: string;
   @MsoObject.Property({ init: false })
   declare isAdmin: boolean;
   @MsoObject.Property({ client: "readonly", init: null })
   declare lastLogin: Date | null;
   //Hash of the IP address of the user at the time of registration to prevent abuse of the system. GDPR-sensitive.
-  @MsoObject.Property({ client: "hidden" }) //This should be controlled by the publication, but we will mark it like this for documentation purposes
+  @MsoObject.Property({ client: "hidden" }) //This is hidden by the publication, but we will mark it like this for documentation purposes
   declare registrationIp: string;
   /**
    * Users which were created manually in the users editor as opposed to registration.
@@ -27,44 +27,4 @@ export class PomidorUser extends MsoObject {
    */
   @MsoObject.Property({ init: false })
   declare playgroundUser: boolean;
-
-  public async registerInAccounts({
-    username,
-    password,
-  }: {
-    username: string;
-    password: string;
-  }): Promise<void> {
-    let id = await Accounts.createUserAsync({ username, password });
-
-    //Meteor sets the createdAt when calling Accounts.createUserAsync
-    //However, we still have to set it here so we don't get an exception that it is not defined
-    //When we call copyInitValues
-    this.createdAt = new Date();
-    //Later, we will register the user in our MsoObject system as well
-    //but this is not needed right now
-    try {
-      this._id = id; //The _id property must be set last!
-
-      let updates: Record<string, any> = {};
-      this.copyInitValues();
-      let serialized = this.serialize();
-      for (let key in serialized) {
-        if (["username", "createdAt"].includes(key)) {
-          continue;
-        }
-        updates[key] = serialized[key];
-      }
-      await pomidorUsers.updateAsync(id, {
-        $set: updates,
-      });
-    } catch (e) {
-      // If there is an error, we should remove the user from Accounts to avoid partially-created accounts
-      await Meteor.users.removeAsync(id);
-      this._id = null;
-      throw e;
-    } finally {
-      this.registering = false;
-    }
-  }
 }

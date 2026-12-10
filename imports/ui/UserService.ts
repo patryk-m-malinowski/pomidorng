@@ -11,8 +11,8 @@ export default class UserService {
   constructor() {
     Tracker.autorun(() => {
       let handle = Meteor.subscribe("users.allUsers");
-      const pojo = getPomidorUser();
       if (!handle.ready()) return;
+      const pojo = getPomidorUser();
       this.user.set(
         pojo
           ? PoolFactory.instance

@@ -110,7 +110,7 @@ export class NewUserDialog {
       return;
     }
 
-    const result = (await Meteor.callAsync("users.createUser", {
+    const result = (await Meteor.callAsync("users.create", {
       username: this.username(),
       password: this.password(),
       playgroundUser: true,

@@ -28,6 +28,7 @@ export type ButtonKind = keyof typeof BUTTON_INFOS;
       @for (btn of BUTTON_IDS; track btn) {
         @if (normalizedShow.includes(btn)) {
           <button
+            [attr.data-button-name]="btn"
             [attr.type]="BUTTON_INFOS[btn].submit ? 'submit' : 'button'"
             (click)="onClick(btn)"
           >

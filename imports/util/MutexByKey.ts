@@ -9,11 +9,14 @@ type Queue = {
  * while tasks for different keys can run concurrently.
  */
 export class MutexByKey {
-  private queues: Record<string, Queue> = {};
+  /**
+   * Maps key to queue
+   */
+  private queues: Record<PropertyKey, Queue> = {};
 
-  constructor() { }
+  constructor() {}
 
-  public queue<T>(key: string, fn: () => T): Promise<T> {
+  public queue<T>(key: PropertyKey, fn: () => T): Promise<T> {
     let queue =
       this.queues[key] ??
       (this.queues[key] = {
@@ -26,7 +29,7 @@ export class MutexByKey {
     const task = queue.promise.then(() => fn());
 
     queue.promise = task
-      .catch(() => { })
+      .catch(() => {})
       .then(() => {
         queue.size--;
         if (queue.size === 0) {

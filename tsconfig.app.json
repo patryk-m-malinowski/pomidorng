@@ -8,6 +8,7 @@
     "skipLibCheck": true
   },
   "include": [
+    "globals.d.ts",
     "client/**/*.ts",
     "imports/**/*.ts",
     "server/**/*.ts",

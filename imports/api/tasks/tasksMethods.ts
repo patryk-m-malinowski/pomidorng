@@ -1,13 +1,10 @@
 import { Meteor } from "meteor/meteor";
-import {
-  MAX_TASKS_PER_USER,
-  TaskCollection,
-} from "#pomidor/db/tasks/TaskCollection";
+import { tasks } from "#pomidor/db/tasks/TaskCollection";
 import type { Task } from "#pomidor/data/tasks/Task";
 import type { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
 import { mutexPerUser } from "#pomidor/srv/util/MutexByUser";
 import { TASKS_CONSTANTS } from "../../common/TasksConstants";
-import { isAdmin } from "../apiUtils";
+import { reqIsAdmin } from "../apiUtils";
 
 function validateTask(task: Partial<Task>) {
   if (task.title && task.title.length > TASKS_CONSTANTS.MAX_TITLE_LENGTH) {
@@ -38,30 +35,28 @@ Meteor.methods({
   "tasks.Task.insert": mutexPerUser(async function (
     task: ServerPojo,
   ): Promise<string> {
-    if (!Meteor.userId()) {
-      throw new Meteor.Error("not-authorized");
-    }
-
-    if (!(await isAdmin())) {
-      let tasksFromUser = await TaskCollection.rawCollection().countDocuments({
+    if (!(await reqIsAdmin())) {
+      let tasksFromUser = await tasks.rawCollection().countDocuments({
         createdBy: Meteor.userId()!,
       });
 
-      if (tasksFromUser >= MAX_TASKS_PER_USER) {
+      if (tasksFromUser >= TASKS_CONSTANTS.MAX_TASKS_PER_USER) {
         throw new Meteor.Error(
           "task-limit-reached",
           "You have reached the limit of " +
-            MAX_TASKS_PER_USER +
+            TASKS_CONSTANTS.MAX_TASKS_PER_USER +
             " tasks created from your account. Please delete some tasks if you want to create new ones.",
         );
       }
     }
 
+    validateTask(task);
+
     task.status = "todo";
     task.createdBy = Meteor.userId()!;
     let id;
     try {
-      id = await TaskCollection.insertAsync(task);
+      id = await tasks.insertAsync(task);
     } catch (e: any) {
       if (e.code === 11000) {
         return "idExists";
@@ -75,7 +70,7 @@ Meteor.methods({
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");
     }
-    await TaskCollection.removeAsync(taskId);
+    await tasks.removeAsync(taskId);
   },
   "tasks.Task.update": async function (
     taskId: string,
@@ -94,32 +89,8 @@ Meteor.methods({
     }
     validateTask({ [propertyName]: value });
 
-    await TaskCollection.updateAsync(taskId, {
+    await tasks.updateAsync(taskId, {
       $set: { [propertyName]: value },
     });
-  },
-
-  "tasks.assignToUser": async function (
-    taskId: string,
-    userId: string,
-  ): Promise<void> {
-    if (!Meteor.userId()) {
-      throw new Meteor.Error("not-authorized");
-    }
-    await TaskCollection.updateAsync(taskId, {
-      $addToSet: { assignedTo: userId },
-    } as any);
-  },
-
-  "tasks.unassignFromUser": async function (
-    taskId: string,
-    userId: string,
-  ): Promise<void> {
-    if (!Meteor.userId()) {
-      throw new Meteor.Error("not-authorized");
-    }
-    await TaskCollection.updateAsync(taskId, {
-      $pull: { assignedTo: userId },
-    } as any);
   },
 });

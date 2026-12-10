@@ -1,3 +1,4 @@
+import { assert } from "chai";
 import { CommonModule } from "@angular/common";
 import {
   AfterViewInit,
@@ -9,7 +10,7 @@ import {
   inject,
   signal,
 } from "@angular/core";
-import { TaskCollection } from "#pomidor/db/tasks/TaskCollection";
+import { tasks } from "#pomidor/db/tasks/TaskCollection";
 import { Tracker } from "meteor/tracker";
 
 import { Task } from "#pomidor/data/tasks/Task";
@@ -163,6 +164,26 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     task.delete();
   };
 
+  constructor() {
+    if (Meteor.isAppTest) {
+      const t = this;
+      window.msoTestApi.tasksEditor = {
+        reject: () => assert.fail("Rejected"),
+        get tasks() {
+          return t.tasks();
+        },
+        getTasksSerialized: () => {
+          return this.tasks().map((task) => task.serialize());
+        },
+        registerTask: async () => {
+          const task = new Task();
+          task.title = "Test Task";
+          await task.register();
+        },
+      };
+    }
+  }
+
   clearSearch(): void {
     this.searchDraft.set("");
     this.searchQuery.set("");
@@ -185,7 +206,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     // Reactively fetch data from the collection
     this.tracker = Tracker.autorun(async () => {
       let handle = Meteor.subscribe("tasks.Task");
-      const pojos = TaskCollection.find({}).fetch() as ServerPojo[];
+      const pojos = tasks.find({}).fetch() as ServerPojo[];
       this.loading.set(!handle.ready());
       this.tasks.set(
         PoolFactory.instance.getPool(Task).mapCreateOrUpdate(pojos),

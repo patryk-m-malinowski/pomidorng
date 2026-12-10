@@ -1,0 +1,26 @@
+import { tasks } from "#pomidor/db/tasks/TaskCollection";
+import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import "./unit/mso/mso.test";
+import "./unit/tasks/tasks.test";
+import "./unit/users/users.test";
+import "./unit/util/util.test";
+
+if (Meteor.isServer) {
+  beforeEach(async function () {
+    await Promise.all([pomidorUsers.removeAsync({}), tasks.removeAsync({})]);
+  });
+}
+
+//This shouldn't be needed because Meteor is supposed to automatically load the main.ts files when Meteor.isAppTest is set to true
+//However, this doesn't seem to work due to a bug in Meteor so we have to do it manually.
+if (Meteor.isAppTest) {
+  if (Meteor.isClient) {
+    import("../client/main");
+  } else {
+    import("../server/main");
+    // has to be dynamic import because otherwise we get problems with Playwright
+    import("./integration/mso/mso.test");
+    import("./integration/pomidor/pomidor.test");
+  }
+} else {
+}

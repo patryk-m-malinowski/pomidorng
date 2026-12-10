@@ -3,6 +3,7 @@ import {
   Component,
   OnDestroy,
   OnInit,
+  Signal,
   ViewChild,
   computed,
   inject,
@@ -173,11 +174,10 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
 })
 export class UsersEditor implements OnInit, OnDestroy {
   private readonly dialogsApi = inject(CommonDialogsService);
-  readonly appUser = inject(UserService).user;
+  readonly appUser: Signal<PomidorUser | null> = inject(UserService).user;
   private readonly router = inject(Router);
   private routerSub: Subscription | null = null;
 
-  private usersSub: Meteor.SubscriptionHandle | null = null;
   private tracker: Tracker.Computation | null = null;
 
   @ViewChild("newUserDlg") private newUserDlg?: NewUserDialog;
@@ -214,6 +214,14 @@ export class UsersEditor implements OnInit, OnDestroy {
       (app.isAdmin || selected.playgroundUser)
     );
   });
+
+  constructor() {
+    if (Meteor.isAppTest) {
+      window.pomidorTestApi.users = {
+        getCurrentUser: () => this.appUser(),
+      };
+    }
+  }
 
   ngOnInit(): void {
     this.routerSub = this.router.events.subscribe((event) => {
@@ -276,7 +284,7 @@ export class UsersEditor implements OnInit, OnDestroy {
     );
     if (!confirm) return;
 
-    await Meteor.callAsync("users.removeUser", user._id);
+    await Meteor.callAsync("users.remove", user._id);
   }
 
   async onChangePasswordPressed(): Promise<void> {
@@ -284,11 +292,7 @@ export class UsersEditor implements OnInit, OnDestroy {
     if (!user) return;
     const userData = await this.changePasswordDlg!.open();
     if (!userData) return;
-    await Meteor.callAsync(
-      "users.changePassword",
-      user._id,
-      userData.newPassword,
-    );
+    await Meteor.callAsync("users.setPassword", user._id, userData.newPassword);
     await this.dialogsApi.showInfo(
       "Password changed",
       "Password changed successfully",

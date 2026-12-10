@@ -136,7 +136,7 @@ export class UserProfileEditor {
       "Are you sure you want to delete your account? Your account will be gone forever!",
     );
     if (confirm) {
-      Meteor.callAsync("users.removeUser", this.value()._id);
+      Meteor.callAsync("users.remove", this.value()._id);
       this.router.navigateByUrl("/");
     }
   }

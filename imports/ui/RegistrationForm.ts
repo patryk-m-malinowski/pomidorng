@@ -96,7 +96,10 @@ import { StackLayout, StackPage } from "./util/StackLayout";
 
           <pom-stack-layout [selection]="errorMessage()">
             <pom-stack-page id="username-taken">
-              <p class="com-patrykmalinowski-avocado-error-message">
+              <p
+                class="com-patrykmalinowski-avocado-error-message"
+                data-testid="error-username"
+              >
                 The username is already taken. Please choose a different one.
               </p>
             </pom-stack-page>
@@ -106,7 +109,10 @@ import { StackLayout, StackPage } from "./util/StackLayout";
               </p>
             </pom-stack-page>
             <pom-stack-page id="account-limit-reached">
-              <p class="com-patrykmalinowski-avocado-error-message">
+              <p
+                data-testid="error-account-limit"
+                class="com-patrykmalinowski-avocado-error-message"
+              >
                 You have reached the limit of {{ accountLimit }} user accounts
                 from your IP address. Please delete some of your accounts in
                 order to be able to create more.
@@ -119,7 +125,13 @@ import { StackLayout, StackPage } from "./util/StackLayout";
             </pom-stack-page>
           </pom-stack-layout>
 
-          <button type="submit" class="justify-center">Register!</button>
+          <button
+            type="submit"
+            class="justify-center"
+            data-testid="btn-register"
+          >
+            Register!
+          </button>
           <button
             type="button"
             class="com-patrykmalinowski-avocado-button-extra justify-center"
@@ -157,7 +169,7 @@ export class RegistrationForm {
       return;
     }
 
-    const result = (await Meteor.callAsync("users.createUser", {
+    const result = (await Meteor.callAsync("users.create", {
       username: this.username(),
       password: this.password(),
       playgroundUser: false,

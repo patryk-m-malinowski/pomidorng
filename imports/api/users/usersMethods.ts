@@ -1,12 +1,16 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
 import * as ConnectionUtils from "#pomidor/util/ConnectionUtils";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import {
+  getPomidorUserAsync,
+  pomidorUsers,
+} from "#pomidor/db/users/PomidorUsers";
 import { MutexByKey } from "../../util/MutexByKey";
-import { pomidorSettings } from "#pomidor/common/PomidorSettings";
-import { TaskCollection } from "#pomidor/db/tasks/TaskCollection";
-import { isAdmin } from "../apiUtils";
+import { getPomidorSettings } from "#pomidor/common/PomidorSettings";
+import { tasks } from "#pomidor/db/tasks/TaskCollection";
+import { reqIsAdmin } from "../apiUtils";
 import { PomidorUser } from "#pomidor/data/users/PomidorUser";
+import MsoObject from "#pomidor/common/mso/MsoObject";
 
 let mutexCreateUser = new MutexByKey();
 
@@ -25,13 +29,11 @@ Meteor.methods({
     if (property !== "isAdmin") {
       throw new Meteor.Error(
         403,
-        "isAdmin is currently the only supported property name",
+        "not-authorized: isAdmin is currently the only supported property name",
       );
     }
-    if (!(id === Meteor.userId() || (await isAdmin()))) {
-      throw new Meteor.Error(403, "not-authorized");
-    }
-    if (property === "isAdmin" && !(await isAdmin())) {
+
+    if (!(id !== Meteor.userId() && (await reqIsAdmin()))) {
       throw new Meteor.Error(403, "not-authorized");
     }
 
@@ -41,12 +43,13 @@ Meteor.methods({
     id: string,
     username: string,
   ): Promise<{ ok?: boolean; error?: string }> {
-    if (!(id === Meteor.userId() || (await isAdmin()))) {
+    if (!(id && id === Meteor.userId())) {
+      //usernames can only be changed by the users themselves, not even admins
       throw new Meteor.Error("not-authorized");
     }
 
     try {
-      await Accounts.setUsername(id, username);
+      await Accounts.setUsername(id, username); //this indeed does return a promise. The TypeScript definition is be wrong, causing the LSP to think that awaiting will have no effect.
     } catch (e: any) {
       if (e.error === 403) {
         return { error: "username-taken" };
@@ -56,23 +59,29 @@ Meteor.methods({
     return { ok: true };
   },
 
-  "users.changePassword": async function (
-    id: string,
+  "users.setPassword": async function (
+    userId: string,
     password: string,
   ): Promise<void> {
-    let user = await pomidorUsers.findOneAsync(id);
+    let user = await pomidorUsers.findOneAsync(userId);
     if (!user) {
       //perhaps it's been deleted
       return;
     }
 
-    if (!((await isAdmin()) || user.playgroundUser)) {
+    const reqUser = await getPomidorUserAsync();
+
+    if (!reqUser) {
       throw new Meteor.Error("not-authorized");
     }
-    await Accounts.setPasswordAsync(id, password, { logout: false });
+
+    if (!(reqUser._id === userId || reqUser.isAdmin || user.playgroundUser)) {
+      throw new Meteor.Error("not-authorized");
+    }
+    await Accounts.setPasswordAsync(userId, password, { logout: false });
   },
 
-  "users.createUser": async function ({
+  "users.create": async function ({
     username,
     password,
     playgroundUser,
@@ -81,9 +90,24 @@ Meteor.methods({
     password: string;
     playgroundUser: boolean;
   }): Promise<{ userId?: string; error?: string }> {
-    let ipHash = ConnectionUtils.getClientIpHash(this.connection!);
+    if (!this.connection?.clientAddress) {
+      throw new Meteor.Error("not-authorized", "Missing connection info");
+    }
+    if (username.length > 32 || password.length > 32) {
+      throw new Meteor.Error("overflow", "Username or password too long");
+    }
+    let ipHash = ConnectionUtils.getClientIpHash(
+      this.connection!.clientAddress,
+    );
     async function impl() {
-      const maxAccountsPerIp = pomidorSettings.users.maxAccountsPerIp;
+      if (playgroundUser) {
+        if (!Meteor.userId()) {
+          // Only authenticated users can create playground users
+          throw new Meteor.Error("not-authorized");
+        }
+      }
+      const maxAccountsPerIp =
+        getPomidorSettings().public.users.maxAccountsPerIp;
       //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
 
       if (maxAccountsPerIp) {
@@ -95,35 +119,56 @@ Meteor.methods({
         }
       }
 
-      let user = new PomidorUser();
+      let properties: Record<string, any> = {
+        registrationIp: ipHash,
+        playgroundUser: playgroundUser,
+      };
 
-      try {
-        user.registrationIp = ipHash;
-        if (playgroundUser) {
-          user.playgroundUser = true;
+      let propertiesMeta = MsoObject.getPropertiesMeta(PomidorUser);
+
+      //Go through every property in PomidorUser class and set the init values if not defined
+      for (const propName of Object.keys(propertiesMeta)) {
+        const propMeta = propertiesMeta[propName];
+        if (propMeta.init !== undefined && properties[propName] === undefined) {
+          properties[propName] = propMeta.init;
         }
-        await user.registerInAccounts({ username, password });
+      }
+
+      let id;
+      try {
+        id = await Accounts.createUserAsync({ username, password });
       } catch (e: any) {
         if (e.error === 403) {
           return { error: "username-taken" };
         }
         throw e;
       }
-      return { userId: user._id ?? undefined };
+
+      try {
+        await pomidorUsers.updateAsync(id, {
+          $set: properties,
+        });
+      } catch (e) {
+        //remove the user if anything went wrong
+        await pomidorUsers.removeAsync(id);
+        throw e;
+      }
+
+      return { userId: id ?? undefined };
     }
 
     //Ensure this is mutexed per IP so we can reliably stop abuse of the registration system.
     return await mutexCreateUser.queue(ipHash, impl);
   },
 
-  "users.removeUser": async function (id: string): Promise<void> {
+  "users.remove": async function (id: string): Promise<void> {
     let user = await pomidorUsers.findOneAsync(id);
 
     if (!user) {
-      throw new Error("User not found");
+      return;
     }
 
-    let admin = await isAdmin();
+    let admin = await reqIsAdmin();
     //Users can remove themselves
     //Admins can remove anyone
     //Playground users can be removed by any registered user
@@ -134,10 +179,14 @@ Meteor.methods({
         (Meteor.userId() && user.playgroundUser)
       )
     ) {
-      throw new Meteor.Error(403, "Not authorized");
+      throw new Meteor.Error(403, "not-authorized");
     }
-    //Has to be done as a microtask, because if we delete the user that is invoking this request then strange things happen.
-    queueMicrotask(() => deletePomidorUser(id));
+    if (id === Meteor.userId()) {
+      //Has to be done as a microtask, because if we delete the user that is invoking this request then strange things happen.
+      queueMicrotask(() => deletePomidorUser(id));
+    } else {
+      await deletePomidorUser(id);
+    }
   },
 
   "users.getConnectionInfo": async function (): Promise<Object> {
@@ -154,11 +203,7 @@ Meteor.methods({
  * @returns
  */
 export async function deletePomidorUser(id: string) {
-  let user = await pomidorUsers.findOneAsync(id);
-  if (!user) {
-    return; //perhops something else has deleted it
-  }
   await pomidorUsers.removeAsync(id);
   //delete all tasks created by this user
-  await TaskCollection.removeAsync({ createdBy: id });
+  await tasks.removeAsync({ createdBy: id });
 }

@@ -121,6 +121,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
               <button class="justify-center" type="submit">Log In</button>
               <button
                 type="button"
+                data-testid="create-account-button"
                 class="com-patrykmalinowski-avocado-button-extra justify-center"
                 (click)="openRegister()"
               >

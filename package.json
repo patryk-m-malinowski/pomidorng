@@ -2,13 +2,15 @@
   "name": "pomidor",
   "private": true,
   "scripts": {
-    "start": "meteor run",
+    "dev": "meteor run --settings settings.json",
     "test": "meteor test --once --driver-package meteortesting:mocha",
-    "test-app": "TEST_WATCH=1 meteor test --full-app --driver-package meteortesting:mocha",
+    "test-watch": "TEST_WATCH=1 meteor test --driver-package meteortesting:mocha",
+    "test-app": "TEST_WATCH=1 meteor test --full-app --driver-package meteortesting:mocha --settings settings.json",
     "visualize": "meteor --production --extra-packages bundle-visualizer"
   },
   "imports": {
-    "#pomidor/*": "./imports/*"
+    "#pomidor/*": "./imports/*",
+    "#tests/*": "./tests/*"
   },
   "dependencies": {
     "@angular/cdk": "^20.2.14",
@@ -33,10 +35,10 @@
   },
   "devDependencies": {
     "@angular/build": "^20.0.0",
+    "@angular/compiler-cli": "^20.0.0",
     "@angular/localize": "^20.0.0",
     "@angular/platform-server": "^20.0.0",
     "@angular/ssr": "^20.0.0",
-    "@angular/compiler-cli": "^20.0.0",
     "@meteorjs/rspack": "^3.0.0",
     "@nx/angular-rspack": "^23.1.0-beta.0",
     "@rsdoctor/rspack-plugin": "^1.6.4",
@@ -44,10 +46,19 @@
     "@rspack/core": "^2.2.7",
     "@rspack/dev-server": "^2.2.1",
     "@swc/core": "^1.16.2",
+    "@types/chai": "^4.3.20",
     "@types/meteor": "^2.9.9",
+    "@types/mocha": "^10.0.10",
+    "@types/sinon": "^22.0.2",
+    "chai": "^4.5.0",
+    "kerberos": "^7.1.0",
+    "mocha": "^12.0.3",
+    "playwright": "^1.65.2",
+    "sinon": "^22.1.0",
     "typescript": "~5.8.2"
   },
   "meteor": {
+    "testModule": "tests/main.ts",
     "mainModule": {
       "client": "client/main.ts",
       "server": "server/main.ts"

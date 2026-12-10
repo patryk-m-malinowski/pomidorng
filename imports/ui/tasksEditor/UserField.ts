@@ -1,6 +1,6 @@
 import { Component, computed, effect, input, signal } from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
-import type { PomidorUser } from "#pomidor/data/users/PomidorUser";
+import type { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
 import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
 import { asyncComputedSignal } from "../../client/util/asyncComputedSignal";
 
@@ -33,7 +33,7 @@ export class UserField {
   readonly showIcon = input(true);
   readonly className = input("");
 
-  readonly user = asyncComputedSignal<string, PomidorUser | null>(
+  readonly user = asyncComputedSignal<string, ServerPojo | null>(
     this.userId,
     async (id) => (await pomidorUsers.findOneAsync(id)) ?? null,
   );

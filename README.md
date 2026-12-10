@@ -7,4 +7,4 @@ This uses Meteor Server Objects (MSO), which is my own library that allows you t
 # Development
 
 - Install MeteorJs (https://docs.meteor.com/about/install.html)
-- Run `./develop.sh`
+- Run `npm run dev`

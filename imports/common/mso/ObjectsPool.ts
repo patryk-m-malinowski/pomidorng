@@ -3,7 +3,7 @@ import MsoObject from "./MsoObject";
 
 export interface ServerPojo {
   _id: string;
-  [key: string]: unknown;
+  [key: string]: any;
 }
 export default class ObjectsPool<T extends MsoObject> {
   constructor(private readonly clazz: new () => T) {}
@@ -11,7 +11,6 @@ export default class ObjectsPool<T extends MsoObject> {
    * We use a weak registry to ensure that duplicate objects with the same ID are not created;
    */
   private itemsById: Record<string, WeakRef<T>> = {};
-  private pendingRegistrations: Promise<void>[] = [];
   //We need this to delete entries for object which have been garbage-collected.
   private finalizationRegistry: FinalizationRegistry<string> =
     new FinalizationRegistry((id: string) => {
@@ -46,31 +45,6 @@ export default class ObjectsPool<T extends MsoObject> {
     return data.map((d) => this.createOrUpdate(d));
   }
 
-  /**
-   * Internal use only. Do not call manually.
-   */
-  addPendingRegistration(promise: Promise<void>): void {
-    this.pendingRegistrations.push(promise);
-  }
-
-  /**
-   * Internal use only. Do not call manually.
-   */
-  removePendingRegistration(promise: Promise<void>): void {
-    const index = this.pendingRegistrations.indexOf(promise);
-    if (index !== -1) {
-      this.pendingRegistrations.splice(index, 1);
-    } else {
-      throw new Error(`Object is not in the pending registrations list.`);
-    }
-  }
-
-  /**
-   * Do not modify the returned value.
-   */
-  getPendingRegistrations(): Promise<void>[] {
-    return this.pendingRegistrations;
-  }
   /**
    * Internal use only. Do not call manually.
    * @param obj

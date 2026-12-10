@@ -28,6 +28,7 @@ export interface PropertyMeta {
 const symMeta = Symbol("mso.metaData"); //Used when we want to attach MSO-specific metadata to a class/object.
 const symProperties = Symbol("mso.properties");
 export default abstract class MsoObject {
+  public static readonly PROPERTY_CHANGE_WAIT_TIME: number = 2000; // Default wait time for property changes before server updates are applied
   /**
    * @decorator
    */
@@ -63,10 +64,26 @@ export default abstract class MsoObject {
       });
     };
   }
-  public static getClazzMeta(clazz: new () => MsoObject): ClassMeta {
+  public static getClassMeta(clazz: new () => MsoObject): ClassMeta {
     return (clazz as any)[symMeta];
   }
+
+  /**
+   *
+   * @param clazz
+   * @returns A list of property metadata for the given class, indexed by the property name
+   */
+  public static getPropertiesMeta(
+    clazz: new () => MsoObject,
+  ): Record<string, PropertyMeta> {
+    return (clazz.prototype as any)[symProperties] ?? {};
+  }
   constructor() {
+    if (Meteor.isServer) {
+      throw new Error(
+        "Currently, MsoObject instances cannot be created on the server yet.",
+      );
+    }
     if (!(this.constructor as any)[symMeta]) {
       throw new Error(
         `Class metadata is not defined for ${this.constructor.name}. Did you forget to add the @MsoObject.Meta decorator?`,
@@ -81,12 +98,12 @@ export default abstract class MsoObject {
    */
   private updatingFromServer = 0;
 
-  //Has to be protected because the PomidorUser class needs access to it,
-  //because registration of that class is special.
-  //I will create a generic MSO user class in the future.
-  protected registering = false;
+  private registering = false;
   public _id: string | null = null;
   private propertySignals: Record<string, WritableSignal<any>> = {};
+  /**
+   * Only relevant for registered objects
+   */
   private lastUserPropertySetAt: Record<string, number> = {};
   private queuedServerPropertyUpdates: Record<
     string,
@@ -112,13 +129,8 @@ export default abstract class MsoObject {
       this.pendingServerData = source;
       return;
     }
-    this.updatingFromServer++;
-    try {
-      for (let prop in source) {
-        this.setPropertyFromServer(prop, (source as any)[prop]);
-      }
-    } finally {
-      this.updatingFromServer--;
+    for (let prop in source) {
+      this.setPropertyFromServer(prop, (source as any)[prop]);
     }
   }
 
@@ -140,12 +152,10 @@ export default abstract class MsoObject {
     const pool = PoolFactory.instance.getPool(
       this.constructor as new () => MsoObject,
     );
-    const { promise, resolve } = Promise.withResolvers<void>();
-    pool.addPendingRegistration(promise);
     try {
       this.copyInitValues();
 
-      let meta = MsoObject.getClazzMeta(
+      let meta = MsoObject.getClassMeta(
         this.constructor as new () => MsoObject,
       );
       if (Meteor.isServer) {
@@ -197,8 +207,6 @@ export default abstract class MsoObject {
       this._id = null;
       throw e;
     } finally {
-      pool.removePendingRegistration(promise);
-      resolve();
       this.registering = false;
     }
   }
@@ -216,7 +224,7 @@ export default abstract class MsoObject {
 
     this.deleted = true;
 
-    let meta = MsoObject.getClazzMeta(this.constructor as new () => MsoObject);
+    let meta = MsoObject.getClassMeta(this.constructor as new () => MsoObject);
     if (Meteor.isServer) {
       const collection = getServerCollection(meta.collectionName);
       await collection.removeAsync(this._id);
@@ -240,7 +248,7 @@ export default abstract class MsoObject {
         return this[symProperties][propertyKey].init;
       }
       throw new Error(
-        `Property ${propertyKey} is not available. This means it hasn't been sent to the client via your subscription.`,
+        `Property '${propertyKey}' is not available on object ${this}. This means it hasn't been sent to the client via your subscription.`,
       );
     }
     return value;
@@ -256,7 +264,10 @@ export default abstract class MsoObject {
     const signal = this.propertySignals[propertyKey];
     let oldValue = signal();
     if (value !== oldValue) {
-      if (!this.updatingFromServer) {
+      if (!this.updatingFromServer && this.registered) {
+        if (this.deleted) {
+          throw new Error(`Cannot change properties on a deleted object.`);
+        }
         this.lastUserPropertySetAt[propertyKey] = Date.now();
       }
       signal.set(value);
@@ -280,7 +291,7 @@ export default abstract class MsoObject {
     if (this.deleted) {
       throw new Error(`Cannot change properties on a deleted object.`);
     }
-    let meta = MsoObject.getClazzMeta(this.constructor as new () => MsoObject);
+    let meta = MsoObject.getClassMeta(this.constructor as new () => MsoObject);
     if (Meteor.isClient) {
       if (this[symProperties][propertyKey]?.client !== "readwrite") {
         throw new Error(`Cannot change readonly property '${propertyKey}'.`);
@@ -306,7 +317,7 @@ export default abstract class MsoObject {
       this._id = value;
       return;
     }
-    const userCooldownMs = 2000;
+    const userCooldownMs = MsoObject.PROPERTY_CHANGE_WAIT_TIME;
     const attemptApply = () => {
       const queued = this.queuedServerPropertyUpdates[propertyKey];
       if (queued) {
@@ -317,13 +328,19 @@ export default abstract class MsoObject {
       const lastUserSetAt = this.lastUserPropertySetAt[propertyKey] ?? 0;
       const elapsedSinceUserSet = now - lastUserSetAt;
 
-      if (elapsedSinceUserSet >= userCooldownMs) {
-        (this as any)[propertyKey] = value;
+      if (!this.registered || elapsedSinceUserSet >= userCooldownMs) {
+        this.updatingFromServer++;
+        try {
+          (this as any)[propertyKey] = value;
+        } finally {
+          this.updatingFromServer--;
+        }
         return;
       } else {
+        const delay = userCooldownMs - elapsedSinceUserSet;
         this.queuedServerPropertyUpdates[propertyKey] = {
           value,
-          timer: setTimeout(attemptApply, userCooldownMs - elapsedSinceUserSet),
+          timer: setTimeout(attemptApply, delay),
         };
       }
     };
@@ -333,7 +350,10 @@ export default abstract class MsoObject {
   public serialize(): ServerPojo {
     let obj = { _id: this._id } as ServerPojo;
     for (let propertyKey in this[symProperties] ?? {}) {
-      obj[propertyKey] = this.propertySignals[propertyKey]();
+      const value = this.propertySignals[propertyKey]();
+      if (value !== undefined) {
+        obj[propertyKey] = value;
+      }
     }
     return obj;
   }
@@ -342,21 +362,26 @@ export default abstract class MsoObject {
    * Copies the initial values for all properties that have an `init` value defined
    * are are still undefined.
    */
-  protected copyInitValues(): void {
+  private copyInitValues(): void {
     for (let propertyKey in this[symProperties] ?? {}) {
-      let initValue = this[symProperties][propertyKey].init;
+      const meta = this[symProperties][propertyKey];
+      let initValue = meta.init;
       let value = this.propertySignals[propertyKey]();
 
       if (value === undefined) {
         if (initValue !== undefined) {
           value = initValue;
-        } else {
+        } else if (meta.client === "readwrite") {
           throw new Error(
-            `Property '${propertyKey}' is undefined and has no init value.`,
+            `Client-editable property '${propertyKey}' is undefined and has no init value.`,
           );
         }
       }
       this.propertySignals[propertyKey].set(value);
     }
+  }
+
+  public isDeleted(): boolean {
+    return this.deleted;
   }
 }

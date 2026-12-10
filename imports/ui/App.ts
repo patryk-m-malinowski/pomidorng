@@ -7,7 +7,7 @@ import {
   signal,
   ViewChild,
 } from "@angular/core";
-import { MeteorErrorDlg } from "./util/dialog/MeteorErrorDlg";
+import { GlobalErrorDlg } from "./util/dialog/GlobalErrorDlg";
 import { OfflineDlg } from "./OfflineDlg";
 import PendingRequestsService from "#pomidor/client/PendingRequestsService";
 import UserService from "./UserService";
@@ -29,7 +29,7 @@ import { ProgressPopupDlg } from "./util/dialog/ProgressPopupDlg";
     OfflineDlg,
     Header,
     CommonDialogs,
-    MeteorErrorDlg,
+    GlobalErrorDlg,
     ProgressPopupDlg,
   ],
   template: ` <div
@@ -57,6 +57,7 @@ export class App implements OnInit, OnDestroy {
   pendingRequestsService: PendingRequestsService = inject(
     PendingRequestsService,
   );
+  private readonly globalErrorHandler = inject(GlobalErrorHandler);
   readonly router = inject(Router);
   readonly isApp = signal(this.router.url.startsWith("/pomidorapp"));
   private readonly routerEventsSubscription: Subscription;
@@ -66,8 +67,8 @@ export class App implements OnInit, OnDestroy {
   @ViewChild(OfflineDlg)
   offlineDlg!: OfflineDlg;
 
-  @ViewChild(MeteorErrorDlg)
-  errorDlg!: MeteorErrorDlg;
+  @ViewChild(GlobalErrorDlg)
+  errorDlg!: GlobalErrorDlg;
 
   private errorShown = false;
 
@@ -83,11 +84,11 @@ export class App implements OnInit, OnDestroy {
   };
 
   private readonly rejectionHandler = (evt: PromiseRejectionEvent) => {
-    this.showError(evt.reason);
+    this.globalErrorHandler.handleError(evt.reason);
   };
 
   private readonly errorHandler = (evt: ErrorEvent) => {
-    this.showError(evt.error ?? evt.message);
+    this.globalErrorHandler.handleError(evt.error ?? evt.message);
   };
 
   constructor() {
@@ -111,11 +112,13 @@ export class App implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     window.addEventListener("unhandledrejection", this.rejectionHandler);
+    window.addEventListener("error", this.errorHandler);
     GlobalErrorHandler.listener = this.showError;
   }
 
   ngOnDestroy(): void {
     window.removeEventListener("unhandledrejection", this.rejectionHandler);
+    window.removeEventListener("error", this.errorHandler);
     GlobalErrorHandler.listener = undefined;
     this.routerEventsSubscription.unsubscribe();
   }

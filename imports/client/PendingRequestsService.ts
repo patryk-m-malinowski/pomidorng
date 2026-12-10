@@ -1,18 +1,19 @@
-import { Injectable, WritableSignal } from "@angular/core";
+import { Injectable, Signal } from "@angular/core";
 import { CallTracker } from "./CallTracker";
 
+export const REQUEST_TIMEOUT = 3000;
 @Injectable({ providedIn: "root" })
 export default class PendingRequestsService {
-  private tracker: CallTracker = new CallTracker(7000);
+  private tracker: CallTracker = new CallTracker(REQUEST_TIMEOUT);
 
   constructor() {
     monkeyPatchCallAsync(this.tracker);
   }
-  public get pendingRequests(): WritableSignal<number> {
-    return this.tracker.nRequests;
+  public get pendingRequests(): Signal<number> {
+    return this.tracker.nRequests.asReadonly();
   }
-  public get offline(): WritableSignal<boolean> {
-    return this.tracker.offline;
+  public get offline(): Signal<boolean> {
+    return this.tracker.offline.asReadonly();
   }
 }
 
