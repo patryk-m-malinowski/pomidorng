@@ -102,11 +102,11 @@ export class UserProfileEditor {
     }
   }
 
-  async changeUsername(): Promise<void> {
+  async changeUsername(usernameToShow?: string): Promise<void> {
     const newUsername = await this.dialogsApi.showPrompt(
       "Change Username",
       "Enter your new username:",
-      this.value().username,
+      usernameToShow ?? this.value().username,
     );
     if (!newUsername) return;
 
@@ -117,10 +117,11 @@ export class UserProfileEditor {
     )) as { ok?: boolean; error?: string };
 
     if (error == "username-taken") {
-      this.dialogsApi.showError(
+      await this.dialogsApi.showError(
         "Failed to change username",
         "This username is already taken. Please choose a different username.",
       );
+      void this.changeUsername(newUsername);
     } else {
       this.dialogsApi.showInfo(
         "Username Changed",
