@@ -80,6 +80,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
           <pom-stack-page id="user">
             <form
               class="com-patrykmalinowski-pomidor-form"
+              ngNativeValidate
               (ngSubmit)="onSubmit()"
             >
               <label>
@@ -99,7 +100,6 @@ import { StackLayout, StackPage } from "./util/StackLayout";
                   name="password"
                   autocomplete="current-password"
                   [(ngModel)]="password"
-                  required
                 ></pom-password-editor>
               </label>
 

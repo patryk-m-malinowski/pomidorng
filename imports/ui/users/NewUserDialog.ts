@@ -23,6 +23,7 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
   template: `
     <pom-submittable-dlg title="New User">
       <form
+        ngNativeValidate
         class="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96"
         (ngSubmit)="onSubmit()"
       >
@@ -42,7 +43,6 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
           <pom-password-editor
             name="password"
             autocomplete="new-password"
-            [required]="true"
             [maxLength]="USERS_CONSTANTS.MAX_PASSWORD_LENGTH"
             [(ngModel)]="password"
           />
@@ -52,7 +52,6 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
           <pom-password-editor
             name="confirmPassword"
             autocomplete="new-password"
-            [required]="true"
             [maxLength]="USERS_CONSTANTS.MAX_PASSWORD_LENGTH"
             [(ngModel)]="confirmPassword"
           />

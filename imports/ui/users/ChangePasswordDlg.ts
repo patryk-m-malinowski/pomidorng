@@ -23,7 +23,11 @@ export interface ChangePasswordResult {
   ],
   template: `
     <pom-submittable-dlg title="Change Password">
-      <form class="com-patrykmalinowski-pomidor-form" (ngSubmit)="onSubmit()">
+      <form
+        ngNativeValidate
+        class="com-patrykmalinowski-pomidor-form"
+        (ngSubmit)="onSubmit()"
+      >
         <input
           hidden
           readonly
@@ -37,7 +41,6 @@ export interface ChangePasswordResult {
             <pom-password-editor
               name="currentPassword"
               autocomplete="current-password"
-              [required]="true"
               [(ngModel)]="currentPassword"
             />
           </label>
@@ -47,7 +50,6 @@ export interface ChangePasswordResult {
           <pom-password-editor
             name="newPassword"
             autocomplete="new-password"
-            [required]="true"
             [(ngModel)]="password"
           />
         </label>
@@ -56,7 +58,6 @@ export interface ChangePasswordResult {
           <pom-password-editor
             name="confirmPassword"
             autocomplete="new-password"
-            [required]="true"
             [(ngModel)]="confirmPassword"
           />
         </label>

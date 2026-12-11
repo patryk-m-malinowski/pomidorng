@@ -24,7 +24,11 @@ import { StackLayout, StackPage } from "./util/StackLayout";
       <div class="flex flex-col items-stretch gap-2">
         <h2 class="text-center font-bold">Register</h2>
 
-        <form class="com-patrykmalinowski-pomidor-form" (ngSubmit)="onSubmit()">
+        <form
+          class="com-patrykmalinowski-pomidor-form"
+          ngNativeValidate
+          (ngSubmit)="onSubmit()"
+        >
           <label>
             Username:
             <input
@@ -43,7 +47,6 @@ import { StackLayout, StackPage } from "./util/StackLayout";
               name="password"
               autocomplete="current-password"
               [maxLength]="usersConstants.MAX_PASSWORD_LENGTH"
-              required
               [(ngModel)]="password"
             ></pom-password-editor>
           </label>
@@ -54,7 +57,6 @@ import { StackLayout, StackPage } from "./util/StackLayout";
               name="confirmPassword"
               autocomplete="current-password"
               [maxLength]="usersConstants.MAX_PASSWORD_LENGTH"
-              required
               [(ngModel)]="confirmPassword"
             ></pom-password-editor>
           </label>

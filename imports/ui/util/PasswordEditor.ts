@@ -59,7 +59,7 @@ export class PasswordEditor implements ControlValueAccessor {
   @Input() id = "";
   @Input() name = "";
   @Input() autocomplete = "";
-  @Input() required = false;
+  @Input() required = true;
   @Input() maxLength?: number = 32;
   @Input() tabIndex: number | null = 0;
   @Input() set value(v: string) {
