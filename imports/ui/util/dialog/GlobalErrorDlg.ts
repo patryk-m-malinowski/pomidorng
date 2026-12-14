@@ -4,7 +4,7 @@ import { DialogButtons } from "./DialogButtons";
 import { Window } from "./Window";
 
 @Component({
-  selector: "pom-meteor-error-dlg", //!todo rename to global
+  selector: "pom-global-error-dlg",
   standalone: true,
   imports: [Window, DialogButtons],
   template: `

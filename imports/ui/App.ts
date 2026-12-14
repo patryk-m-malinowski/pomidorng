@@ -47,7 +47,7 @@ import { ProgressPopupDlg } from "./util/dialog/ProgressPopupDlg";
     <router-outlet></router-outlet>
     <pom-offline-dlg></pom-offline-dlg>
     <pom-common-dialogs></pom-common-dialogs>
-    <pom-meteor-error-dlg></pom-meteor-error-dlg>
+    <pom-global-error-dlg></pom-global-error-dlg>
     <pom-progress-popup-dlg #progressPopupDlg></pom-progress-popup-dlg>
   </div>`,
 })
