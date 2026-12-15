@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Input } from "@angular/core";
+import { Component, inject, Input, Output, EventEmitter } from "@angular/core";
 import { UserField } from "./UserField";
 import { MatIcon } from "@angular/material/icon";
 import UserService from "../UserService";
@@ -34,7 +34,7 @@ import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
           aria-label="Edit task"
           [disabled]="!user()"
           cursorTooltip="Edit task"
-          (click)="onEditClicked()"
+          (click)="editPressed.emit()"
         >
           <mat-icon>edit</mat-icon>
         </button>
@@ -45,7 +45,7 @@ import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
           aria-label="Delete Task"
           [disabled]="!user()"
           cursorTooltip="Delete Task"
-          (click)="onDeleteClicked()"
+          (click)="deletePressed.emit()"
         >
           <mat-icon>delete</mat-icon>
         </button>
@@ -87,8 +87,8 @@ import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
 })
 export class TaskBox {
   @Input({ required: true }) task!: Task;
-  @Input({ required: true }) editTask!: (task: Task) => Promise<void>;
-  @Input({ required: true }) deleteTask!: (task: Task) => void;
+  @Output() editPressed = new EventEmitter<void>();
+  @Output() deletePressed = new EventEmitter<void>();
 
   static readonly statusOrder: Task["status"][] = [
     "todo",
@@ -117,13 +117,5 @@ export class TaskBox {
     const index = TaskBox.statusOrder.indexOf(this.task.status);
     const nextStatus = TaskBox.statusOrder[index + 1];
     this.task.status = nextStatus;
-  }
-
-  async onEditClicked(): Promise<void> {
-    await this.editTask(this.task);
-  }
-
-  onDeleteClicked(): void {
-    this.deleteTask(this.task);
   }
 }

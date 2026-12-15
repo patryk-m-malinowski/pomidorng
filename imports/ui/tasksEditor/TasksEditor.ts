@@ -77,8 +77,8 @@ import * as dates from "#pomidor/util/Dates";
               @for (task of tasksTodo(); track task._id) {
                 <pom-task-box
                   [task]="task"
-                  [editTask]="openEditTask"
-                  [deleteTask]="deleteTask"
+                  (editPressed)="openEditTask(task)"
+                  (deletePressed)="deleteTask(task)"
                 ></pom-task-box>
               }
             </pom-tasks-column>
@@ -90,8 +90,8 @@ import * as dates from "#pomidor/util/Dates";
               @for (task of tasksInProgress(); track task._id) {
                 <pom-task-box
                   [task]="task"
-                  [editTask]="openEditTask"
-                  [deleteTask]="deleteTask"
+                  (editPressed)="openEditTask(task)"
+                  (deletePressed)="deleteTask(task)"
                 ></pom-task-box>
               }
             </pom-tasks-column>
@@ -112,8 +112,8 @@ import * as dates from "#pomidor/util/Dates";
               @for (task of tasksDone(); track task._id) {
                 <pom-task-box
                   [task]="task"
-                  [editTask]="openEditTask"
-                  [deleteTask]="deleteTask"
+                  (editPressed)="openEditTask(task)"
+                  (deletePressed)="deleteTask(task)"
                 ></pom-task-box>
               }
               @if (isDoneTasksLimited()) {
