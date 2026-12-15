@@ -117,7 +117,6 @@ export class TaskBox {
     const index = TaskBox.statusOrder.indexOf(this.task.status);
     const nextStatus = TaskBox.statusOrder[index + 1];
     this.task.status = nextStatus;
-    this.task.completedAt = new Date();
   }
 
   async onEditClicked(): Promise<void> {

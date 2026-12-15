@@ -92,8 +92,12 @@ Meteor.methods({
     let changes = {
       [propertyName]: value,
     };
-    if (propertyName === "status" && value === "done") {
-      changes.completedAt = new Date();
+    if (propertyName === "status") {
+      if (value === "done") {
+        changes.completedAt = new Date();
+      } else {
+        changes.completedAt = null;
+      }
     }
 
     await tasks.updateAsync(taskId, {
