@@ -1,6 +1,13 @@
 import { CdkPortal } from "@angular/cdk/portal";
 import { CommonModule } from "@angular/common";
-import { Component, OnDestroy, ViewChild, inject, model } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ViewChild,
+  inject,
+  model,
+} from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
 import { NavigationEnd, Router } from "@angular/router";
 import { filter } from "rxjs/operators";
@@ -71,12 +78,13 @@ import { UsersEditor } from "#pomidor/ui/users/UsersEditor";
     </ng-template>
   `,
 })
-export class MainUI implements OnDestroy {
+export class MainUI implements OnInit, OnDestroy {
   private readonly headerPortalService = inject(HeaderPortalService);
   private readonly router = inject(Router);
 
   readonly selectedPage = model<string>("tasks");
   readonly isMenuOpen = model<boolean>(false);
+  private onWindowClicked?: () => void;
   readonly pages: Record<string, Page> = {
     tasks: {
       title: "Tasks",
@@ -125,10 +133,23 @@ export class MainUI implements OnDestroy {
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => this.syncSelectedPage());
   }
+
+  ngOnInit(): void {
+    this.onWindowClicked = () => {
+      if (this.isMenuOpen()) {
+        this.isMenuOpen.set(false);
+      }
+    };
+    window.addEventListener("click", this.onWindowClicked);
+  }
   /**
    * @implements OnDestroy
    */
   ngOnDestroy(): void {
+    if (this.onWindowClicked) {
+      window.removeEventListener("click", this.onWindowClicked);
+      this.onWindowClicked = undefined;
+    }
     this.headerPortalService.rightPortal.set(null);
     this.headerPortalService.menuPortal.set(null);
   }
