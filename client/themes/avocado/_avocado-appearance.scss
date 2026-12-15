@@ -24,6 +24,8 @@ input[type="radio"]:disabled {
 input[type="text"],
 input[type="password"],
 input[type="email"],
+input[type="date"],
+input[type="number"],
 textarea {
   @include textfield;
 }

@@ -6,6 +6,8 @@ import UserService from "../UserService";
 
 import type { Task } from "#pomidor/data/tasks/Task";
 import { CursorTooltip } from "../util/CursorTooltip";
+import CommonDialogsService from "../util/dialog/CommonDialogsService";
+import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
 
 @Component({
   selector: "pom-task-box",
@@ -21,7 +23,7 @@ import { CursorTooltip } from "../util/CursorTooltip";
           aria-label="Move to left column"
           [disabled]="!user() || task.status === 'todo'"
           cursorTooltip="Move to left column"
-          (click)="moveTaskLeft()"
+          (click)="onMoveLeftPressed()"
         >
           <mat-icon>arrow_back</mat-icon>
         </button>
@@ -54,7 +56,7 @@ import { CursorTooltip } from "../util/CursorTooltip";
           aria-label="Move to right column"
           [disabled]="!user() || task.status === 'done'"
           cursorTooltip="Move to right column"
-          (click)="moveTaskRight()"
+          (click)="onMoveRightPressed()"
         >
           <mat-icon>arrow_forward</mat-icon>
         </button>
@@ -62,6 +64,12 @@ import { CursorTooltip } from "../util/CursorTooltip";
 
       <h3 class="font-bold text-xl">{{ task.title }}</h3>
 
+      @if (task.completedAt) {
+        <div class="flex items-center gap-1">
+          <mat-icon>check_circle</mat-icon>
+          <i>Completed on {{ pomidorGlobals.formatDate(task.completedAt) }}</i>
+        </div>
+      }
       @if (task.assignedTo) {
         <pom-user-field userId="{{ task.assignedTo }}"></pom-user-field>
       } @else {
@@ -82,24 +90,34 @@ export class TaskBox {
   @Input({ required: true }) editTask!: (task: Task) => Promise<void>;
   @Input({ required: true }) deleteTask!: (task: Task) => void;
 
-  readonly statusOrder: Task["status"][] = ["todo", "inProgress", "done"];
+  static readonly statusOrder: Task["status"][] = [
+    "todo",
+    "inProgress",
+    "done",
+  ];
+  readonly dialogsApi = inject(CommonDialogsService);
 
   readonly user = inject(UserService).user;
+  readonly pomidorGlobals = pomidorGlobals;
 
-  moveTaskLeft(): void {
-    const index = this.statusOrder.indexOf(this.task.status);
-    const nextStatus = this.statusOrder[index - 1];
-    if (nextStatus) {
-      this.task.status = nextStatus;
+  async onMoveLeftPressed() {
+    if (this.task.status === "done") {
+      let confirm = await this.dialogsApi.showConfirmation(
+        "Move task from done?",
+        "This task has already been marked as done. Are you sure you want to change its status?",
+      );
+      if (!confirm) return;
     }
+    const index = TaskBox.statusOrder.indexOf(this.task.status);
+    const nextStatus = TaskBox.statusOrder[index - 1];
+    this.task.status = nextStatus;
   }
 
-  moveTaskRight(): void {
-    const index = this.statusOrder.indexOf(this.task.status);
-    const nextStatus = this.statusOrder[index + 1];
-    if (nextStatus) {
-      this.task.status = nextStatus;
-    }
+  onMoveRightPressed(): void {
+    const index = TaskBox.statusOrder.indexOf(this.task.status);
+    const nextStatus = TaskBox.statusOrder[index + 1];
+    this.task.status = nextStatus;
+    this.task.completedAt = new Date();
   }
 
   async onEditClicked(): Promise<void> {

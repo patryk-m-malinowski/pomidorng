@@ -9,7 +9,7 @@ import { MatIcon } from "@angular/material/icon";
   template: `
     <div
       class="flex lg:hidden items-center justify-center h-full"
-      (click)="open.set(!open())"
+      (click)="onClick($event)"
     >
       <mat-icon>menu</mat-icon>
     </div>
@@ -17,4 +17,11 @@ import { MatIcon } from "@angular/material/icon";
 })
 export class HeaderMenu {
   readonly open = model<boolean>(false);
+
+  onClick(event: MouseEvent): void {
+    if (this.open() === false) {
+      event.stopPropagation(); // required for the click-away listener to work
+      this.open.set(true);
+    }
+  }
 }

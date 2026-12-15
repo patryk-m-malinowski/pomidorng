@@ -89,8 +89,15 @@ Meteor.methods({
     }
     validateTask({ [propertyName]: value });
 
+    let changes = {
+      [propertyName]: value,
+    };
+    if (propertyName === "status" && value === "done") {
+      changes.completedAt = new Date();
+    }
+
     await tasks.updateAsync(taskId, {
-      $set: { [propertyName]: value },
+      $set: changes,
     });
   },
 });
