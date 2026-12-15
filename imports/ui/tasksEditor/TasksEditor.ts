@@ -137,7 +137,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   readonly loading = signal(true);
 
   readonly tasksService = inject(TasksService)!;
-  readonly dialogs = inject(CommonDialogsService)!;
+  readonly dialogsApi = inject(CommonDialogsService)!;
   readonly userService = inject(UserService)!;
   readonly progressPopupService = inject(ProgressPopupService)!;
 
@@ -196,17 +196,17 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     const isDefaultRange = dates.isToday(filter.toDate) && fullDays === 30;
 
     if (isDefaultRange) {
-      return "Showing tasks within last 30 days";
+      return "Showing within last 30 days";
     }
 
     const toDateStr = pomidorGlobals.formatDate(filter.toDate);
     const fromDateStr = pomidorGlobals.formatDate(filter.fromDate);
 
     if (dates.isToday(filter.toDate)) {
-      return `Showing tasks between ${fromDateStr} and today`;
+      return `Showing between ${fromDateStr} and today`;
     }
 
-    return `Showing tasks completed between ${fromDateStr} and ${toDateStr}`;
+    return `Showing completed between ${fromDateStr} and ${toDateStr}`;
   });
 
   readonly isDoneTasksLimited: Signal<boolean> = computed(() => {
@@ -219,12 +219,29 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   };
 
   readonly deleteTask = async (task: Task): Promise<void> => {
-    let confirm = await this.dialogs.showConfirmation(
-      "Delete Task",
-      "Are you sure you want to delete this task?",
-    );
-    if (!confirm) {
-      return;
+    if (task.status === "done") {
+      let userInput = await this.dialogsApi.showPrompt(
+        "Delete task",
+        "This task is marked as done. Completed tasks should not be deleted and should be kept in the system for record-keeping purposes. " +
+          "If you really, really believe this task was created in error and should not exist, type the text exactly 'Yes, do as I say!' (without quotes)",
+      );
+      if (userInput == null) return;
+      if (userInput !== "Yes, do as I say!") {
+        this.dialogsApi.showError("Deletion cancelled", "Incorrect text typed");
+        return;
+      }
+      this.dialogsApi.showInfo(
+        "Deletion Successful",
+        "Task deleted successfully",
+      );
+    } else {
+      let confirm = await this.dialogsApi.showConfirmation(
+        "Delete Task",
+        "Are you sure you want to delete this task?",
+      );
+      if (!confirm) {
+        return;
+      }
     }
     this.tasks.update((tasks: Task[]) =>
       tasks.filter((existingTask: Task) => existingTask._id !== task._id),
