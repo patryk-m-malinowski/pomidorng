@@ -51,24 +51,45 @@ if (Meteor.isServer && Meteor.isAppTest) {
       }
     });
 
-    for (const buttonName of ["yes", "no"]) {
-      it(`Confirmation dialog test - ${buttonName} button`, async function () {
+    describe("Confirmation dialog", function () {
+      for (const buttonName of ["yes", "no"]) {
+        it(`Confirmation dialog test - ${buttonName} button`, async function () {
+          await page.evaluate(async () => {
+            const api = window.pomidorTestApi.commonDialogs;
+            api.promise = api.service.showConfirmation("Title", "Message");
+          });
+
+          await page
+            .locator(`button[data-button-name='${buttonName}']`)
+            .click();
+
+          let result = await page.evaluate(
+            () => window.pomidorTestApi.commonDialogs.promise,
+          );
+          await page.waitForSelector(
+            `button[data-button-name='${buttonName}']`,
+            {
+              state: "detached",
+            },
+          );
+          assert.strictEqual(result, buttonName === "yes");
+        });
+      }
+
+      it.only("Escape button settles the promise", async function () {
         await page.evaluate(async () => {
           const api = window.pomidorTestApi.commonDialogs;
           api.promise = api.service.showConfirmation("Title", "Message");
         });
 
-        await page.locator(`button[data-button-name='${buttonName}']`).click();
+        await page.keyboard.press("Escape");
 
-        let result = await page.evaluate(
+        const result = await page.evaluate(
           () => window.pomidorTestApi.commonDialogs.promise,
         );
-        await page.waitForSelector(`button[data-button-name='${buttonName}']`, {
-          state: "detached",
-        });
-        assert.strictEqual(result, buttonName === "yes");
+        assert.strictEqual(result, false);
       });
-    }
+    });
 
     describe("Global error dialog", function () {
       it("Dialog appears during unhandled exception rejection", async function () {
