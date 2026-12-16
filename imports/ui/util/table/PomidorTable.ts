@@ -113,8 +113,9 @@ interface SortState {
                 {{ column.title() }}{{ sortMarker(column) }}
               </div>
               <div
-                class="absolute right-0 top-0 h-full w-2 cursor-col-resize"
-                (mousedown)="startResize(column, $event)"
+                class="absolute right-0 top-0 h-full w-2"
+                [class.cursor-col-resize]="resizeable()"
+                (mousedown)="resizeable() && startResize(column, $event)"
               ></div>
             </th>
           }
@@ -143,6 +144,7 @@ export class PomidorTable {
   /** The IDs of the rows that are currently selected. */
   readonly selection = input<string[]>([]);
   readonly selectionMode = input<"none" | "single" | "multiple">("single");
+  readonly resizeable = input(false);
   /** Emitted when the selection is changed by the user. */
   readonly selectionChange = output<string[]>();
 
