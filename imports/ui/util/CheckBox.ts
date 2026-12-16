@@ -64,11 +64,13 @@ import { MatIcon } from "@angular/material/icon";
         flex-shrink: 0;
         outline: none;
 
+        .pom-checkbox__label:hover > &:not(.pom-checkbox__toggle--disabled),
         &:hover:not(.pom-checkbox__toggle--disabled) {
           border-color: #999;
           box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
         }
 
+        .pom-checkbox__label:hover > &.pom-checkbox__toggle--disabled,
         &:hover.pom-checkbox__toggle--disabled {
           cursor: not-allowed;
         }
@@ -82,7 +84,8 @@ import { MatIcon } from "@angular/material/icon";
         background-color: var(--avocado-color-button);
         border-color: var(--avocado-color-button);
 
-        &:hover:not(.pom-checkbox__toggle--disabled) {
+        &:hover:not(.pom-checkbox__toggle--disabled),
+        .pom-checkbox__label:hover > &:not(.pom-checkbox__toggle--disabled) {
           background-color: var(--avocado-color-button-background-hover);
           border-color: var(--avocado-color-button-background-hover);
         }
