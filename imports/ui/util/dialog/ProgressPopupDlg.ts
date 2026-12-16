@@ -8,7 +8,7 @@ import ProgressPopupService from "./ProgressPopupService";
   standalone: true,
   imports: [CommonModule, Window],
   template: `
-    <pom-window [userCloseable]="false" title="Progress" className="w-80">
+    <pom-window [userCloseable]="false" title="Progress">
       <div class="flex flex-col gap-3 p-4">
         <div class="flex flex-col gap-2">
           @for (message of messages(); track message.id) {

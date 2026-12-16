@@ -6,11 +6,7 @@ import { Window } from "#pomidor/ui/util/dialog/Window";
   standalone: true,
   imports: [Window],
   template: `
-    <pom-window
-      [userCloseable]="false"
-      title="Connection Lost"
-      className="w-100"
-    >
+    <pom-window [userCloseable]="false" title="Connection Lost">
       <p data-testid="pom-offline-dlg-msg">
         Your connection to the server has been lost. This means your changes
         will not be synced and you will not see others' changes. Please check

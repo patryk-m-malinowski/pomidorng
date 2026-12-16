@@ -26,11 +26,7 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
               class="com-patrykmalinowski-pomidor-users-list__item flex cursor-pointer flex-col gap-1 p-1"
               (mousedown)="dialog.submit(user._id)"
             >
-              <pom-user-field
-                className="min-w-32"
-                [userId]="user._id"
-                [showIcon]="true"
-              />
+              <pom-user-field [userId]="user._id" [showIcon]="true" />
             </div>
           }
         </div>
