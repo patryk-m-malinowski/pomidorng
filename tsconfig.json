@@ -12,7 +12,6 @@
     "paths": {
       "#pomidor/*": ["./imports/*"],
       "#tests/*": ["./tests/*"],      
-      /* Support absolute /imports/* with a leading '/' */
       /* Pull in type declarations for Meteor packages */
       "meteor/*": [
         "./node_modules/@types/meteor/*",

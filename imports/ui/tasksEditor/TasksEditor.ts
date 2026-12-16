@@ -27,9 +27,13 @@ import CommonDialogsService from "../util/dialog/CommonDialogsService";
 import UserService from "../UserService";
 import ProgressPopupService from "../util/dialog/ProgressPopupService";
 import { PoolFactory } from "#pomidor/common/mso/PoolFactory";
-import { DoneTasksFilterPopup, DoneTasksFilter } from "./DoneTasksFilterPopup";
+import { DoneTasksFilterPopup } from "./DoneTasksFilterPopup";
 import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
 import * as dates from "#pomidor/util/Dates";
+import {
+  DoneTasksFilter,
+  TasksFilter,
+} from "#pomidor/api/tasks/tasksPublications.js";
 
 @Component({
   selector: "pom-tasks-editor",
@@ -44,8 +48,7 @@ import * as dates from "#pomidor/util/Dates";
   ],
   template: `
     <div class="p-1.5 h-full">
-      <div [hidden]="!loading()">Loading tasks...</div>
-      <div [hidden]="loading()" class="flex flex-col gap-1.5 h-full">
+      <div class="flex flex-col gap-1.5 h-full">
         <div
           class="com-patrykmalinowski-avocado-toolbar flex items-center gap-1.5"
         >
@@ -68,62 +71,75 @@ import * as dates from "#pomidor/util/Dates";
           </button>
         </div>
 
-        <div class="flex-1 overflow-x-scroll w-full">
-          <div class="h-full flex gap-2.5 justify-center min-w-fit">
-            <pom-tasks-column
-              label="To Do"
-              color="var(--pomidor-color-tasks-col-todo)"
-            >
-              @for (task of tasksTodo(); track task._id) {
-                <pom-task-box
-                  [task]="task"
-                  (editPressed)="openEditTask(task)"
-                  (deletePressed)="deleteTask(task)"
-                ></pom-task-box>
-              }
-            </pom-tasks-column>
+        <div class="flex-1 w-full">
+          <div
+            [hidden]="!loading()"
+            class="flex items-center justify-center h-full"
+          >
+            Loading Tasks...
+          </div>
+          <div [hidden]="loading()" class="h-full w-full overflow-x-scroll">
+            <div class="h-full flex gap-2.5 justify-center min-w-fit">
+              <pom-tasks-column
+                label="To Do"
+                color="var(--pomidor-color-tasks-col-todo)"
+              >
+                @for (task of tasksTodo(); track task._id) {
+                  <pom-task-box
+                    [task]="task"
+                    (editPressed)="openEditTask(task)"
+                    (deletePressed)="deleteTask(task)"
+                  ></pom-task-box>
+                }
+              </pom-tasks-column>
 
-            <pom-tasks-column
-              label="In Progress"
-              color="var(--pomidor-color-tasks-col-inprogress)"
-            >
-              @for (task of tasksInProgress(); track task._id) {
-                <pom-task-box
-                  [task]="task"
-                  (editPressed)="openEditTask(task)"
-                  (deletePressed)="deleteTask(task)"
-                ></pom-task-box>
-              }
-            </pom-tasks-column>
+              <pom-tasks-column
+                label="In Progress"
+                color="var(--pomidor-color-tasks-col-inprogress)"
+              >
+                @for (task of tasksInProgress(); track task._id) {
+                  <pom-task-box
+                    [task]="task"
+                    (editPressed)="openEditTask(task)"
+                    (deletePressed)="deleteTask(task)"
+                  ></pom-task-box>
+                }
+              </pom-tasks-column>
 
-            <pom-tasks-column
-              label="Done"
-              color="var(--pomidor-color-tasks-col-done)"
-            >
-              <div class="flex justify-start items-start gap-2 mb-1 flex-wrap">
-                <small class="text-wrap flex-1">{{
-                  doneTasksFilterLabel()
-                }}</small>
-                <pom-done-tasks-filter-popup
-                  #doneTasksFilterPopup
-                  (changeValue)="doneTasksFilter.set($event)"
-                ></pom-done-tasks-filter-popup>
-              </div>
-              @for (task of tasksDone(); track task._id) {
-                <pom-task-box
-                  [task]="task"
-                  (editPressed)="openEditTask(task)"
-                  (deletePressed)="deleteTask(task)"
-                ></pom-task-box>
-              }
-              @if (isDoneTasksLimited()) {
-                <small
-                  class="text-center text-gray-600 dark:text-gray-400 mt-2"
-                >
-                  Showing max of {{ doneTasksFilter().limit }} tasks
-                </small>
-              }
-            </pom-tasks-column>
+              <pom-tasks-column
+                label="Done"
+                color="var(--pomidor-color-tasks-col-done)"
+              >
+                <div class="mb-1">
+                  <p class="text-sm text-wrap flex-1 flex items-center">
+                    {{ doneTasksFilterLabel() }}
+                    <pom-done-tasks-filter-popup
+                      #doneTasksFilterPopup
+                      (changeValue)="doneTasksFilter.set($event)"
+                      (resetClicked)="
+                        this.doneTasksFilterPopup().setValue(
+                          this.DEFAULT_DONE_FILTER
+                        )
+                      "
+                    ></pom-done-tasks-filter-popup>
+                  </p>
+                </div>
+                @for (task of tasksDone(); track task._id) {
+                  <pom-task-box
+                    [task]="task"
+                    (editPressed)="openEditTask(task)"
+                    (deletePressed)="deleteTask(task)"
+                  ></pom-task-box>
+                }
+                @if (isDoneTasksLimited()) {
+                  <small
+                    class="text-center text-gray-600 dark:text-gray-400 mt-2"
+                  >
+                    Showing max of {{ doneTasksFilter().limit }} tasks
+                  </small>
+                }
+              </pom-tasks-column>
+            </div>
           </div>
         </div>
       </div>
@@ -144,42 +160,34 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild("editTaskDlg")
   private editTaskDlg!: EditTaskDlg;
 
-  private doneTasksFilterPopup: Signal<DoneTasksFilterPopup> =
+  doneTasksFilterPopup: Signal<DoneTasksFilterPopup> =
     viewChild.required(DoneTasksFilterPopup);
 
   readonly searchDraft = signal("");
   readonly searchQuery = signal("");
   readonly tasks = signal<Task[]>([]);
-  readonly doneTasksFilter = signal<DoneTasksFilter>({
-    fromDate: new Date(dates.addDays(new Date(), -30)),
-    toDate: dates.makeEndOfDay(new Date()),
+  readonly DEFAULT_DONE_FILTER = {
+    doneFrom: new Date(dates.addDays(new Date(), -30)),
+    doneTo: dates.makeEndOfDay(new Date()),
     limit: 50,
-  });
-
-  readonly filteredTasks = computed(() => {
-    const normalizedSearch = this.searchQuery().trim().toLowerCase();
-    if (!normalizedSearch) {
-      return this.tasks();
-    }
-
-    return this.tasks().filter((task: Task) => {
-      return (
-        task.title.toLowerCase().includes(normalizedSearch) ||
-        task.description.toLowerCase().includes(normalizedSearch)
-      );
-    });
+  };
+  readonly doneTasksFilter = signal<DoneTasksFilter>(this.DEFAULT_DONE_FILTER);
+  readonly filter: Signal<TasksFilter> = computed(() => {
+    return {
+      doneFilter: this.doneTasksFilter(),
+      textMatch: this.searchQuery(),
+    };
   });
 
   readonly tasksTodo = computed(() => {
-    return this.filteredTasks().filter((task: Task) => task.status === "todo");
+    return this.tasks().filter((task: Task) => task.status === "todo");
   });
+
   readonly tasksInProgress = computed(() =>
-    this.filteredTasks().filter((task: Task) => task.status === "inProgress"),
+    this.tasks().filter((task: Task) => task.status === "inProgress"),
   );
   readonly tasksDone = computed(() => {
-    let tasks = this.filteredTasks().filter(
-      (task: Task) => task.status === "done",
-    );
+    let tasks = this.tasks().filter((task: Task) => task.status === "done");
     tasks.sort((a, b) => {
       const aDate = new Date(a.completedAt || 0).getTime();
       const bDate = new Date(b.completedAt || 0).getTime();
@@ -191,18 +199,18 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   readonly doneTasksFilterLabel: Signal<string> = computed(() => {
     const filter = this.doneTasksFilter();
     const DAY_MS = 24 * 60 * 60 * 1000;
-    const days = (Date.now() - filter.fromDate.getTime()) / DAY_MS;
+    const days = (Date.now() - filter.doneFrom.getTime()) / DAY_MS;
     const fullDays = Math.floor(days);
-    const isDefaultRange = dates.isToday(filter.toDate) && fullDays === 30;
+    const isDefaultRange = dates.isToday(filter.doneTo) && fullDays === 30;
 
     if (isDefaultRange) {
       return "Showing within last 30 days";
     }
 
-    const toDateStr = pomidorGlobals.formatDate(filter.toDate);
-    const fromDateStr = pomidorGlobals.formatDate(filter.fromDate);
+    const toDateStr = pomidorGlobals.formatDate(filter.doneTo);
+    const fromDateStr = pomidorGlobals.formatDate(filter.doneFrom);
 
-    if (dates.isToday(filter.toDate)) {
+    if (dates.isToday(filter.doneTo)) {
       return `Showing between ${fromDateStr} and today`;
     }
 
@@ -273,9 +281,9 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     }
     // Reactively invalidate the tracker when the done tasks filter changes
     effect(() => {
-      const filter = this.doneTasksFilter();
+      const filter = this.filter();
       this.tracker?.invalidate();
-      this.doneTasksFilterPopup().setValue(filter);
+      this.doneTasksFilterPopup().setValue(filter.doneFilter);
     });
   }
 
@@ -298,17 +306,10 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     this.tasksService.registerHost(this.editTaskDlg);
   }
   ngOnInit(): void {
-    // Reactively fetch data from the collection
     this.tracker = Tracker.autorun(async () => {
-      const filter = this.doneTasksFilter();
-
-      let handleNotDone = Meteor.subscribe("tasks.notDone");
-      let handleDone = Meteor.subscribe("tasks.done", filter);
-
+      let handle = Meteor.subscribe("tasks", this.filter());
       const pojos = tasks.find({}).fetch() as ServerPojo[];
-
-      this.loading.set(!handleNotDone.ready() || !handleDone.ready());
-
+      this.loading.set(!handle.ready());
       this.tasks.set(
         PoolFactory.instance.getPool(Task).mapCreateOrUpdate(pojos),
       );

@@ -2,34 +2,52 @@ import { Meteor } from "meteor/meteor";
 import { tasks } from "#pomidor/db/tasks/TaskCollection";
 import * as dates from "#pomidor/util/Dates";
 
-export interface DoneTasksFilterParams {
-  fromDate: Date;
-  toDate: Date;
-  limit: number;
+export interface TasksFilter {
+  textMatch?: string;
+  doneFilter: DoneTasksFilter;
 }
 
-Meteor.publish("tasks.notDone", function () {
-  return tasks.find({
-    status: { $in: ["todo", "inProgress"] },
-  });
-});
+export interface DoneTasksFilter {
+  doneFrom: Date;
+  doneTo: Date;
+  limit: number;
+  textMatch?: string;
+}
 
-Meteor.publish("tasks.done", function (filterParams: DoneTasksFilterParams) {
-  const fromDate = dates.makeStartOfDay(filterParams.fromDate);
-  const toDate = dates.makeEndOfDay(filterParams.toDate);
+if (Meteor.isServer) {
+  Meteor.publish("tasks", function (filterParams: TasksFilter) {
+    const doneFrom = dates.makeStartOfDay(filterParams.doneFilter.doneFrom);
+    const doneTo = dates.makeEndOfDay(filterParams.doneFilter.doneTo);
 
-  return tasks.find(
-    {
-      $or: [
+    let textFilter;
+
+    if (filterParams.textMatch) {
+      //@ts-ignore because Meteor's TypeScript complains and it won't let you set compilerOptions.lib to anything newer than ES2024 in tsconfig.json
+      //remove this once it's possible
+      const sanitized = RegExp.escape(filterParams.textMatch);
+      const regex = { $regex: sanitized, $options: "i" };
+      textFilter = { $or: [{ title: regex }, { description: regex }] };
+    }
+
+    const query = {
+      $and: [
         {
-          status: "done",
-          completedAt: {
-            $gte: fromDate,
-            $lte: toDate,
-          },
+          $or: [
+            {
+              status: "done",
+              completedAt: {
+                $gte: doneFrom,
+                $lte: doneTo,
+              },
+            },
+            {
+              status: { $ne: "done" },
+            },
+          ],
         },
+        ...(textFilter ? [textFilter] : []),
       ],
-    },
-    { limit: filterParams.limit },
-  );
-});
+    };
+    return tasks.find(query, { limit: filterParams.doneFilter.limit });
+  });
+}

@@ -5,12 +5,7 @@ import { MatIcon } from "@angular/material/icon";
 import * as dates from "#pomidor/util/Dates";
 import { DialogButtons } from "../util/dialog/DialogButtons";
 import { CursorTooltip } from "../util/CursorTooltip";
-
-export interface DoneTasksFilter {
-  fromDate: Date;
-  toDate: Date;
-  limit: number;
-}
+import { DoneTasksFilter } from "#pomidor/api/tasks/tasksPublications";
 
 @Component({
   selector: "pom-done-tasks-filter-popup",
@@ -29,10 +24,12 @@ export interface DoneTasksFilter {
       cdkOverlayOrigin
       #filterOrigin="cdkOverlayOrigin"
       (click)="open.set(!open())"
-      class="com-patrykmalinowski-avocado-inline-button"
+      class="com-patrykmalinowski-avocado-inline-button inline-flex items-center italic gap-0"
+      style="font-size: inherit; color: inherit"
       cursorTooltip="Edit filter"
     >
-      <mat-icon>settings</mat-icon>
+      <mat-icon style="font-size: inherit; height: auto;">settings</mat-icon>
+      Change...
     </button>
 
     <ng-template
@@ -48,11 +45,12 @@ export interface DoneTasksFilter {
         <div class="rounded-sm shadow-lg p-4 min-w-80">
           <div class="com-patrykmalinowski-pomidor-form">
             @if (value() !== null) {
+              <h3>Filter</h3>
               <label>
                 From Date:
                 <input
                   type="date"
-                  [value]="formatDateForInput(value().fromDate)"
+                  [value]="formatDateForInput(value().doneFrom)"
                   (change)="onFromDateChange($event)"
                   class="border rounded px-2 py-1"
                 />
@@ -62,7 +60,7 @@ export interface DoneTasksFilter {
                 To Date:
                 <input
                   type="date"
-                  [value]="formatDateForInput(value().toDate)"
+                  [value]="formatDateForInput(value().doneTo)"
                   (change)="onToDateChange($event)"
                   class="border rounded px-2 py-1"
                 />
@@ -78,6 +76,13 @@ export interface DoneTasksFilter {
                   class="border rounded px-2 py-1"
                 />
               </label>
+              <button
+                class="max-w-fit"
+                type="button"
+                (click)="this.resetClicked.emit()"
+              >
+                <mat-icon>refresh</mat-icon> Reset
+              </button>
 
               <pom-dialog-buttons
                 [show]="'ok,cancel'"
@@ -95,6 +100,7 @@ export class DoneTasksFilterPopup {
   readonly value = signal<DoneTasksFilter | null>(null);
 
   @Output() changeValue = new EventEmitter<DoneTasksFilter>();
+  @Output() resetClicked = new EventEmitter<void>();
 
   public setValue(value: DoneTasksFilter): void {
     this.value.set(value);
@@ -110,7 +116,7 @@ export class DoneTasksFilterPopup {
     if (input.value) {
       this.value.update((value) => ({
         ...value!,
-        fromDate: new Date(input.value),
+        doneFrom: new Date(input.value),
       }));
     }
   }
@@ -120,7 +126,7 @@ export class DoneTasksFilterPopup {
     if (input.value) {
       this.value.update((value) => ({
         ...value!,
-        toDate: dates.makeEndOfDay(new Date(input.value)),
+        doneTo: dates.makeEndOfDay(new Date(input.value)),
       }));
     }
   }
