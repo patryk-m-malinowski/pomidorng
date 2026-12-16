@@ -3,12 +3,12 @@
  * Selection mode is currently single, but may be extended to multiple selection.
  *
  * Usage:
- * <pomidor-pomidor-table [selection]="ids" (selectionChange)="...">
- *   <pomidor-pomidor-columns>
- *     <pomidor-pomidor-column id="name" title="Name" [width]="180" />
- *   </pomidor-pomidor-columns>
- *   <pomidor-pomidor-row id="1"><td>...</td></pomidor-pomidor-row>
- * </pomidor-pomidor-table>
+ * <pomidor-table [selection]="ids" (selectionChange)="...">
+ *   <pomidor-table-columns>
+ *     <pomidor-table-column id="name" title="Name" [width]="180" />
+ *   </pomidor-table-columns>
+ *   <pomidor-table-row id="1"><td>...</td></pomidor-table-row>
+ * </pomidor-table>
  */
 import { NgTemplateOutlet } from "@angular/common";
 import {
@@ -25,10 +25,10 @@ import {
 } from "@angular/core";
 
 /**
- * Specification of a column of the table. Must be a child of <pomidor-pomidor-columns>.
+ * Specification of a column of the table. Must be a child of <pomidor-table-columns>.
  */
 @Component({
-  selector: "pomidor-pomidor-column",
+  selector: "pomidor-table-column",
   standalone: true,
   template: "",
 })
@@ -55,10 +55,10 @@ export class Column {
 }
 
 /**
- * Groups the <pomidor-pomidor-column> children.
+ * Groups the <pomidor-table-column> children.
  */
 @Component({
-  selector: "pomidor-pomidor-columns",
+  selector: "pomidor-table-columns",
   standalone: true,
   template: "",
 })
@@ -70,7 +70,7 @@ export class Columns {
  * A row of the table. Its children must be <td> elements, one per column.
  */
 @Component({
-  selector: "pomidor-pomidor-row",
+  selector: "pomidor-table-row",
   standalone: true,
   template: `<ng-template #content><ng-content /></ng-template>`,
 })
@@ -88,7 +88,7 @@ interface SortState {
 }
 
 @Component({
-  selector: "pomidor-pomidor-table",
+  selector: "pomidor-table",
   standalone: true,
   imports: [NgTemplateOutlet],
   host: {

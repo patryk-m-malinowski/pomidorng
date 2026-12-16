@@ -133,26 +133,26 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
         </div>
 
         <div class="flex-1 min-h-0">
-          <pomidor-pomidor-table
+          <pomidor-table
             [selection]="selectedUserId() ? [selectedUserId()!] : []"
             selectionMode="single"
             (selectionChange)="selectedUserId.set($event[0] ?? null)"
           >
-            <pomidor-pomidor-columns>
-              <pomidor-pomidor-column
+            <pomidor-table-columns>
+              <pomidor-table-column
                 id="username"
                 title="Username"
                 [width]="180"
               />
-              <pomidor-pomidor-column
+              <pomidor-table-column
                 id="playgroundUser"
                 title="Playground User"
               />
-              <pomidor-pomidor-column id="createdAt" title="Date Joined" />
-              <pomidor-pomidor-column id="lastLogin" title="Last Login" />
-            </pomidor-pomidor-columns>
+              <pomidor-table-column id="createdAt" title="Date Joined" />
+              <pomidor-table-column id="lastLogin" title="Last Login" />
+            </pomidor-table-columns>
             @for (user of users(); track user._id) {
-              <pomidor-pomidor-row [id]="user._id">
+              <pomidor-table-row [id]="user._id">
                 <td class="overflow-hidden">{{ user.username }}</td>
                 <td>{{ user.playgroundUser ? "Yes" : "No" }}</td>
                 <td>{{ formatDate(user.createdAt) }}</td>
@@ -161,9 +161,9 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
                     user.lastLogin ? formatDate(user.lastLogin, true) : "Never"
                   }}
                 </td>
-              </pomidor-pomidor-row>
+              </pomidor-table-row>
             }
-          </pomidor-pomidor-table>
+          </pomidor-table>
         </div>
       </div>
     </ng-template>
