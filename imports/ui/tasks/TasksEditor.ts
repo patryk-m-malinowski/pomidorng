@@ -13,7 +13,7 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
+import { tasksCollection } from "#pomidor/common/tasks/tasksCollection";
 import { Tracker } from "meteor/tracker";
 
 import { Task } from "#pomidor/common/tasks/Task";
@@ -28,8 +28,8 @@ import UserService from "../users/UserService";
 import ProgressPopupService from "../util/dialog/ProgressPopupService";
 import { PoolFactory } from "#pomidor/mso/PoolFactory";
 import { DoneTasksFilterPopup } from "./DoneTasksFilterPopup";
-import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
-import * as dates from "#pomidor/common/util/Dates";
+import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
+import * as dates from "#pomidor/common/util/dates";
 import {
   DoneTasksFilter,
   TasksFilter,

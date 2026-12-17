@@ -1,5 +1,5 @@
-import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { tasksCollection } from "#pomidor/common/tasks/tasksCollection";
+import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import "./unit/mso/mso.test";
 import "./unit/tasks/tasks.test";
 import "./unit/users/users.test";

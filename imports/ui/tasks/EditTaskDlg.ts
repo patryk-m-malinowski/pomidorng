@@ -6,7 +6,7 @@ import { MatIcon } from "@angular/material/icon";
 import { CursorTooltip } from "#pomidor/ui/util/CursorTooltip";
 import { SelectUserDlg } from "#pomidor/ui/users/SelectUserDlg";
 import { UserField } from "./UserField";
-import { TASKS_CONSTANTS } from "#pomidor/common/tasks/TasksConstants";
+import { TASKS_CONSTANTS } from "#pomidor/common/tasks/tasksConstants";
 import type { Task } from "#pomidor/common/tasks/Task";
 import {
   DialogButtons,

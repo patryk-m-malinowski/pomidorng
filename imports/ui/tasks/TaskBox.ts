@@ -7,7 +7,7 @@ import UserService from "../users/UserService";
 import type { Task } from "#pomidor/common/tasks/Task";
 import { CursorTooltip } from "../util/CursorTooltip";
 import CommonDialogsService from "../util/dialog/CommonDialogsService";
-import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
+import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
 
 @Component({
   selector: "pomidor-task-box",

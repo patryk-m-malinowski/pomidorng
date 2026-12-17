@@ -2,11 +2,11 @@ import { Meteor } from "meteor/meteor";
 import { assert } from "chai";
 import * as sinon from "sinon";
 import { assertRejects, callMeteorMethod } from "../../util/TestUtil";
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import {
   getPomidorSettings,
   type PomidorSettings,
-} from "#pomidor/common/PomidorSettings";
+} from "#pomidor/common/getPomidorSettings";
 
 if (Meteor.isServer && !Meteor.isAppTest) {
   describe("users methods", function () {

@@ -1,4 +1,4 @@
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import MsoObject from "#pomidor/mso/MsoObject";
 
 @MsoObject.Class({

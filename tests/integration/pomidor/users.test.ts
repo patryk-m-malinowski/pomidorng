@@ -1,7 +1,7 @@
 import { assert } from "chai";
 import { Browser, chromium } from "playwright";
 import { registerInClient, waitUntil } from "../../util/TestUtil";
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import * as sinon from "sinon";
 import "#pomidor/srv/users/usersMethods";
 import { launchChromium } from "#tests/util/PlaywrightUtil";

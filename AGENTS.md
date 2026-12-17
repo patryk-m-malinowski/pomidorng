@@ -16,6 +16,10 @@ The `tests` folder contains the unit, integration and end-to-end tests.
 ## Mandatory conventions
 
 - No `.js` suffix when `import`ing a TypeScript file.
+- Class names capitalized (as usual)
+- Files which export a class should be named the same as the class and be named ClassName.ts (capitalized)
+- Files which export one function should be named functionName.ts (lowercase)
+- Files which export more than one function/variable should use a suitable module name and be lowercase.
 
 ### let and const and var
 

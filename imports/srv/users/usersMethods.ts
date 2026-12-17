@@ -1,13 +1,13 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
-import * as ConnectionUtils from "#pomidor/srv/ConnectionUtils";
+import * as ConnectionUtils from "#pomidor/srv/connectionUtils";
 import {
   getPomidorUserAsync,
   pomidorUsers,
-} from "#pomidor/common/users/PomidorUsers";
+} from "#pomidor/common/users/pomidorUsers";
 import { MutexByKey } from "#pomidor/common/util/MutexByKey";
-import { getPomidorSettings } from "#pomidor/common/PomidorSettings";
-import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
+import { getPomidorSettings } from "#pomidor/common/getPomidorSettings";
+import { tasksCollection } from "#pomidor/common/tasks/tasksCollection";
 import { reqIsAdmin } from "../apiUtils";
 import { PomidorUser } from "#pomidor/common/users/PomidorUser";
 import MsoObject from "#pomidor/mso/MsoObject";

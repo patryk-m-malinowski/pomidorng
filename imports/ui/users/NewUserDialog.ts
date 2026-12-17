@@ -1,6 +1,6 @@
 import { Component, signal, ViewChild } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { USERS_CONSTANTS } from "#pomidor/common/users/UsersConstants";
+import { USERS_CONSTANTS } from "#pomidor/common/users/usersConstants";
 import { PasswordEditor } from "#pomidor/ui/util/PasswordEditor";
 import { DialogButtons } from "#pomidor/ui/util/dialog/DialogButtons";
 import { StackLayout, StackPage } from "#pomidor/ui/util/StackLayout";

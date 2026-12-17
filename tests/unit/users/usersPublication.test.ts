@@ -1,7 +1,6 @@
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import { assert } from "chai";
 import { callMeteorMethod } from "../../util/TestUtil";
-import { PomidorSettings } from "#pomidor/common/PomidorSettings";
+import { PomidorSettings } from "#pomidor/common/getPomidorSettings";
 import * as sinon from "sinon";
 
 if (Meteor.isServer && Meteor.isTest) {

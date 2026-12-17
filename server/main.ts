@@ -1,9 +1,9 @@
-import * as Dates from "#pomidor/common/util/Dates";
+import * as Dates from "#pomidor/common/util/dates";
 import "#pomidor/srv/users/usersMethods";
 import "#pomidor/srv/users/usersPublications";
 import { Accounts } from "meteor/accounts-base";
 import type { PomidorUser } from "#pomidor/common/users/PomidorUser";
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import { deletePomidorUser } from "#pomidor/srv/users/usersMethods";
 import "#pomidor/srv/tasks/tasksPublications";
 import "#pomidor/srv/tasks/tasksMethods";

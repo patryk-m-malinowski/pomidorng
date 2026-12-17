@@ -2,7 +2,7 @@ import { Injectable, signal } from "@angular/core";
 import { PomidorUser } from "../../common/users/PomidorUser";
 import { PoolFactory } from "../../mso/PoolFactory";
 import type { ServerPojo } from "../../mso/ObjectsPool";
-import { getPomidorUser } from "../../common/users/PomidorUsers";
+import { getPomidorUser } from "../../common/users/pomidorUsers";
 import { Tracker } from "meteor/tracker";
 
 @Injectable({ providedIn: "root" })

@@ -1,4 +1,4 @@
-import { registerInClient } from "#tests/util/TestUtil.js";
+import { registerInClient } from "#tests/util/TestUtil";
 import { launchChromium } from "#tests/util/PlaywrightUtil";
 import { assert } from "chai";
 import { Browser, chromium } from "playwright";

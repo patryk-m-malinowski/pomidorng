@@ -1,5 +1,5 @@
 import { Component, ViewChild, signal } from "@angular/core";
-import { getPomidorSettings } from "#pomidor/common/PomidorSettings";
+import { getPomidorSettings } from "#pomidor/common/getPomidorSettings";
 import { DialogButtons } from "./DialogButtons";
 import { Window } from "./Window";
 

@@ -1,7 +1,7 @@
 import { Component, computed, effect, input, signal } from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
 import type { ServerPojo } from "#pomidor/mso/ObjectsPool";
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import { asyncComputedSignal } from "../../client/util/asyncComputedSignal";
 
 /**

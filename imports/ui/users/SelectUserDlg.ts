@@ -1,6 +1,6 @@
 import { Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
 import { Tracker } from "meteor/tracker";
-import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import { PomidorUser } from "#pomidor/common/users/PomidorUser";
 import type { ServerPojo } from "#pomidor/mso/ObjectsPool";
 import { PoolFactory } from "#pomidor/mso/PoolFactory";

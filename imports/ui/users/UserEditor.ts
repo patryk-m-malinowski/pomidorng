@@ -3,7 +3,7 @@ import { FormsModule } from "@angular/forms";
 import type { PomidorUser } from "#pomidor/common/users/PomidorUser";
 import { CheckBox } from "#pomidor/ui/util/CheckBox";
 import UserService from "#pomidor/ui/users/UserService";
-import { formatDate } from "#pomidor/common/PomidorGlobals";
+import { formatDate } from "#pomidor/common/pomidorGlobals";
 
 @Component({
   selector: "pomidor-user-editor",

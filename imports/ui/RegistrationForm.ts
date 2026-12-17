@@ -3,7 +3,7 @@ import { Component, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Meteor } from "meteor/meteor";
 import { Router } from "@angular/router";
-import { USERS_CONSTANTS } from "#pomidor/common/users/UsersConstants";
+import { USERS_CONSTANTS } from "#pomidor/common/users/usersConstants";
 import { CentralBox } from "./util/CentralBox";
 import { PasswordEditor } from "./util/PasswordEditor";
 import { StackLayout, StackPage } from "./util/StackLayout";

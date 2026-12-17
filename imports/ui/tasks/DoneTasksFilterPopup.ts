@@ -2,7 +2,7 @@ import { Component, EventEmitter, model, Output, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { CdkConnectedOverlay, CdkOverlayOrigin } from "@angular/cdk/overlay";
 import { MatIcon } from "@angular/material/icon";
-import * as dates from "#pomidor/common/util/Dates";
+import * as dates from "#pomidor/common/util/dates";
 import { DialogButtons } from "../util/dialog/DialogButtons";
 import { CursorTooltip } from "../util/CursorTooltip";
 import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
