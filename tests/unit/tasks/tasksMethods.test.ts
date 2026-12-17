@@ -1,4 +1,4 @@
-import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
 import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import { assert } from "chai";
 import * as sinon from "sinon";
@@ -20,7 +20,7 @@ if (Meteor.isServer && Meteor.isTest) {
     });
 
     beforeEach(async function () {
-      await tasks.removeAsync({});
+      await tasksCollection.removeAsync({});
       await pomidorUsers.insertAsync({
         _id: "user1",
         username: "user1",
@@ -50,7 +50,7 @@ if (Meteor.isServer && Meteor.isTest) {
             description: "Test Description",
           },
         );
-        const task = await tasks.findOneAsync(taskId);
+        const task = await tasksCollection.findOneAsync(taskId);
         assert.ok(task);
         assert.equal(task.title, "Test Task");
         assert.equal(task.description, "Test Description");
@@ -91,7 +91,7 @@ if (Meteor.isServer && Meteor.isTest) {
         }
 
         //Remove one task and make sure you can create another one again
-        const randomTask = (await tasks.findOneAsync({}))!;
+        const randomTask = (await tasksCollection.findOneAsync({}))!;
         await callMeteorMethod(
           "pomidor.tasks.Task.delete",
           null,
@@ -126,7 +126,7 @@ if (Meteor.isServer && Meteor.isTest) {
         );
 
         //Remove one task and make sure you can create another one again
-        const randomTask = await tasks.findOneAsync({});
+        const randomTask = await tasksCollection.findOneAsync({});
         assert.ok(randomTask);
         await callMeteorMethod(
           "pomidor.tasks.Task.delete",
@@ -150,7 +150,7 @@ if (Meteor.isServer && Meteor.isTest) {
         } catch (error: any) {
           assert.include(error.message, "title-too-long");
         }
-        const count = await tasks.rawCollection().countDocuments({});
+        const count = await tasksCollection.rawCollection().countDocuments({});
         assert.equal(count, 0, "No tasks should be created for too long title");
       });
       it("rejection: task description too long", async function () {
@@ -166,7 +166,7 @@ if (Meteor.isServer && Meteor.isTest) {
         } catch (error: any) {
           assert.include(error.message, "description-too-long");
         }
-        const count = await tasks.rawCollection().countDocuments({});
+        const count = await tasksCollection.rawCollection().countDocuments({});
         assert.equal(
           count,
           0,
@@ -207,7 +207,7 @@ if (Meteor.isServer && Meteor.isTest) {
           },
         );
         await callMeteorMethod("pomidor.tasks.Task.delete", null, taskId);
-        const task = await tasks.findOneAsync({ _id: taskId });
+        const task = await tasksCollection.findOneAsync({ _id: taskId });
         assert.isNotOk(task);
       });
       it("security: non-authorized users cannot delete tasks", async function () {
@@ -251,7 +251,7 @@ if (Meteor.isServer && Meteor.isTest) {
           "title",
           "Updated Task",
         );
-        const task = await tasks.findOneAsync({ _id: taskId });
+        const task = await tasksCollection.findOneAsync({ _id: taskId });
         assert.equal(task?.title, "Updated Task");
       });
       it("security: non-authorized users cannot update tasks", async function () {
@@ -306,7 +306,7 @@ if (Meteor.isServer && Meteor.isTest) {
       }
       it("reject: title too long", async function () {
         currentUser = "user1";
-        await tasks.insertAsync({
+        await tasksCollection.insertAsync({
           _id: "taskId",
           title: "Test Task",
           description: "Test Description",
@@ -327,7 +327,7 @@ if (Meteor.isServer && Meteor.isTest) {
       });
       it("reject: description too long", async function () {
         currentUser = "user1";
-        await tasks.insertAsync({
+        await tasksCollection.insertAsync({
           _id: "taskId",
           title: "Test Task",
           description: "Test Description",

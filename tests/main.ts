@@ -1,4 +1,4 @@
-import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
 import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import "./unit/mso/mso.test";
 import "./unit/tasks/tasks.test";
@@ -7,7 +7,10 @@ import "./unit/util/util.test";
 
 if (Meteor.isServer) {
   beforeEach(async function () {
-    await Promise.all([pomidorUsers.removeAsync({}), tasks.removeAsync({})]);
+    await Promise.all([
+      pomidorUsers.removeAsync({}),
+      tasksCollection.removeAsync({}),
+    ]);
   });
 }
 

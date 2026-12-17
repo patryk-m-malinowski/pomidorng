@@ -7,7 +7,7 @@ import {
 } from "#pomidor/common/users/PomidorUsers";
 import { MutexByKey } from "#pomidor/common/util/MutexByKey";
 import { getPomidorSettings } from "#pomidor/common/PomidorSettings";
-import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
 import { reqIsAdmin } from "../apiUtils";
 import { PomidorUser } from "#pomidor/common/users/PomidorUser";
 import MsoObject from "#pomidor/mso/MsoObject";
@@ -207,5 +207,5 @@ Meteor.methods({
 export async function deletePomidorUser(id: string) {
   await pomidorUsers.removeAsync(id);
   //delete all tasks created by this user
-  await tasks.removeAsync({ createdBy: id });
+  await tasksCollection.removeAsync({ createdBy: id });
 }

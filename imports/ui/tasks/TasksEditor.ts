@@ -13,7 +13,7 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
 import { Tracker } from "meteor/tracker";
 
 import { Task } from "#pomidor/common/tasks/Task";
@@ -297,7 +297,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   ngOnInit(): void {
     this.tracker = Tracker.autorun(async () => {
       let handle = Meteor.subscribe("pomidor.tasks.Task", this.filter());
-      const pojos = tasks.find({}).fetch() as ServerPojo[];
+      const pojos = tasksCollection.find({}).fetch() as ServerPojo[];
       this.loading.set(!handle.ready());
       this.tasks.set(
         PoolFactory.instance.getPool(Task).mapCreateOrUpdate(pojos),

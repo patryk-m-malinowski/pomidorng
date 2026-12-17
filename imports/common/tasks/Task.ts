@@ -2,6 +2,7 @@ import MsoObject from "#pomidor/mso/MsoObject";
 
 @MsoObject.Class({
   namespace: "pomidor.tasks",
+  collectionName: "tasks.Task",
 })
 export class Task extends MsoObject {
   //ID of user who created the task

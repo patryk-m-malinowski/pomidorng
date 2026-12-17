@@ -1,5 +1,5 @@
 import { Meteor } from "meteor/meteor";
-import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
 import type { Task } from "#pomidor/common/tasks/Task";
 import type { ServerPojo } from "#pomidor/mso/ObjectsPool";
 import { mutexPerUser } from "#pomidor/srv/util/MutexByUser";
@@ -36,9 +36,11 @@ Meteor.methods({
     task: ServerPojo,
   ): Promise<string> {
     if (!(await reqIsAdmin())) {
-      const tasksFromUser = await tasks.rawCollection().countDocuments({
-        createdBy: Meteor.userId()!,
-      });
+      const tasksFromUser = await tasksCollection
+        .rawCollection()
+        .countDocuments({
+          createdBy: Meteor.userId()!,
+        });
 
       if (tasksFromUser >= TASKS_CONSTANTS.MAX_TASKS_PER_USER) {
         throw new Meteor.Error(
@@ -56,7 +58,7 @@ Meteor.methods({
     task.createdBy = Meteor.userId()!;
     let id;
     try {
-      id = await tasks.insertAsync(task);
+      id = await tasksCollection.insertAsync(task);
     } catch (e: any) {
       if (e.code === 11000) {
         return "idExists";
@@ -70,7 +72,7 @@ Meteor.methods({
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");
     }
-    await tasks.removeAsync(taskId);
+    await tasksCollection.removeAsync(taskId);
   },
   "pomidor.tasks.Task.update": async function (
     taskId: string,
@@ -100,7 +102,7 @@ Meteor.methods({
       }
     }
 
-    await tasks.updateAsync(taskId, {
+    await tasksCollection.updateAsync(taskId, {
       $set: changes,
     });
   },

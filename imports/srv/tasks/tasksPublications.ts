@@ -1,5 +1,5 @@
 import { Meteor } from "meteor/meteor";
-import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import { tasksCollection } from "#pomidor/common/tasks/TaskCollection";
 import * as dates from "#pomidor/common/util/Dates";
 
 export interface TasksFilter {
@@ -48,6 +48,8 @@ if (Meteor.isServer) {
         ...(textFilter ? [textFilter] : []),
       ],
     };
-    return tasks.find(query, { limit: filterParams.doneFilter.limit });
+    return tasksCollection.find(query, {
+      limit: filterParams.doneFilter.limit,
+    });
   });
 }
