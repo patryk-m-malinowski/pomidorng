@@ -57,7 +57,7 @@ if (Meteor.isServer && Meteor.isAppTest) {
         "window.msoTestApi.tasksEditor.tasks.length === 1",
       );
 
-      let title = await page.evaluate(
+      const title = await page.evaluate(
         "window.msoTestApi.tasksEditor.tasks[0].title",
       );
       assert.equal(title, "Test Task");
@@ -74,7 +74,7 @@ if (Meteor.isServer && Meteor.isAppTest) {
       await page2.waitForFunction(
         "window.msoTestApi.tasksEditor.tasks.length === 1",
       );
-      let tasksOnPage2: any[] = await page2.evaluate(
+      const tasksOnPage2: any[] = await page2.evaluate(
         "window.msoTestApi.tasksEditor.getTasksSerialized()",
       );
       assert.equal(tasksOnPage2.length, 1);
@@ -220,10 +220,10 @@ if (Meteor.isServer && Meteor.isAppTest) {
       );
 
       // Ensure no errors occurred on either page
-      let errorsOnPage1: any[] = await page1.evaluate(
+      const errorsOnPage1: any[] = await page1.evaluate(
         "!!window.pomidorGlobalError",
       );
-      let errorsOnPage2: any[] = await page2.evaluate(
+      const errorsOnPage2: any[] = await page2.evaluate(
         "!!window.pomidorGlobalError",
       );
       assert.isFalse(errorsOnPage1);

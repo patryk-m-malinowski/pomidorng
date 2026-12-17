@@ -244,7 +244,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
 
   async deleteTask(task: Task): Promise<void> {
     if (task.status === "done") {
-      let userInput = await this.dialogsApi.showPrompt(
+      const userInput = await this.dialogsApi.showPrompt(
         "Delete task",
         "This task is marked as done. Completed tasks should not be deleted and should be kept in the system for record-keeping purposes. " +
           "If you really, really believe this task was created in error and should not exist, type the text exactly 'Yes, do as I say!' (without quotes)",
@@ -259,7 +259,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
         "Task deleted successfully",
       );
     } else {
-      let confirm = await this.dialogsApi.showConfirmation(
+      const confirm = await this.dialogsApi.showConfirmation(
         "Delete Task",
         "Are you sure you want to delete this task?",
       );
@@ -283,7 +283,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
 
   async createTask(): Promise<void> {
     let task = new Task();
-    let okPressed = await this.tasksService.editDlg.open("new", task);
+    const okPressed = await this.tasksService.editDlg.open("new", task);
     if (okPressed) {
       let progressTask = this.progressPopupService.addTask("Creating task...");
       await task.register();

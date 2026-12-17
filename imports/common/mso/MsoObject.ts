@@ -68,7 +68,7 @@ export default abstract class MsoObject {
    */
   public static Class(options: ClassDecOptions) {
     return function (constructor: new () => MsoObject) {
-      let meta: ClassMeta = {
+      const meta: ClassMeta = {
         fqName: `${options.namespace}.${constructor.name}`,
         collectionName: options.namespace,
         clientRegisterable: true,
@@ -82,7 +82,7 @@ export default abstract class MsoObject {
    * @decorator
    */
   public static Property(options?: PropertyDecOptions) {
-    let meta: PropertyMeta = {
+    const meta: PropertyMeta = {
       client: "readwrite",
       ...options,
     };
@@ -131,7 +131,7 @@ export default abstract class MsoObject {
         `Class metadata is not defined for ${this.constructor.name}. Did you forget to add the @MsoObject.Class decorator?`,
       );
     }
-    for (let property in this[symProperties]) {
+    for (const property in this[symProperties]) {
       this.propertySignals[property] = signal(undefined);
     }
   }
@@ -176,7 +176,7 @@ export default abstract class MsoObject {
       this.pendingServerData = source;
       return;
     }
-    for (let prop in source) {
+    for (const prop in source) {
       this.setPropertyFromServer(prop, (source as any)[prop]);
     }
   }
@@ -202,7 +202,7 @@ export default abstract class MsoObject {
     try {
       this.copyInitValues();
 
-      let meta = MsoObject.getClassMeta(
+      const meta = MsoObject.getClassMeta(
         this.constructor as new () => MsoObject,
       );
       if (Meteor.isServer) {
@@ -221,7 +221,7 @@ export default abstract class MsoObject {
             continue;
           }
           pool.addObject(this);
-          let out = await Meteor.callAsync(
+          const out = await Meteor.callAsync(
             meta.fqName + ".insert",
             this.serialize(),
           );
@@ -269,7 +269,9 @@ export default abstract class MsoObject {
 
     this.deleted = true;
 
-    let meta = MsoObject.getClassMeta(this.constructor as new () => MsoObject);
+    const meta = MsoObject.getClassMeta(
+      this.constructor as new () => MsoObject,
+    );
     if (Meteor.isServer) {
       const collection = getServerCollection(meta.collectionName);
       await collection.removeAsync(this._id);
@@ -287,7 +289,7 @@ export default abstract class MsoObject {
    */
   public getRemoteProperty(propertyKey: string): any {
     const signal = this.propertySignals[propertyKey];
-    let value = signal();
+    const value = signal();
     if (value === undefined) {
       if (!this.registered) {
         return this[symProperties][propertyKey].init;
@@ -307,7 +309,7 @@ export default abstract class MsoObject {
    */
   public setRemoteProperty(propertyKey: string, value: any): void {
     const signal = this.propertySignals[propertyKey];
-    let oldValue = signal();
+    const oldValue = signal();
     if (value !== oldValue) {
       if (!this.updatingFromServer && this.registered) {
         if (this.deleted) {
@@ -336,7 +338,9 @@ export default abstract class MsoObject {
     if (this.deleted) {
       throw new Error(`Cannot change properties on a deleted object.`);
     }
-    let meta = MsoObject.getClassMeta(this.constructor as new () => MsoObject);
+    const meta = MsoObject.getClassMeta(
+      this.constructor as new () => MsoObject,
+    );
     if (Meteor.isClient) {
       if (this[symProperties][propertyKey]?.client !== "readwrite") {
         throw new Error(`Cannot change readonly property '${propertyKey}'.`);
@@ -388,8 +392,8 @@ export default abstract class MsoObject {
   }
 
   public serialize(): ServerPojo {
-    let obj = { _id: this._id } as ServerPojo;
-    for (let propertyKey in this[symProperties] ?? {}) {
+    const obj = { _id: this._id } as ServerPojo;
+    for (const propertyKey in this[symProperties] ?? {}) {
       const value = this.propertySignals[propertyKey]();
       if (value !== undefined) {
         obj[propertyKey] = value;
@@ -403,9 +407,9 @@ export default abstract class MsoObject {
    * are are still undefined.
    */
   private copyInitValues(): void {
-    for (let propertyKey in this[symProperties] ?? {}) {
+    for (const propertyKey in this[symProperties] ?? {}) {
       const meta = this[symProperties][propertyKey];
-      let initValue = meta.init;
+      const initValue = meta.init;
       let value = this.propertySignals[propertyKey]();
 
       if (value === undefined) {

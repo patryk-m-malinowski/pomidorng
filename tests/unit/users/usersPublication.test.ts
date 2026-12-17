@@ -6,7 +6,7 @@ import * as sinon from "sinon";
 
 if (Meteor.isServer && Meteor.isTest) {
   describe("users publication", function () {
-    let settings: PomidorSettings = {
+    const settings: PomidorSettings = {
       public: {
         developer: {
           fullName: "John Smith",
@@ -40,7 +40,7 @@ if (Meteor.isServer && Meteor.isTest) {
         "pomidor.users.PomidorUser"
       ].call(null);
 
-      let users = await cursor.fetchAsync();
+      const users = await cursor.fetchAsync();
       assert.isArray(users, "Expected users to be an array");
       assert.isTrue(users.length > 0, "Expected at least one user");
       assert.equal(

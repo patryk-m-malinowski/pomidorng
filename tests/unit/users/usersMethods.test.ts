@@ -16,7 +16,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
     let setUsernameStub: sinon.SinonStub;
     let setPasswordAsyncStub: sinon.SinonStub;
     let createUserAsyncSpy: sinon.SinonSpy;
-    let settings: PomidorSettings = {
+    const settings: PomidorSettings = {
       public: {
         developer: {
           fullName: "John Smith",
@@ -43,7 +43,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
 
       const addUser = async (user: any) => {
         user.registrationIp = "none";
-        let id = await pomidorUsers.insertAsync(user);
+        const id = await pomidorUsers.insertAsync(user);
         if (!user.username) throw new Error();
         userIds[user.username as string] = id;
         return id;
@@ -158,7 +158,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         const results = await Promise.all(promises);
 
         const rejected = results.filter((r) => r.error === "username-taken");
-        let count = await pomidorUsers
+        const count = await pomidorUsers
           .rawCollection()
           .countDocuments({ username });
 
@@ -190,7 +190,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       });
 
       it("security: users registration limit", async function () {
-        let limit = getPomidorSettings().public.users.maxAccountsPerIp;
+        const limit = getPomidorSettings().public.users.maxAccountsPerIp;
         for (let i = 0; i < limit; i++) {
           await callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
             username: `test${i}`,
@@ -198,7 +198,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           });
         }
 
-        let result = await callMeteorMethod(
+        const result = await callMeteorMethod(
           "pomidor.users.PomidorUser.insert",
           context,
           {
@@ -218,11 +218,11 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           },
         );
 
-        let nonExistentUser = await pomidorUsers.findOneAsync({
+        const nonExistentUser = await pomidorUsers.findOneAsync({
           username: `testfail`,
         });
         assert.notOk(nonExistentUser);
-        let user = await pomidorUsers.findOneAsync({
+        const user = await pomidorUsers.findOneAsync({
           username: `testotheraddr`,
         });
         assert.ok(user);
@@ -232,7 +232,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
 
       it("success: accounts limit: max users register in parallel", async function () {
         let promises: Promise<any>[] = [];
-        let initialCount = await pomidorUsers
+        const initialCount = await pomidorUsers
           .rawCollection()
           .countDocuments({});
         for (
@@ -248,7 +248,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           );
         }
         await Promise.all(promises);
-        let count = await pomidorUsers.rawCollection().countDocuments({});
+        const count = await pomidorUsers.rawCollection().countDocuments({});
         assert.equal(
           count - initialCount,
           getPomidorSettings().public.users.maxAccountsPerIp,
@@ -257,7 +257,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
 
       it("security: failure: one user too many register in parallel", async function () {
         let promises: Promise<any>[] = [];
-        let initialCount = await pomidorUsers
+        const initialCount = await pomidorUsers
           .rawCollection()
           .countDocuments({});
         for (
@@ -272,8 +272,8 @@ if (Meteor.isServer && !Meteor.isAppTest) {
             }),
           );
         }
-        let results = await Promise.all(promises);
-        let rejected = results.filter(
+        const results = await Promise.all(promises);
+        const rejected = results.filter(
           (r) => r.error === "account-limit-reached",
         );
         assert.equal(
@@ -286,7 +286,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           "account-limit-reached",
           "Rejected reason should indicate account limit reached",
         );
-        let count = await pomidorUsers.rawCollection().countDocuments({});
+        const count = await pomidorUsers.rawCollection().countDocuments({});
         assert.equal(
           count - initialCount,
           getPomidorSettings().public.users.maxAccountsPerIp,
@@ -329,7 +329,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           userIds.user2,
         );
         assert.deepEqual(removeAsyncSpy.args, [[userIds.user2]]);
-        let present = await pomidorUsers.findOneAsync(userIds.user2);
+        const present = await pomidorUsers.findOneAsync(userIds.user2);
         assert.notOk(present);
       });
       it("security: cannot delete user if unauthenticated", async function () {
@@ -392,7 +392,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           userIds.playground1,
         );
         assert.deepEqual(removeAsyncSpy.args, [[userIds.playground1]]);
-        let user = await pomidorUsers.findOneAsync(userIds.playground1);
+        const user = await pomidorUsers.findOneAsync(userIds.playground1);
         assert.notOk(user);
       });
       it("success: can safely delete a non-existent user", async function () {
@@ -472,7 +472,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         assert.deepEqual(updateSpy.args, [
           [userIds.user2, { $set: { isAdmin: true } }],
         ]);
-        let user = await pomidorUsers.findOneAsync({ _id: userIds.user2 });
+        const user = await pomidorUsers.findOneAsync({ _id: userIds.user2 });
         assert.isTrue(user!.isAdmin);
       });
 

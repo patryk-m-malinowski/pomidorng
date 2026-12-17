@@ -77,7 +77,7 @@ if (Meteor.isClient && !Meteor.isAppTest) {
           throw new Error("Unexpected method call: " + methodName);
         }
 
-        let endName = methodName.split(".").pop();
+        const endName = methodName.split(".").pop();
         return serverMethods[endName!].apply(null, args);
       });
       updateSpy = sandbox.spy(serverMethods, "update");
@@ -111,7 +111,7 @@ if (Meteor.isClient && !Meteor.isAppTest) {
     });
 
     it("changing properties should call update method", async function () {
-      let serverData: any = {
+      const serverData: any = {
         _id: Random.id(),
         name: "Initial name",
       };
@@ -130,9 +130,9 @@ if (Meteor.isClient && !Meteor.isAppTest) {
     });
 
     it("updating from server correct behaviour", async function () {
-      let serverData = { _id: Random.id(), barcode: "7890", name: "Walnuts" };
+      const serverData = { _id: Random.id(), barcode: "7890", name: "Walnuts" };
       const pool = PoolFactory.instance.getPool(StockItem);
-      let item = pool.createOrUpdate(serverData);
+      const item = pool.createOrUpdate(serverData);
       assert.equal(
         item.barcode,
         serverData.barcode,
@@ -152,12 +152,12 @@ if (Meteor.isClient && !Meteor.isAppTest) {
     });
 
     it("Error thrown when attempting to access property not sent by server", async function () {
-      let serverData = { _id: Random.id(), barcode: "7890" };
+      const serverData = { _id: Random.id(), barcode: "7890" };
       const pool = PoolFactory.instance.getPool(StockItem);
-      let item = pool.createOrUpdate(serverData);
+      const item = pool.createOrUpdate(serverData);
 
       try {
-        let name = item.name;
+        const name = item.name;
         assert.fail("Accessing property 'name' should throw an error");
       } catch (e) {
         assert.instanceOf(e, Error, "Property 'name' is not available.");
@@ -171,13 +171,13 @@ if (Meteor.isClient && !Meteor.isAppTest) {
         readonly: "readonlyValue",
       };
       const pool = PoolFactory.instance.getPool(StockItem);
-      let item = pool.createOrUpdate(serverData);
+      const item = pool.createOrUpdate(serverData);
 
       Object.assign(serverData, {
         barcode: "707",
         description: "It's yummy!",
       });
-      let item2 = pool.createOrUpdate(serverData);
+      const item2 = pool.createOrUpdate(serverData);
 
       assert.equal(
         item,
@@ -357,7 +357,7 @@ if (Meteor.isClient && !Meteor.isAppTest) {
           item._id,
           "Item should have an _id before server data is applied",
         );
-        let serverData = {
+        const serverData = {
           _id: item._id,
           name: "Server name",
           description: "Server description",

@@ -17,7 +17,7 @@ export function addHours(date: Date, hours: number): Date {
 }
 
 export function isToday(date: Date): boolean {
-  let today = new Date();
+  const today = new Date();
   return (
     date.getFullYear() === today.getFullYear() &&
     date.getMonth() === today.getMonth() &&

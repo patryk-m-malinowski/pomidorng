@@ -41,7 +41,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         assert.equal(e, "oops!", "Error should be propagated");
       }
 
-      let t4result = await promise;
+      const t4result = await promise;
       assert.equal(
         out,
         "t1s,t3s,t1e,t2s,t2e,t4s,t4e,",

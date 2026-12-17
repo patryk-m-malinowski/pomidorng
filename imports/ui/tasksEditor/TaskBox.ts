@@ -100,7 +100,7 @@ export class TaskBox {
 
   async onMoveLeftPressed() {
     if (this.task.status === "done") {
-      let confirm = await this.dialogsApi.showConfirmation(
+      const confirm = await this.dialogsApi.showConfirmation(
         "Move task from done?",
         "This task has already been marked as done. Are you sure you want to change its status?",
       );

@@ -11,4 +11,4 @@ description: Convention on how to write Angular components
 
 - Do not use `styles` in component decorator.
 - For button press callbacks, they should be named `onActionNamePressed`, e.g. `onDeletePressed`.
-- State the type clearly for computed signal properties (e.g. `readonly label: Signal<string> = computed(...)`)
+- State the type clearly for signal properties (e.g. `readonly label: Signal<string> = computed(...)`)

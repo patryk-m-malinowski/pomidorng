@@ -9,8 +9,8 @@ import "#pomidor/api/tasks/tasksPublications";
 import "#pomidor/api/tasks/tasksMethods";
 
 async function cleanupOldUsers() {
-  let cutoffDate = Dates.addDays(new Date(), -7);
-  let toDelete = await pomidorUsers
+  const cutoffDate = Dates.addDays(new Date(), -7);
+  const toDelete = await pomidorUsers
     .rawCollection()
     .find(
       { isAdmin: { $ne: true }, lastLogin: { $lt: cutoffDate } },

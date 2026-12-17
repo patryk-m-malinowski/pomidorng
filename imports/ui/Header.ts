@@ -69,7 +69,7 @@ export class Header {
 
   async onLogoClick(): Promise<void> {
     if (this.isApp) {
-      let confirm = await this.dialogsApi.showConfirmation(
+      const confirm = await this.dialogsApi.showConfirmation(
         "Go back to main page",
         "Are you sure you want to go back to the main page?",
       );

@@ -89,7 +89,7 @@ export class CallTracker {
    */
   //@ts-ignore
   private printDebug() {
-    let info = {
+    const info = {
       pendingRequests: this.nRequests(),
       timerId: this.timerId,
       offline: this.offline(),

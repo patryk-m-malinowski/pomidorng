@@ -18,10 +18,10 @@ export default class PendingRequestsService {
 }
 
 function monkeyPatchCallAsync(tracker: CallTracker) {
-  let impl = Meteor.callAsync;
+  const impl = Meteor.callAsync;
   function newImpl(this: any): typeof Meteor.callAsync {
     tracker.beginRequest();
-    let promise = impl.apply(this, arguments as any);
+    const promise = impl.apply(this, arguments as any);
     promise.finally(() => tracker.endRequest());
     return promise as any;
   }

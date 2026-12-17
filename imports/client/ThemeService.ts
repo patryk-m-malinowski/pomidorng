@@ -27,7 +27,8 @@ export default class ThemeService {
     (window.localStorage.getItem("pomidor.theme") as ThemeId) || "system",
   );
   public activeTheme = computed(() => {
-    let systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
+    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+      .matches
       ? "dark"
       : ("light" as "dark" | "light");
     return this.userChoice() == "system" ? systemTheme : this.userChoice();

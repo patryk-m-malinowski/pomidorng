@@ -85,7 +85,7 @@ if (Meteor.isServer && Meteor.isAppTest) {
       await page.evaluate(
         "window.pomidorTestApi.users.getCurrentUser().isAdmin = true",
       );
-      let user = await pomidorUsers.findOneAsync({ username: "user1" });
+      const user = await pomidorUsers.findOneAsync({ username: "user1" });
       assert.ok(user);
       await waitUntil(
         async () => updateSpy.calledOnceWith(user._id, "isAdmin", true), //

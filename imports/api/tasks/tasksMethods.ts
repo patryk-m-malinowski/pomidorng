@@ -36,7 +36,7 @@ Meteor.methods({
     task: ServerPojo,
   ): Promise<string> {
     if (!(await reqIsAdmin())) {
-      let tasksFromUser = await tasks.rawCollection().countDocuments({
+      const tasksFromUser = await tasks.rawCollection().countDocuments({
         createdBy: Meteor.userId()!,
       });
 

@@ -63,7 +63,7 @@ if (Meteor.isServer && Meteor.isAppTest) {
             .locator(`button[data-button-name='${buttonName}']`)
             .click();
 
-          let result = await page.evaluate(
+          const result = await page.evaluate(
             () => window.pomidorTestApi.commonDialogs.promise,
           );
           await page.waitForSelector(

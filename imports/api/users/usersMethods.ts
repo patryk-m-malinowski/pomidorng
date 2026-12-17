@@ -63,7 +63,7 @@ Meteor.methods({
     userId: string,
     password: string,
   ): Promise<void> {
-    let user = await pomidorUsers.findOneAsync(userId);
+    const user = await pomidorUsers.findOneAsync(userId);
     if (!user) {
       //perhaps it's been deleted
       return;
@@ -96,7 +96,7 @@ Meteor.methods({
     if (username.length > 32 || password.length > 32) {
       throw new Meteor.Error("overflow", "Username or password too long");
     }
-    let ipHash = ConnectionUtils.getClientIpHash(
+    const ipHash = ConnectionUtils.getClientIpHash(
       this.connection!.clientAddress,
     );
     async function impl() {
@@ -111,7 +111,7 @@ Meteor.methods({
       //first check for abuse of the registration system by checking if we have exceeded the limit of registrations per IP address
 
       if (maxAccountsPerIp) {
-        let registrationsFromIp = await pomidorUsers
+        const registrationsFromIp = await pomidorUsers
           .rawCollection()
           .countDocuments({ registrationIp: ipHash });
         if (registrationsFromIp >= maxAccountsPerIp) {
@@ -124,7 +124,7 @@ Meteor.methods({
         playgroundUser: playgroundUser,
       };
 
-      let propertiesMeta = MsoObject.getPropertiesMeta(PomidorUser);
+      const propertiesMeta = MsoObject.getPropertiesMeta(PomidorUser);
 
       //Go through every property in PomidorUser class and set the init values if not defined
       for (const propName of Object.keys(propertiesMeta)) {
@@ -164,13 +164,13 @@ Meteor.methods({
   "pomidor.users.PomidorUser.delete": async function (
     id: string,
   ): Promise<void> {
-    let user = await pomidorUsers.findOneAsync(id);
+    const user = await pomidorUsers.findOneAsync(id);
 
     if (!user) {
       return;
     }
 
-    let admin = await reqIsAdmin();
+    const admin = await reqIsAdmin();
     //Users can remove themselves
     //Admins can remove anyone
     //Playground users can be removed by any registered user
