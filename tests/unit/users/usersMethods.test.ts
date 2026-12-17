@@ -133,7 +133,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
               username: "test",
               password: "password",
               playgroundUser: true,
-            }), //cbh
+            }),
           "not-authorized",
           "Method call does not reject as expected.",
         );

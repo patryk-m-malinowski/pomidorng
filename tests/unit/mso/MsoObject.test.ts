@@ -380,7 +380,7 @@ if (Meteor.isClient && !Meteor.isAppTest) {
       sinon.assert.notCalled(updateSpy);
     });
 
-    it("Error when client-editable property has not been set and has not init value", async function () {
+    it("Error when client-editable property has not been set and has no init value", async function () {
       @MsoObject.Class({
         namespace: "pomidor.test",
       })
@@ -399,7 +399,7 @@ if (Meteor.isClient && !Meteor.isAppTest) {
         assert.instanceOf(
           e,
           Error,
-          "Client-editable property 'foo' is undefined and has no init value", //cbh
+          "Client-editable property 'foo' is undefined and has no init value",
         );
       }
     });
