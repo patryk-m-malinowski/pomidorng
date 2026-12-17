@@ -20,7 +20,7 @@ import { MyProfileEditor } from "#pomidor/ui/users/MyProfileEditor";
 import { UsersEditor } from "#pomidor/ui/users/UsersEditor";
 
 @Component({
-  selector: "pom-main-ui",
+  selector: "pomidor-main-ui",
   standalone: true,
   imports: [CommonModule, CdkPortal, HeaderTabs, HeaderMenu, MatIcon],
   host: {
@@ -40,14 +40,14 @@ import { UsersEditor } from "#pomidor/ui/users/UsersEditor";
 
     <ng-template cdkPortal #rightPortal="cdkPortal">
       <div class="hidden lg:block h-full">
-        <pom-header-tabs
+        <pomidor-header-tabs
           [pages]="pages"
           [(selectedPage)]="selectedPage"
-        ></pom-header-tabs>
+        ></pomidor-header-tabs>
       </div>
 
       <div class="flex lg:hidden items-center justify-center h-full">
-        <pom-header-menu [(open)]="isMenuOpen"></pom-header-menu>
+        <pomidor-header-menu [(open)]="isMenuOpen"></pomidor-header-menu>
       </div>
     </ng-template>
 

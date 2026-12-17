@@ -7,7 +7,7 @@ import CommonDialogsService from "./util/dialog/CommonDialogsService";
 import { Router } from "@angular/router";
 
 @Component({
-  selector: "pom-header",
+  selector: "pomidor-header",
   standalone: true,
   imports: [CdkPortalOutlet, ThemeSelector, SaveIndicator],
   template: `
@@ -39,7 +39,7 @@ import { Router } from "@angular/router";
 
         @if (isApp) {
           <div class="border-l border-l-white h-[80%]"></div>
-          <pom-save-indicator />
+          <pomidor-save-indicator />
         }
       </div>
 
@@ -48,9 +48,9 @@ import { Router } from "@angular/router";
           <ng-template [cdkPortalOutlet]="headerPortalService.rightPortal()" />
         </div>
         <div class="border-l border-l-white h-[80%]"></div>
-        <pom-theme-selector
+        <pomidor-theme-selector
           class="h-full flex items-center justify-center"
-        ></pom-theme-selector>
+        ></pomidor-theme-selector>
       </div>
     </div>
 

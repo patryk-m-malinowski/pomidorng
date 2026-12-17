@@ -4,7 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { MatIcon } from "@angular/material/icon";
 
 @Component({
-  selector: "pom-search-field",
+  selector: "pomidor-search-field",
   standalone: true,
   imports: [CommonModule, FormsModule, MatIcon],
   template: `

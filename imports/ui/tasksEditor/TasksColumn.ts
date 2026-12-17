@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, Input } from "@angular/core";
 
 @Component({
-  selector: "pom-tasks-column",
+  selector: "pomidor-tasks-column",
   standalone: true,
   imports: [CommonModule],
   template: `

@@ -6,7 +6,7 @@ import UserService from "#pomidor/ui/UserService";
 import { formatDate } from "#pomidor/common/PomidorGlobals";
 
 @Component({
-  selector: "pom-user-editor",
+  selector: "pomidor-user-editor",
   standalone: true,
   imports: [FormsModule, CheckBox],
   template: `
@@ -29,7 +29,7 @@ import { formatDate } from "#pomidor/common/PomidorGlobals";
           Last Logged In:
           <span>{{ lastLogin() }}</span>
         </p>
-        <pom-check-box
+        <pomidor-check-box
           label="Admin"
           [disabled]="!canEditAdmin()"
           [readOnly]="!!currentUser() && !currentUser()!.isAdmin"

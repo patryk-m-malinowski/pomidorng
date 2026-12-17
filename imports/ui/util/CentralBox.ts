@@ -1,7 +1,7 @@
 import { Component } from "@angular/core";
 
 @Component({
-  selector: "pom-central-box",
+  selector: "pomidor-central-box",
   standalone: true,
   template: `
     <div

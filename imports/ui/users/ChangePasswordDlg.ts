@@ -11,7 +11,7 @@ export interface ChangePasswordResult {
 }
 
 @Component({
-  selector: "pom-change-password-dlg",
+  selector: "pomidor-change-password-dlg",
   standalone: true,
   imports: [
     FormsModule,
@@ -22,7 +22,7 @@ export interface ChangePasswordResult {
     StackPage,
   ],
   template: `
-    <pom-submittable-dlg title="Change Password">
+    <pomidor-submittable-dlg title="Change Password">
       <form ngNativeValidate class="pomidor-form" (ngSubmit)="onSubmit()">
         <input
           hidden
@@ -34,7 +34,7 @@ export interface ChangePasswordResult {
         @if (!isAdmin) {
           <label>
             Current Password:
-            <pom-password-editor
+            <pomidor-password-editor
               name="currentPassword"
               autocomplete="current-password"
               [(ngModel)]="currentPassword"
@@ -43,7 +43,7 @@ export interface ChangePasswordResult {
         }
         <label>
           New Password:
-          <pom-password-editor
+          <pomidor-password-editor
             name="newPassword"
             autocomplete="new-password"
             [(ngModel)]="password"
@@ -51,25 +51,25 @@ export interface ChangePasswordResult {
         </label>
         <label>
           Confirm Password:
-          <pom-password-editor
+          <pomidor-password-editor
             name="confirmPassword"
             autocomplete="new-password"
             [(ngModel)]="confirmPassword"
           />
         </label>
-        <pom-stack-layout [selection]="errorMessage()">
-          <pom-stack-page id="passwords-do-not-match">
+        <pomidor-stack-layout [selection]="errorMessage()">
+          <pomidor-stack-page id="passwords-do-not-match">
             <p class="com-patrykmalinowski-avocado-error-message">
               Passwords do not match.
             </p>
-          </pom-stack-page>
-        </pom-stack-layout>
-        <pom-dialog-buttons
+          </pomidor-stack-page>
+        </pomidor-stack-layout>
+        <pomidor-dialog-buttons
           [show]="['ok', 'cancel']"
           (press)="onDlgButton($event)"
-        ></pom-dialog-buttons>
+        ></pomidor-dialog-buttons>
       </form>
-    </pom-submittable-dlg>
+    </pomidor-submittable-dlg>
   `,
 })
 export class ChangePasswordDlg {

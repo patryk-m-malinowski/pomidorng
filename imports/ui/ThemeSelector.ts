@@ -7,7 +7,7 @@ import ThemeService, {
 import { MatIcon } from "@angular/material/icon";
 
 @Component({
-  selector: "pom-theme-selector",
+  selector: "pomidor-theme-selector",
   standalone: true,
   imports: [MatIcon, CdkConnectedOverlay, CdkOverlayOrigin],
   template: `

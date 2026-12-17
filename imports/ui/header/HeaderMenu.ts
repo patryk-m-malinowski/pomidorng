@@ -3,7 +3,7 @@ import { Component, model } from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
 
 @Component({
-  selector: "pom-header-menu",
+  selector: "pomidor-header-menu",
   standalone: true,
   imports: [CommonModule, MatIcon],
   template: `

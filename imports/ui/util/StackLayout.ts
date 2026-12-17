@@ -9,7 +9,7 @@ import {
 } from "@angular/core";
 
 @Component({
-  selector: "pom-stack-page",
+  selector: "pomidor-stack-page",
   standalone: true,
   template: "<ng-content></ng-content>",
 })
@@ -42,7 +42,7 @@ export class StackPage {
 }
 
 @Component({
-  selector: "pom-stack-layout",
+  selector: "pomidor-stack-layout",
   standalone: true,
   template: `
     <div style="display: grid;">

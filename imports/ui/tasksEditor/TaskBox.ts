@@ -10,7 +10,7 @@ import CommonDialogsService from "../util/dialog/CommonDialogsService";
 import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
 
 @Component({
-  selector: "pom-task-box",
+  selector: "pomidor-task-box",
   standalone: true,
   imports: [CommonModule, MatIcon, CursorTooltip, UserField],
   template: `
@@ -69,7 +69,7 @@ import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
         </div>
       }
       @if (task.assignedTo) {
-        <pom-user-field userId="{{ task.assignedTo }}"></pom-user-field>
+        <pomidor-user-field userId="{{ task.assignedTo }}"></pomidor-user-field>
       } @else {
         <div class="flex items-center gap-1">
           <mat-icon>account_circle</mat-icon>

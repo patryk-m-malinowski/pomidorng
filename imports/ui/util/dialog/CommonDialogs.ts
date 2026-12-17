@@ -10,14 +10,22 @@ import { PromptDlg } from "./PromptDlg";
 import CommonDialogsService from "./CommonDialogsService";
 
 @Component({
-  selector: "pom-common-dialogs",
+  selector: "pomidor-common-dialogs",
   standalone: true,
   imports: [CommonDlg, PromptDlg],
   template: `
-    <pom-common-dlg #confirmDlg buttons="yes,no" icon="help"></pom-common-dlg>
-    <pom-common-dlg #errorDlg buttons="ok" icon="error"></pom-common-dlg>
-    <pom-prompt-dlg #promptDlg></pom-prompt-dlg>
-    <pom-common-dlg #infoDlg buttons="ok" icon="info"></pom-common-dlg>
+    <pomidor-common-dlg
+      #confirmDlg
+      buttons="yes,no"
+      icon="help"
+    ></pomidor-common-dlg>
+    <pomidor-common-dlg
+      #errorDlg
+      buttons="ok"
+      icon="error"
+    ></pomidor-common-dlg>
+    <pomidor-prompt-dlg #promptDlg></pomidor-prompt-dlg>
+    <pomidor-common-dlg #infoDlg buttons="ok" icon="info"></pomidor-common-dlg>
   `,
 })
 export class CommonDialogs implements AfterViewInit, OnDestroy {

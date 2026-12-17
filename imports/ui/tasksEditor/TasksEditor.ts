@@ -36,7 +36,7 @@ import {
 } from "#pomidor/api/tasks/tasksPublications.js";
 
 @Component({
-  selector: "pom-tasks-editor",
+  selector: "pomidor-tasks-editor",
   standalone: true,
   imports: [
     CommonModule,
@@ -53,13 +53,13 @@ import {
           class="com-patrykmalinowski-avocado-toolbar flex items-center gap-1.5"
         >
           <div class="w-full max-w-sm flex-none">
-            <pom-search-field
+            <pomidor-search-field
               placeholder="Search tasks"
               [value]="searchDraft()"
               (valueChange)="searchDraft.set($event)"
               (search)="searchQuery.set($event)"
               (clear)="clearSearch()"
-            ></pom-search-field>
+            ></pomidor-search-field>
           </div>
 
           <button
@@ -80,40 +80,40 @@ import {
           </div>
           <div [hidden]="loading()" class="h-full w-full overflow-x-scroll">
             <div class="h-full flex gap-2.5 justify-center min-w-fit">
-              <pom-tasks-column
+              <pomidor-tasks-column
                 label="To Do"
                 color="var(--pomidor-color-tasks-col-todo)"
               >
                 @for (task of tasksTodo(); track task._id) {
-                  <pom-task-box
+                  <pomidor-task-box
                     [task]="task"
                     (editPressed)="openEditTask(task)"
                     (deletePressed)="deleteTask(task)"
-                  ></pom-task-box>
+                  ></pomidor-task-box>
                 }
-              </pom-tasks-column>
+              </pomidor-tasks-column>
 
-              <pom-tasks-column
+              <pomidor-tasks-column
                 label="In Progress"
                 color="var(--pomidor-color-tasks-col-inprogress)"
               >
                 @for (task of tasksInProgress(); track task._id) {
-                  <pom-task-box
+                  <pomidor-task-box
                     [task]="task"
                     (editPressed)="openEditTask(task)"
                     (deletePressed)="deleteTask(task)"
-                  ></pom-task-box>
+                  ></pomidor-task-box>
                 }
-              </pom-tasks-column>
+              </pomidor-tasks-column>
 
-              <pom-tasks-column
+              <pomidor-tasks-column
                 label="Done"
                 color="var(--pomidor-color-tasks-col-done)"
               >
                 <div class="mb-1">
                   <p class="text-sm text-wrap flex-1 flex items-center">
                     {{ doneTasksFilterLabel() }}
-                    <pom-done-tasks-filter-popup
+                    <pomidor-done-tasks-filter-popup
                       #doneTasksFilterPopup
                       (changeValue)="doneTasksFilter.set($event)"
                       (resetClicked)="
@@ -121,15 +121,15 @@ import {
                           this.DEFAULT_DONE_FILTER
                         )
                       "
-                    ></pom-done-tasks-filter-popup>
+                    ></pomidor-done-tasks-filter-popup>
                   </p>
                 </div>
                 @for (task of tasksDone(); track task._id) {
-                  <pom-task-box
+                  <pomidor-task-box
                     [task]="task"
                     (editPressed)="openEditTask(task)"
                     (deletePressed)="deleteTask(task)"
-                  ></pom-task-box>
+                  ></pomidor-task-box>
                 }
                 @if (isDoneTasksLimited()) {
                   <small
@@ -138,14 +138,14 @@ import {
                     Showing max of {{ doneTasksFilter().limit }} tasks
                   </small>
                 }
-              </pom-tasks-column>
+              </pomidor-tasks-column>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <pom-edit-task-dlg #editTaskDlg></pom-edit-task-dlg>
+    <pomidor-edit-task-dlg #editTaskDlg></pomidor-edit-task-dlg>
   `,
 })
 export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {

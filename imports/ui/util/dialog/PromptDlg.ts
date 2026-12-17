@@ -4,11 +4,11 @@ import { DialogButtons } from "./DialogButtons";
 import { SubmittableDlg } from "./SubmittableDlg";
 
 @Component({
-  selector: "pom-prompt-dlg",
+  selector: "pomidor-prompt-dlg",
   standalone: true,
   imports: [SubmittableDlg, DialogButtons, FormsModule],
   template: `
-    <pom-submittable-dlg [title]="title()">
+    <pomidor-submittable-dlg [title]="title()">
       <form
         class="pomidor-form flex flex-col gap-1.5"
         ngNativeValidate
@@ -22,12 +22,12 @@ import { SubmittableDlg } from "./SubmittableDlg";
           [attr.maxlength]="maxLength ?? null"
           required
         />
-        <pom-dialog-buttons
+        <pomidor-dialog-buttons
           [show]="['ok', 'cancel']"
           (cancel)="onCancel()"
-        ></pom-dialog-buttons>
+        ></pomidor-dialog-buttons>
       </form>
-    </pom-submittable-dlg>
+    </pomidor-submittable-dlg>
   `,
 })
 export class PromptDlg {

@@ -31,7 +31,7 @@ import { NewUserDialog } from "./NewUserDialog";
 import { ChangePasswordDlg } from "./ChangePasswordDlg";
 
 @Component({
-  selector: "pom-users-editor",
+  selector: "pomidor-users-editor",
   standalone: true,
   imports: [
     CommonModule,
@@ -59,8 +59,8 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
         <ng-container *ngTemplateOutlet="desktopDetails" />
       </div>
     }
-    <pom-new-user-dlg #newUserDlg />
-    <pom-change-password-dlg
+    <pomidor-new-user-dlg #newUserDlg />
+    <pomidor-change-password-dlg
       #changePasswordDlg
       [isAdmin]="true"
       [username]="selectedUser()?.username ?? ''"
@@ -75,7 +75,7 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
           </div>
           <div class="flex-1">
             @if (detailsUser(); as user) {
-              <pom-user-editor [value]="user" />
+              <pomidor-user-editor [value]="user" />
             } @else {
               <p>User not found</p>
             }
@@ -95,7 +95,7 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
           <div class="flex-1 flex">
             <div class="pomidor-users-editor__separator h-full w-1"></div>
             <div class="pomidor-users-editor__editor-container flex-1 p-2">
-              <pom-user-editor [value]="user" />
+              <pomidor-user-editor [value]="user" />
             </div>
           </div>
         }
@@ -133,23 +133,26 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
         </div>
 
         <div class="flex-1 min-h-0">
-          <pom-pomidor-table
+          <pomidor-pomidor-table
             [selection]="selectedUserId() ? [selectedUserId()!] : []"
             selectionMode="single"
             (selectionChange)="selectedUserId.set($event[0] ?? null)"
           >
-            <pom-pomidor-columns>
-              <pom-pomidor-column
+            <pomidor-pomidor-columns>
+              <pomidor-pomidor-column
                 id="username"
                 title="Username"
                 [width]="180"
               />
-              <pom-pomidor-column id="playgroundUser" title="Playground User" />
-              <pom-pomidor-column id="createdAt" title="Date Joined" />
-              <pom-pomidor-column id="lastLogin" title="Last Login" />
-            </pom-pomidor-columns>
+              <pomidor-pomidor-column
+                id="playgroundUser"
+                title="Playground User"
+              />
+              <pomidor-pomidor-column id="createdAt" title="Date Joined" />
+              <pomidor-pomidor-column id="lastLogin" title="Last Login" />
+            </pomidor-pomidor-columns>
             @for (user of users(); track user._id) {
-              <pom-pomidor-row [id]="user._id">
+              <pomidor-pomidor-row [id]="user._id">
                 <td class="overflow-hidden">{{ user.username }}</td>
                 <td>{{ user.playgroundUser ? "Yes" : "No" }}</td>
                 <td>{{ formatDate(user.createdAt) }}</td>
@@ -158,9 +161,9 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
                     user.lastLogin ? formatDate(user.lastLogin, true) : "Never"
                   }}
                 </td>
-              </pom-pomidor-row>
+              </pomidor-pomidor-row>
             }
-          </pom-pomidor-table>
+          </pomidor-pomidor-table>
         </div>
       </div>
     </ng-template>

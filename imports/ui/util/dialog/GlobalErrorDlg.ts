@@ -4,11 +4,11 @@ import { DialogButtons } from "./DialogButtons";
 import { Window } from "./Window";
 
 @Component({
-  selector: "pom-global-error-dlg",
+  selector: "pomidor-global-error-dlg",
   standalone: true,
   imports: [Window, DialogButtons],
   template: `
-    <pom-window title="Runtime Error" class="w-150" [userCloseable]="false">
+    <pomidor-window title="Runtime Error" class="w-150" [userCloseable]="false">
       <div class="pomidor-global-error-dlg flex flex-col gap-1.5">
         <div class="flex gap-2">
           <span class="material-icons text-2xl">cancel</span>
@@ -28,9 +28,12 @@ import { Window } from "./Window";
           readonly
           [value]="detail()"
         ></textarea>
-        <pom-dialog-buttons show="ok" (press)="reload()"></pom-dialog-buttons>
+        <pomidor-dialog-buttons
+          show="ok"
+          (press)="reload()"
+        ></pomidor-dialog-buttons>
       </div>
-    </pom-window>
+    </pomidor-window>
   `,
 })
 export class GlobalErrorDlg {

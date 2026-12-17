@@ -21,7 +21,7 @@ import { WindowPortalService } from "./util/dialog/WindowPortalService";
 import { ProgressPopupDlg } from "./util/dialog/ProgressPopupDlg";
 
 @Component({
-  selector: "pom-root",
+  selector: "pomidor-root",
   standalone: true,
   imports: [
     CdkPortalOutlet,
@@ -35,20 +35,20 @@ import { ProgressPopupDlg } from "./util/dialog/ProgressPopupDlg";
   template: ` <div
     class="com-patrykmalinowski-avocado-web-app flex flex-col h-screen w-screen"
   >
-    <pom-header
+    <pomidor-header
       [username]="userService.user()?.username"
       [isApp]="isApp()"
-    ></pom-header>
+    ></pomidor-header>
     <div id="window-portal">
       @for (entry of windowPortalService.windows(); track entry.id) {
         <ng-template [cdkPortalOutlet]="entry.portal" />
       }
     </div>
     <router-outlet></router-outlet>
-    <pom-offline-dlg></pom-offline-dlg>
-    <pom-common-dialogs></pom-common-dialogs>
-    <pom-global-error-dlg></pom-global-error-dlg>
-    <pom-progress-popup-dlg #progressPopupDlg></pom-progress-popup-dlg>
+    <pomidor-offline-dlg></pomidor-offline-dlg>
+    <pomidor-common-dialogs></pomidor-common-dialogs>
+    <pomidor-global-error-dlg></pomidor-global-error-dlg>
+    <pomidor-progress-popup-dlg #progressPopupDlg></pomidor-progress-popup-dlg>
   </div>`,
 })
 export class App implements OnInit, OnDestroy {

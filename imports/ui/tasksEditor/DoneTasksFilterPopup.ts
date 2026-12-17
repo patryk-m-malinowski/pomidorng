@@ -8,7 +8,7 @@ import { CursorTooltip } from "../util/CursorTooltip";
 import { DoneTasksFilter } from "#pomidor/api/tasks/tasksPublications";
 
 @Component({
-  selector: "pom-done-tasks-filter-popup",
+  selector: "pomidor-done-tasks-filter-popup",
   standalone: true,
   imports: [
     CommonModule,
@@ -84,7 +84,7 @@ import { DoneTasksFilter } from "#pomidor/api/tasks/tasksPublications";
                 <mat-icon>refresh</mat-icon> Reset
               </button>
 
-              <pom-dialog-buttons
+              <pomidor-dialog-buttons
                 [show]="'ok,cancel'"
                 (press)="onDialogClick($event)"
               />

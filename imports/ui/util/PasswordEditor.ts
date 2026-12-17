@@ -10,7 +10,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from "@angular/forms";
 import { MatIconModule, MatIcon } from "@angular/material/icon";
 
 @Component({
-  selector: "pom-password-editor",
+  selector: "pomidor-password-editor",
   standalone: true,
   imports: [MatIconModule],
   template: `

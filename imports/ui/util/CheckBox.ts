@@ -6,23 +6,23 @@ import { MatIcon } from "@angular/material/icon";
  * A labelled checkbox. Works with ngModel / form controls.
  */
 @Component({
-  selector: "pom-check-box",
+  selector: "pomidor-check-box",
   standalone: true,
   imports: [MatIcon],
   host: {
-    class: "pom-checkbox",
+    class: "pomidor-checkbox",
   },
   template: `
     <label
-      class="pom-checkbox__label flex flex-row items-center gap-1"
-      [class.pom-checkbox__label--checked]="checked()"
-      [class.pom-checkbox__label--disabled]="disabled()"
+      class="pomidor-checkbox__label flex flex-row items-center gap-1"
+      [class.pomidor-checkbox__label--checked]="checked()"
+      [class.pomidor-checkbox__label--disabled]="disabled()"
       (click)="onLabelClick($event)"
     >
       <div
-        class="pom-checkbox__toggle"
-        [class.pom-checkbox__toggle--checked]="checked()"
-        [class.pom-checkbox__toggle--disabled]="disabled()"
+        class="pomidor-checkbox__toggle"
+        [class.pomidor-checkbox__toggle--checked]="checked()"
+        [class.pomidor-checkbox__toggle--disabled]="disabled()"
         [attr.aria-checked]="checked()"
         role="checkbox"
         [attr.tabindex]="disabled() ? -1 : 0"
@@ -31,7 +31,7 @@ import { MatIcon } from "@angular/material/icon";
         (blur)="onTouched()"
       >
         @if (checked()) {
-          <mat-icon class="pom-checkbox__icon">check</mat-icon>
+          <mat-icon class="pomidor-checkbox__icon">check</mat-icon>
         }
       </div>
       {{ label() }}
@@ -39,17 +39,17 @@ import { MatIcon } from "@angular/material/icon";
   `,
   styles: [
     `
-      .pom-checkbox__label {
+      .pomidor-checkbox__label {
         cursor: pointer;
         user-select: none;
         outline: none;
       }
-      .pom-checkbox__label--disabled {
+      .pomidor-checkbox__label--disabled {
         cursor: not-allowed !important;
         opacity: 0.5;
       }
 
-      .pom-checkbox__toggle {
+      .pomidor-checkbox__toggle {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -64,14 +64,15 @@ import { MatIcon } from "@angular/material/icon";
         flex-shrink: 0;
         outline: none;
 
-        .pom-checkbox__label:hover > &:not(.pom-checkbox__toggle--disabled),
-        &:hover:not(.pom-checkbox__toggle--disabled) {
+        .pomidor-checkbox__label:hover
+          > &:not(.pomidor-checkbox__toggle--disabled),
+        &:hover:not(.pomidor-checkbox__toggle--disabled) {
           border-color: #999;
           box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
         }
 
-        .pom-checkbox__label:hover > &.pom-checkbox__toggle--disabled,
-        &:hover.pom-checkbox__toggle--disabled {
+        .pomidor-checkbox__label:hover > &.pomidor-checkbox__toggle--disabled,
+        &:hover.pomidor-checkbox__toggle--disabled {
           cursor: not-allowed;
         }
 
@@ -80,18 +81,19 @@ import { MatIcon } from "@angular/material/icon";
           outline-offset: 2px;
         }
       }
-      .pom-checkbox__toggle--checked {
+      .pomidor-checkbox__toggle--checked {
         background-color: var(--avocado-color-button);
         border-color: var(--avocado-color-button);
 
-        &:hover:not(.pom-checkbox__toggle--disabled),
-        .pom-checkbox__label:hover > &:not(.pom-checkbox__toggle--disabled) {
+        &:hover:not(.pomidor-checkbox__toggle--disabled),
+        .pomidor-checkbox__label:hover
+          > &:not(.pomidor-checkbox__toggle--disabled) {
           background-color: var(--avocado-color-button-background-hover);
           border-color: var(--avocado-color-button-background-hover);
         }
       }
 
-      .pom-checkbox__icon {
+      .pomidor-checkbox__icon {
         color: white;
         font-size: 16px;
         width: 20px;

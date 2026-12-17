@@ -3,7 +3,7 @@ import { MatIcon } from "@angular/material/icon";
 import PendingRequestsService from "#pomidor/client/PendingRequestsService";
 
 @Component({
-  selector: "pom-save-indicator",
+  selector: "pomidor-save-indicator",
   standalone: true,
   imports: [MatIcon],
   template: `

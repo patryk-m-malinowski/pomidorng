@@ -13,7 +13,7 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
  * A component that allows the user to edit a system user's details.
  */
 @Component({
-  selector: "pom-user-profile-editor",
+  selector: "pomidor-user-profile-editor",
   standalone: true,
   imports: [MatIcon, CursorTooltip, ChangePasswordDlg],
   template: `
@@ -60,7 +60,10 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
         </fieldset>
       </div>
     </div>
-    <pom-change-password-dlg [isAdmin]="false" [username]="value().username" />
+    <pomidor-change-password-dlg
+      [isAdmin]="false"
+      [username]="value().username"
+    />
   `,
 })
 export class UserProfileEditor {

@@ -4,11 +4,11 @@ import { Window } from "#pomidor/ui/util/dialog/Window";
 import ProgressPopupService from "./ProgressPopupService";
 
 @Component({
-  selector: "pom-progress-popup-dlg",
+  selector: "pomidor-progress-popup-dlg",
   standalone: true,
   imports: [CommonModule, Window],
   template: `
-    <pom-window [userCloseable]="false" title="Progress">
+    <pomidor-window [userCloseable]="false" title="Progress">
       <div class="flex flex-col gap-3 p-4">
         <div class="flex flex-col gap-2">
           @for (message of messages(); track message.id) {
@@ -19,7 +19,7 @@ import ProgressPopupService from "./ProgressPopupService";
           <div class="spinner"></div>
         </div>
       </div>
-    </pom-window>
+    </pomidor-window>
   `,
   styles: [
     `

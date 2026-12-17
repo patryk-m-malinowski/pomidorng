@@ -17,7 +17,7 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
 export type EditTaskDlgMode = "new" | "edit";
 
 @Component({
-  selector: "pom-edit-task-dlg",
+  selector: "pomidor-edit-task-dlg",
   standalone: true,
   imports: [
     CommonModule,
@@ -30,7 +30,9 @@ export type EditTaskDlgMode = "new" | "edit";
     CursorTooltip,
   ],
   template: `
-    <pom-submittable-dlg [title]="mode() === 'new' ? 'New Task' : 'Edit Task'">
+    <pomidor-submittable-dlg
+      [title]="mode() === 'new' ? 'New Task' : 'Edit Task'"
+    >
       @if (task(); as currentTask) {
         <div class="flex flex-col gap-2.5">
           <div class="pomidor-form">
@@ -66,7 +68,7 @@ export type EditTaskDlgMode = "new" | "edit";
             <label class="flex gap-1 items-center">
               Created by:
               @if (currentTask.createdBy; as createdBy) {
-                <pom-user-field [userId]="createdBy" [showIcon]="true" />
+                <pomidor-user-field [userId]="createdBy" [showIcon]="true" />
               } @else {
                 <span>Unknown</span>
               }
@@ -78,7 +80,7 @@ export type EditTaskDlgMode = "new" | "edit";
             <div class="flex items-center justify-start">
               <div class="flex-1">
                 @if (currentTask.assignedTo; as assignedTo) {
-                  <pom-user-field [userId]="assignedTo" [showIcon]="true" />
+                  <pomidor-user-field [userId]="assignedTo" [showIcon]="true" />
                 } @else {
                   <span class="italic pr-1">Unassigned</span>
                 }
@@ -106,14 +108,14 @@ export type EditTaskDlgMode = "new" | "edit";
             </div>
           </div>
 
-          <pom-dialog-buttons
+          <pomidor-dialog-buttons
             [show]="mode() === 'new' ? ['ok', 'cancel'] : ['close']"
             (press)="onDlgButton($event)"
-          ></pom-dialog-buttons>
+          ></pomidor-dialog-buttons>
         </div>
       }
-    </pom-submittable-dlg>
-    <pom-select-user-dlg />
+    </pomidor-submittable-dlg>
+    <pomidor-select-user-dlg />
   `,
 })
 export class EditTaskDlg {

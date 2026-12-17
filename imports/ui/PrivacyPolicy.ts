@@ -3,7 +3,7 @@ import { Router, RouterLink } from "@angular/router";
 
 @Component({
   standalone: true,
-  selector: "pom-privacy-policy",
+  selector: "pomidor-privacy-policy",
   host: { class: "block flex-1 min-h-0 overflow-y-auto" },
   template: `
     <div class="pomidor-privacy-policy p-5">

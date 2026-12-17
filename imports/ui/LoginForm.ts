@@ -9,7 +9,7 @@ import { PasswordEditor } from "./util/PasswordEditor";
 import { StackLayout, StackPage } from "./util/StackLayout";
 
 @Component({
-  selector: "pom-login-form",
+  selector: "pomidor-login-form",
   standalone: true,
   imports: [
     CommonModule,
@@ -20,7 +20,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
     PasswordEditor,
   ],
   template: `
-    <pom-central-box>
+    <pomidor-central-box>
       <div class="flex flex-col items-stretch gap-2">
         <h2 class="text-center font-bold">Welcome to Pomidor!</h2>
         <p>
@@ -66,8 +66,8 @@ import { StackLayout, StackPage } from "./util/StackLayout";
           </label>
         </div>
 
-        <pom-stack-layout [selection]="loginMethod()">
-          <pom-stack-page id="continue">
+        <pomidor-stack-layout [selection]="loginMethod()">
+          <pomidor-stack-page id="continue">
             <button
               type="button"
               (click)="navigateToApp()"
@@ -75,9 +75,9 @@ import { StackLayout, StackPage } from "./util/StackLayout";
             >
               Continue
             </button>
-          </pom-stack-page>
+          </pomidor-stack-page>
 
-          <pom-stack-page id="user">
+          <pomidor-stack-page id="user">
             <form class="pomidor-form" ngNativeValidate (ngSubmit)="onSubmit()">
               <label>
                 Username:
@@ -92,27 +92,27 @@ import { StackLayout, StackPage } from "./util/StackLayout";
 
               <label>
                 Password:
-                <pom-password-editor
+                <pomidor-password-editor
                   name="password"
                   autocomplete="current-password"
                   [(ngModel)]="password"
-                ></pom-password-editor>
+                ></pomidor-password-editor>
               </label>
 
-              <pom-stack-layout [selection]="errorMessage()">
-                <pom-stack-page id="invalid-username-password">
+              <pomidor-stack-layout [selection]="errorMessage()">
+                <pomidor-stack-page id="invalid-username-password">
                   <p class="com-patrykmalinowski-avocado-error-message">
                     The account matching the username and password does not
                     exist. Please make sure you've entered the details
                     correctly.
                   </p>
-                </pom-stack-page>
-                <pom-stack-page id="unknown-error">
+                </pomidor-stack-page>
+                <pomidor-stack-page id="unknown-error">
                   <p class="com-patrykmalinowski-avocado-error-message">
                     An unknown error occurred. Please try again later.
                   </p>
-                </pom-stack-page>
-              </pom-stack-layout>
+                </pomidor-stack-page>
+              </pomidor-stack-layout>
 
               <button class="justify-center" type="submit">Log In</button>
               <button
@@ -124,9 +124,9 @@ import { StackLayout, StackPage } from "./util/StackLayout";
                 Create Account
               </button>
             </form>
-          </pom-stack-page>
+          </pomidor-stack-page>
 
-          <pom-stack-page id="guest">
+          <pomidor-stack-page id="guest">
             <div class="flex flex-col gap-2">
               <p>
                 You will be able to view the data but you won't be able to make
@@ -141,10 +141,10 @@ import { StackLayout, StackPage } from "./util/StackLayout";
                 Log In
               </button>
             </div>
-          </pom-stack-page>
-        </pom-stack-layout>
+          </pomidor-stack-page>
+        </pomidor-stack-layout>
       </div>
-    </pom-central-box>
+    </pomidor-central-box>
   `,
   host: {
     class: "h-full",

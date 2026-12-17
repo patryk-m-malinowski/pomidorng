@@ -33,19 +33,19 @@ if (Meteor.isServer && Meteor.isAppTest) {
           `window.pomidorTestApi.tasksEditor.tasks[0].description = 'Test description${i}'`,
         );
 
-        await page.waitForSelector("[data-testid='pom-offline-dlg-msg']");
+        await page.waitForSelector("[data-testid='pomidor-offline-dlg-msg']");
         const TOLERANCE = 1000; // 1s tolerance for the expected time range
         const min = REQUEST_TIMEOUT - TOLERANCE;
         const max = REQUEST_TIMEOUT + TOLERANCE;
         const elapsed = Date.now() - startedAt;
         if (elapsed < min || elapsed > max) {
           throw new Error(
-            `pom-offline-dlg appeared after ${elapsed}ms; expected ${min}–${max}ms`,
+            `pomidor-offline-dlg appeared after ${elapsed}ms; expected ${min}–${max}ms`,
           );
         }
         await context.setOffline(false);
 
-        await page.waitForSelector("[data-testid='pom-offline-dlg-msg']", {
+        await page.waitForSelector("[data-testid='pomidor-offline-dlg-msg']", {
           state: "detached",
         });
       }

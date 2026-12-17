@@ -8,7 +8,7 @@ import { RegistrationForm } from "./RegistrationForm";
 
 @Component({
   standalone: true,
-  selector: "pom-not-found",
+  selector: "pomidor-not-found",
   imports: [RouterLink],
   host: { class: "p-1" },
   template: `

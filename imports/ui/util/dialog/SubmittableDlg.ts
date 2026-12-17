@@ -2,13 +2,13 @@ import { Component, Input, ViewChild } from "@angular/core";
 import { Window } from "./Window";
 
 @Component({
-  selector: "pom-submittable-dlg",
+  selector: "pomidor-submittable-dlg",
   standalone: true,
   imports: [Window],
   template: `
-    <pom-window [title]="title" (onClose)="onWindowClose()">
+    <pomidor-window [title]="title" (onClose)="onWindowClose()">
       <ng-content></ng-content>
-    </pom-window>
+    </pomidor-window>
   `,
 })
 export class SubmittableDlg<T = unknown> {

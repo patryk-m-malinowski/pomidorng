@@ -12,11 +12,11 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
  * A dialog which allows the user to select a user from the system.
  */
 @Component({
-  selector: "pom-select-user-dlg",
+  selector: "pomidor-select-user-dlg",
   standalone: true,
   imports: [SubmittableDlg, DialogButtons, UserField],
   template: `
-    <pom-submittable-dlg title="Select User">
+    <pomidor-submittable-dlg title="Select User">
       <div class="flex flex-col gap-2.5">
         <div
           class="pomidor-users-list overflow-y-scroll flex flex-col max-h-75"
@@ -26,13 +26,16 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
               class="pomidor-users-list__item flex cursor-pointer flex-col gap-1 p-1"
               (mousedown)="dialog.submit(user._id)"
             >
-              <pom-user-field [userId]="user._id" [showIcon]="true" />
+              <pomidor-user-field [userId]="user._id" [showIcon]="true" />
             </div>
           }
         </div>
-        <pom-dialog-buttons [show]="['cancel']" (press)="dialog.submit(null)" />
+        <pomidor-dialog-buttons
+          [show]="['cancel']"
+          (press)="dialog.submit(null)"
+        />
       </div>
-    </pom-submittable-dlg>
+    </pomidor-submittable-dlg>
   `,
 })
 export class SelectUserDlg implements OnInit, OnDestroy {

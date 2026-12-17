@@ -9,7 +9,7 @@ import { PasswordEditor } from "./util/PasswordEditor";
 import { StackLayout, StackPage } from "./util/StackLayout";
 
 @Component({
-  selector: "pom-registration-form",
+  selector: "pomidor-registration-form",
   standalone: true,
   imports: [
     CommonModule,
@@ -20,7 +20,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
     PasswordEditor,
   ],
   template: `
-    <pom-central-box>
+    <pomidor-central-box>
       <div class="flex flex-col items-stretch gap-2">
         <h2 class="text-center font-bold">Register</h2>
 
@@ -39,22 +39,22 @@ import { StackLayout, StackPage } from "./util/StackLayout";
 
           <label>
             Password:
-            <pom-password-editor
+            <pomidor-password-editor
               name="password"
               autocomplete="current-password"
               [maxLength]="usersConstants.MAX_PASSWORD_LENGTH"
               [(ngModel)]="password"
-            ></pom-password-editor>
+            ></pomidor-password-editor>
           </label>
 
           <label>
             Confirm Password:
-            <pom-password-editor
+            <pomidor-password-editor
               name="confirmPassword"
               autocomplete="current-password"
               [maxLength]="usersConstants.MAX_PASSWORD_LENGTH"
               [(ngModel)]="confirmPassword"
-            ></pom-password-editor>
+            ></pomidor-password-editor>
           </label>
 
           <p>By registering, please be aware that:</p>
@@ -90,21 +90,21 @@ import { StackLayout, StackPage } from "./util/StackLayout";
             </p>
           </div>
 
-          <pom-stack-layout [selection]="errorMessage()">
-            <pom-stack-page id="username-taken">
+          <pomidor-stack-layout [selection]="errorMessage()">
+            <pomidor-stack-page id="username-taken">
               <p
                 class="com-patrykmalinowski-avocado-error-message"
                 data-testid="error-username"
               >
                 The username is already taken. Please choose a different one.
               </p>
-            </pom-stack-page>
-            <pom-stack-page id="passwords-do-not-match">
+            </pomidor-stack-page>
+            <pomidor-stack-page id="passwords-do-not-match">
               <p class="com-patrykmalinowski-avocado-error-message">
                 Passwords do not match.
               </p>
-            </pom-stack-page>
-            <pom-stack-page id="account-limit-reached">
+            </pomidor-stack-page>
+            <pomidor-stack-page id="account-limit-reached">
               <p
                 data-testid="error-account-limit"
                 class="com-patrykmalinowski-avocado-error-message"
@@ -113,13 +113,13 @@ import { StackLayout, StackPage } from "./util/StackLayout";
                 from your IP address. Please delete some of your accounts in
                 order to be able to create more.
               </p>
-            </pom-stack-page>
-            <pom-stack-page id="unknown-error">
+            </pomidor-stack-page>
+            <pomidor-stack-page id="unknown-error">
               <p class="com-patrykmalinowski-avocado-error-message">
                 An unknown error occurred. Please try again later.
               </p>
-            </pom-stack-page>
-          </pom-stack-layout>
+            </pomidor-stack-page>
+          </pomidor-stack-layout>
 
           <button
             type="submit"
@@ -137,7 +137,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
           </button>
         </form>
       </div>
-    </pom-central-box>
+    </pomidor-central-box>
   `,
   host: {
     class: "h-full",
