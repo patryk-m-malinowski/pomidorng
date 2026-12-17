@@ -26,7 +26,7 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
               class="pomidor-users-list__item flex cursor-pointer flex-col gap-1 p-1"
               (mousedown)="dialog.submit(user._id)"
             >
-              <pomidor-user-field [userId]="user._id" [showIcon]="true" />
+              <pomidor-user-field [userId]="user._id!" [showIcon]="true" />
             </div>
           }
         </div>

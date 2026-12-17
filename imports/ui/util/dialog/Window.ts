@@ -139,7 +139,7 @@ export class Window implements AfterViewInit, OnDestroy {
   }
 
   @HostListener("document:keydown.escape", ["$event"])
-  handleEscape(event: KeyboardEvent): void {
+  handleEscape(event: Event): void {
     if (this.isOpen && this.userCloseable) {
       this.close();
       event.preventDefault();

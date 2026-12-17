@@ -7,13 +7,13 @@ interface ButtonInfo {
   submit?: boolean;
 }
 
-const BUTTON_INFOS = {
+const BUTTON_INFOS: Record<string, ButtonInfo> = {
   ok: { label: "OK", submit: true, icon: "check" },
   cancel: { label: "Cancel", icon: "close" },
   yes: { label: "Yes", submit: true, icon: "check" },
   no: { label: "No", icon: "close" },
   close: { label: "Close", icon: "close" },
-} as const satisfies Record<string, ButtonInfo>;
+};
 
 const BUTTON_IDS = Object.keys(BUTTON_INFOS) as ButtonKind[];
 

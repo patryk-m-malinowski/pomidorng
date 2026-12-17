@@ -45,12 +45,13 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
         <div class="rounded-sm shadow-lg p-4 min-w-80">
           <div class="pomidor-form">
             @if (value() !== null) {
+              @let value = this.value()!;
               <h3>Filter</h3>
               <label>
                 From Date:
                 <input
                   type="date"
-                  [value]="formatDateForInput(value().doneFrom)"
+                  [value]="formatDateForInput(value.doneFrom)"
                   (change)="onFromDateChange($event)"
                   class="border rounded px-2 py-1"
                 />
@@ -60,7 +61,7 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
                 To Date:
                 <input
                   type="date"
-                  [value]="formatDateForInput(value().doneTo)"
+                  [value]="formatDateForInput(value.doneTo)"
                   (change)="onToDateChange($event)"
                   class="border rounded px-2 py-1"
                 />
@@ -70,7 +71,7 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
                 Limit:
                 <input
                   type="number"
-                  [value]="value().limit"
+                  [value]="value.limit"
                   (change)="onLimitChange($event)"
                   min="1"
                   class="border rounded px-2 py-1"

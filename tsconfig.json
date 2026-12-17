@@ -34,7 +34,7 @@
     "./imports-react/**",
     "./imports/unused/**"
   ],
-  // "angularCompilerOptions": {
-  //   "strictTemplates": true 
-  // }
+  "angularCompilerOptions": {
+    "strictTemplates": true 
+  }
 }

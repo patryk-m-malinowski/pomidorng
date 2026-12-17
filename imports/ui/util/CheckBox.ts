@@ -158,7 +158,7 @@ export class CheckBox implements ControlValueAccessor {
     this.toggle();
   }
 
-  onKeydown(event: KeyboardEvent): void {
+  onKeydown(event: Event): void {
     if (this.disabled() || this.readOnly()) {
       event.preventDefault();
       return;

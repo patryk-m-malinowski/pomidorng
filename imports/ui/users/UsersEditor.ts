@@ -152,7 +152,7 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
               <pomidor-table-column id="lastLogin" title="Last Login" />
             </pomidor-table-columns>
             @for (user of users(); track user._id) {
-              <pomidor-table-row [id]="user._id">
+              <pomidor-table-row [id]="user._id!">
                 <td class="overflow-hidden">{{ user.username }}</td>
                 <td>{{ user.playgroundUser ? "Yes" : "No" }}</td>
                 <td>{{ formatDate(user.createdAt) }}</td>
