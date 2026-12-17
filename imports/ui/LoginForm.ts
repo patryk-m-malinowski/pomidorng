@@ -78,11 +78,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
           </pom-stack-page>
 
           <pom-stack-page id="user">
-            <form
-              class="com-patrykmalinowski-pomidor-form"
-              ngNativeValidate
-              (ngSubmit)="onSubmit()"
-            >
+            <form class="pomidor-form" ngNativeValidate (ngSubmit)="onSubmit()">
               <label>
                 Username:
                 <input

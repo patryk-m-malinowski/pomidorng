@@ -11,7 +11,7 @@ import { formatDate } from "#pomidor/common/PomidorGlobals";
   imports: [FormsModule, CheckBox],
   template: `
     <div class="flex flex-col gap-4 max-w-100">
-      <fieldset class="com-patrykmalinowski-pomidor-form">
+      <fieldset class="pomidor-form">
         <legend>Details</legend>
         <p>
           Username:

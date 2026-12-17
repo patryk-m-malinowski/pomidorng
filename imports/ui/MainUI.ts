@@ -30,7 +30,7 @@ import { UsersEditor } from "#pomidor/ui/users/UsersEditor";
     @for (pageEntry of pageEntries; track pageEntry[0]) {
       <div
         [hidden]="pageEntry[0] !== selectedPage()"
-        class="com-patrykmalinowski-pomidor-page h-full"
+        class="pomidor-page h-full"
       >
         <ng-container
           *ngComponentOutlet="pageEntry[1].component"
@@ -57,12 +57,12 @@ import { UsersEditor } from "#pomidor/ui/users/UsersEditor";
           style="position: absolute; z-index: 1000"
           (click)="isMenuOpen.set(false)"
         >
-          <div class="com-patrykmalinowski-pomidor-popup">
-            <div class="com-patrykmalinowski-pomidor-headermenu w-screen">
+          <div class="pomidor-popup">
+            <div class="pomidor-headermenu w-screen">
               @for (pageEntry of pageEntries; track pageEntry[0]) {
                 <div
-                  class="com-patrykmalinowski-pomidor-headermenu__tab-button flex w-full items-center justify-center gap-1 p-1"
-                  [class.com-patrykmalinowski-pomidor-headermenu__tab-button--selected]="
+                  class="pomidor-headermenu__tab-button flex w-full items-center justify-center gap-1 p-1"
+                  [class.pomidor-headermenu__tab-button--selected]="
                     pageEntry[0] === selectedPage()
                   "
                   (click)="onSelectPageFromMenu(pageEntry[0])"

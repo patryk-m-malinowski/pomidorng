@@ -41,9 +41,9 @@ import { DoneTasksFilter } from "#pomidor/api/tasks/tasksPublications";
       [cdkConnectedOverlayOffsetY]="8"
       (backdropClick)="open.set(false)"
     >
-      <div class="com-patrykmalinowski-pomidor-popup">
+      <div class="pomidor-popup">
         <div class="rounded-sm shadow-lg p-4 min-w-80">
-          <div class="com-patrykmalinowski-pomidor-form">
+          <div class="pomidor-form">
             @if (value() !== null) {
               <h3>Filter</h3>
               <label>

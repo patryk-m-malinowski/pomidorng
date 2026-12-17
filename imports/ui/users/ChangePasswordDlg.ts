@@ -23,11 +23,7 @@ export interface ChangePasswordResult {
   ],
   template: `
     <pom-submittable-dlg title="Change Password">
-      <form
-        ngNativeValidate
-        class="com-patrykmalinowski-pomidor-form"
-        (ngSubmit)="onSubmit()"
-      >
+      <form ngNativeValidate class="pomidor-form" (ngSubmit)="onSubmit()">
         <input
           hidden
           readonly

@@ -24,7 +24,7 @@ export type ButtonKind = keyof typeof BUTTON_INFOS;
   standalone: true,
   imports: [MatIconModule],
   template: `
-    <div class="com-patrykmalinowski-pomidor-dialog-buttons">
+    <div class="pomidor-dialog-buttons">
       @for (btn of BUTTON_IDS; track btn) {
         @if (normalizedShow.includes(btn)) {
           <button

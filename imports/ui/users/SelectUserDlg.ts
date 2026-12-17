@@ -19,11 +19,11 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
     <pom-submittable-dlg title="Select User">
       <div class="flex flex-col gap-2.5">
         <div
-          class="com-patrykmalinowski-pomidor-users-list overflow-y-scroll flex flex-col max-h-75"
+          class="pomidor-users-list overflow-y-scroll flex flex-col max-h-75"
         >
           @for (user of users(); track user._id) {
             <div
-              class="com-patrykmalinowski-pomidor-users-list__item flex cursor-pointer flex-col gap-1 p-1"
+              class="pomidor-users-list__item flex cursor-pointer flex-col gap-1 p-1"
               (mousedown)="dialog.submit(user._id)"
             >
               <pom-user-field [userId]="user._id" [showIcon]="true" />

@@ -92,8 +92,7 @@ interface SortState {
   standalone: true,
   imports: [NgTemplateOutlet],
   host: {
-    class:
-      "com-patrykmalinowski-pomidor-table block overflow-auto max-h-full max-w-fit",
+    class: "pomidor-table block overflow-auto max-h-full max-w-fit",
   },
   template: `
     <table class="border-collapse table-fixed">
@@ -124,10 +123,8 @@ interface SortState {
       <tbody>
         @for (row of visibleRows(); track row.id()) {
           <tr
-            class="com-patrykmalinowski-pomidor-table__row"
-            [class.com-patrykmalinowski-pomidor-table__row--selected]="
-              isSelected(row)
-            "
+            class="pomidor-table__row"
+            [class.pomidor-table__row--selected]="isSelected(row)"
             [attr.data-row-id]="row.id()"
             (click)="onRowClick(row)"
           >

@@ -37,7 +37,7 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
       <div class="max-w-100">
         <fieldset>
           <legend>Details</legend>
-          <div class="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5">
+          <div class="pomidor-form flex flex-col gap-1.5">
             <label>
               Username:
               <div class="flex gap-1.5 items-center">

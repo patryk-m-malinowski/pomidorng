@@ -7,7 +7,7 @@ import { RouterLink } from "@angular/router";
   imports: [RouterLink],
   host: { class: "block flex-1 min-h-0 overflow-y-auto" },
   template: `
-    <div class="com-patrykmalinowski-pomidor-introduction p-5">
+    <div class="pomidor-introduction p-5">
       <h1>Introduction to Pomidor</h1>
       <h2>What is Pomidor?</h2>
       <p>

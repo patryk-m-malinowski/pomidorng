@@ -8,13 +8,13 @@ import type { Page } from "./Page";
   standalone: true,
   imports: [CommonModule, MatIcon],
   template: `
-    <div class="com-patrykmalinowski-pomidor-header-tabs h-full flex">
+    <div class="pomidor-header-tabs h-full flex">
       @for (pageEntry of Object.entries(pages); track pageEntry[0]) {
         @let id = pageEntry[0];
         @let page = pageEntry[1];
         <div
-          class="com-patrykmalinowski-pomidor-header-tabs__button flex justify-between items-center"
-          [class.com-patrykmalinowski-pomidor-header-tabs__button--selected]="
+          class="pomidor-header-tabs__button flex justify-between items-center"
+          [class.pomidor-header-tabs__button--selected]="
             pageEntry[0] === selectedPage()
           "
           (click)="selectedPage.set(id)"

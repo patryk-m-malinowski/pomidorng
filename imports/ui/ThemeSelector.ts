@@ -14,7 +14,7 @@ import { MatIcon } from "@angular/material/icon";
     <div
       cdkOverlayOrigin
       #themeSelectorOrigin="cdkOverlayOrigin"
-      class="com-patrykmalinowski-pomidor-header-theme-selector cursor-pointer flex flex-col justify-center"
+      class="pomidor-header-theme-selector cursor-pointer flex flex-col justify-center"
       (click)="open.set(!open())"
     >
       <mat-icon>{{ THEMES[themeService.activeTheme()].icon }}</mat-icon>
@@ -29,14 +29,12 @@ import { MatIcon } from "@angular/material/icon";
       [cdkConnectedOverlayOffsetY]="8"
       (backdropClick)="open.set(false)"
     >
-      <div class="com-patrykmalinowski-pomidor-popup">
-        <div
-          class="com-patrykmalinowski-pomidor-selectable-menu rounded-sm shadow-lg"
-        >
+      <div class="pomidor-popup">
+        <div class="pomidor-selectable-menu rounded-sm shadow-lg">
           @for (themeId of themeIds; track themeId) {
             <div
-              class="com-patrykmalinowski-pomidor-selectable-menu__item"
-              [class.com-patrykmalinowski-pomidor-selectable-menu__item--selected]="
+              class="pomidor-selectable-menu__item"
+              [class.pomidor-selectable-menu__item--selected]="
                 themeId === themeService.userChoice()
               "
               (click)="selectTheme(themeId)"

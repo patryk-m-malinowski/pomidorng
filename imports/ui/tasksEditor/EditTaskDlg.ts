@@ -33,7 +33,7 @@ export type EditTaskDlgMode = "new" | "edit";
     <pom-submittable-dlg [title]="mode() === 'new' ? 'New Task' : 'Edit Task'">
       @if (task(); as currentTask) {
         <div class="flex flex-col gap-2.5">
-          <div class="com-patrykmalinowski-pomidor-form">
+          <div class="pomidor-form">
             <label>
               Title:
               <input

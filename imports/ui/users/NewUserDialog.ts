@@ -24,7 +24,7 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
     <pom-submittable-dlg title="New User">
       <form
         ngNativeValidate
-        class="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5 max-w-96"
+        class="pomidor-form flex flex-col gap-1.5 max-w-96"
         (ngSubmit)="onSubmit()"
       >
         <label>

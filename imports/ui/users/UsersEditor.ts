@@ -87,20 +87,14 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
     </ng-template>
 
     <ng-template #desktopDetails>
-      <div
-        class="com-patrykmalinowski-pomidor-users-editor-desktop flex flex-row h-full"
-      >
+      <div class="pomidor-users-editor-desktop flex flex-row h-full">
         <div class="flex flex-col gap-1.5 p-1.5 w-125">
           <ng-container *ngTemplateOutlet="toolbarAndTable" />
         </div>
         @if (selectedUser(); as user) {
           <div class="flex-1 flex">
-            <div
-              class="com-patrykmalinowski-pomidor-users-editor__separator h-full w-1"
-            ></div>
-            <div
-              class="com-patrykmalinowski-pomidor-users-editor__editor-container flex-1 p-2"
-            >
+            <div class="pomidor-users-editor__separator h-full w-1"></div>
+            <div class="pomidor-users-editor__editor-container flex-1 p-2">
               <pom-user-editor [value]="user" />
             </div>
           </div>

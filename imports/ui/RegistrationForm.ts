@@ -24,11 +24,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
       <div class="flex flex-col items-stretch gap-2">
         <h2 class="text-center font-bold">Register</h2>
 
-        <form
-          class="com-patrykmalinowski-pomidor-form"
-          ngNativeValidate
-          (ngSubmit)="onSubmit()"
-        >
+        <form class="pomidor-form" ngNativeValidate (ngSubmit)="onSubmit()">
           <label>
             Username:
             <input

@@ -10,7 +10,7 @@ import { SubmittableDlg } from "./SubmittableDlg";
   template: `
     <pom-submittable-dlg [title]="title()">
       <form
-        class="com-patrykmalinowski-pomidor-form flex flex-col gap-1.5"
+        class="pomidor-form flex flex-col gap-1.5"
         ngNativeValidate
         (submit)="onSubmit($event)"
       >

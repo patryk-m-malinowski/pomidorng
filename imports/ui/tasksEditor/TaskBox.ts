@@ -14,9 +14,7 @@ import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
   standalone: true,
   imports: [CommonModule, MatIcon, CursorTooltip, UserField],
   template: `
-    <div
-      class="com-patrykmalinowski-pomidor-tasks-editor-task-box flex flex-col gap-2.5 p-2"
-    >
+    <div class="pomidor-tasks-editor-task-box flex flex-col gap-2.5 p-2">
       <div class="flex">
         <button
           class="com-patrykmalinowski-avocado-inline-button"

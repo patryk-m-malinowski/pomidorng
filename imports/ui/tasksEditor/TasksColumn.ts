@@ -7,14 +7,12 @@ import { Component, Input } from "@angular/core";
   imports: [CommonModule],
   template: `
     <div
-      class="com-patrykmalinowski-pomidor-tasks-editor-tasks-column h-full w-75 flex flex-col gap-1 rounded-sm p-2"
+      class="pomidor-tasks-editor-tasks-column h-full w-75 flex flex-col gap-1 rounded-sm p-2"
       [style.backgroundColor]="color"
     >
       <div>
         <div class="flex justify-between items-center">
-          <p
-            class="com-patrykmalinowski-pomidor-tasks-editor-tasks-column__label"
-          >
+          <p class="pomidor-tasks-editor-tasks-column__label">
             {{ label }}
           </p>
         </div>
