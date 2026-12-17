@@ -55,8 +55,6 @@ import {
           <div class="w-full max-w-sm flex-none">
             <pomidor-search-field
               placeholder="Search tasks"
-              [value]="searchDraft()"
-              (valueChange)="searchDraft.set($event)"
               (search)="searchQuery.set($event)"
               (clear)="clearSearch()"
             ></pomidor-search-field>
@@ -131,13 +129,6 @@ import {
                     (deletePressed)="deleteTask(task)"
                   ></pomidor-task-box>
                 }
-                @if (isDoneTasksLimited()) {
-                  <small
-                    class="text-center text-gray-600 dark:text-gray-400 mt-2"
-                  >
-                    Showing max of {{ doneTasksFilter().limit }} tasks
-                  </small>
-                }
               </pomidor-tasks-column>
             </div>
           </div>
@@ -163,7 +154,6 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   doneTasksFilterPopup: Signal<DoneTasksFilterPopup> =
     viewChild.required(DoneTasksFilterPopup);
 
-  readonly searchDraft = signal("");
   readonly searchQuery = signal("");
   readonly tasks = signal<Task[]>([]);
   readonly DEFAULT_DONE_FILTER = {
@@ -198,23 +188,28 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
 
   readonly doneTasksFilterLabel: Signal<string> = computed(() => {
     const filter = this.doneTasksFilter();
-    const DAY_MS = 24 * 60 * 60 * 1000;
-    const days = (Date.now() - filter.doneFrom.getTime()) / DAY_MS;
-    const fullDays = Math.floor(days);
-    const isDefaultRange = dates.isToday(filter.doneTo) && fullDays === 30;
 
-    if (isDefaultRange) {
-      return "Showing within last 30 days";
-    }
+    const getRange = () => {
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const days = (Date.now() - filter.doneFrom.getTime()) / DAY_MS;
+      const fullDays = Math.floor(days);
+      const isDefaultRange = dates.isToday(filter.doneTo) && fullDays === 30;
 
-    const toDateStr = pomidorGlobals.formatDate(filter.doneTo);
-    const fromDateStr = pomidorGlobals.formatDate(filter.doneFrom);
+      if (isDefaultRange) {
+        return "within last 30 days";
+      }
 
-    if (dates.isToday(filter.doneTo)) {
-      return `Showing between ${fromDateStr} and today`;
-    }
+      const toDateStr = pomidorGlobals.formatDate(filter.doneTo);
+      const fromDateStr = pomidorGlobals.formatDate(filter.doneFrom);
 
-    return `Showing completed between ${fromDateStr} and ${toDateStr}`;
+      if (dates.isToday(filter.doneTo)) {
+        return `between ${fromDateStr} and today`;
+      }
+
+      return `between ${fromDateStr} and ${toDateStr}`;
+    };
+
+    return `Showing max ${filter.limit} tasks ${getRange()}.`;
   });
 
   readonly isDoneTasksLimited: Signal<boolean> = computed(() => {
@@ -288,7 +283,6 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   }
 
   clearSearch(): void {
-    this.searchDraft.set("");
     this.searchQuery.set("");
   }
 
