@@ -140,8 +140,12 @@ import {
   `,
 })
 export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
+  readonly DEFAULT_DONE_FILTER = {
+    doneFrom: new Date(dates.addDays(new Date(), -30)),
+    doneTo: dates.makeEndOfDay(new Date()),
+    limit: 50,
+  };
   private tracker: Tracker.Computation | null = null;
-  readonly loading = signal(true);
 
   readonly tasksService = inject(TasksService)!;
   readonly dialogsApi = inject(CommonDialogsService)!;
@@ -154,13 +158,9 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   doneTasksFilterPopup: Signal<DoneTasksFilterPopup> =
     viewChild.required(DoneTasksFilterPopup);
 
+  readonly loading = signal(true);
   readonly searchQuery = signal("");
   readonly tasks = signal<Task[]>([]);
-  readonly DEFAULT_DONE_FILTER = {
-    doneFrom: new Date(dates.addDays(new Date(), -30)),
-    doneTo: dates.makeEndOfDay(new Date()),
-    limit: 50,
-  };
   readonly doneTasksFilter = signal<DoneTasksFilter>(this.DEFAULT_DONE_FILTER);
   readonly filter: Signal<TasksFilter> = computed(() => {
     return {
@@ -212,16 +212,37 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     return `Showing max ${filter.limit} tasks ${getRange()}.`;
   });
 
-  readonly isDoneTasksLimited: Signal<boolean> = computed(() => {
-    const doneTasks = this.tasksDone();
-    return doneTasks.length >= this.doneTasksFilter().limit;
-  });
+  constructor() {
+    if (Meteor.isAppTest) {
+      const t = this;
+      window.msoTestApi.tasksEditor = {
+        reject: () => assert.fail("Rejected"),
+        get tasks() {
+          return t.tasks();
+        },
+        getTasksSerialized: () => {
+          return this.tasks().map((task) => task.serialize());
+        },
+        registerTask: async () => {
+          const task = new Task();
+          task.title = "Test Task";
+          await task.register();
+        },
+      };
+    }
+    // Reactively invalidate the tracker when the done tasks filter changes
+    effect(() => {
+      const filter = this.filter();
+      this.tracker?.invalidate();
+      this.doneTasksFilterPopup().setValue(filter.doneFilter);
+    });
+  }
 
-  readonly openEditTask = async (task: Task): Promise<void> => {
+  async openEditTask(task: Task): Promise<void> {
     await this.tasksService.editDlg.open("edit", task);
-  };
+  }
 
-  readonly deleteTask = async (task: Task): Promise<void> => {
+  async deleteTask(task: Task): Promise<void> {
     if (task.status === "done") {
       let userInput = await this.dialogsApi.showPrompt(
         "Delete task",
@@ -250,36 +271,10 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
       tasks.filter((existingTask: Task) => existingTask._id !== task._id),
     );
     task.delete();
-  };
+  }
 
   onDoneTasksFilterApplied(filter: DoneTasksFilter): void {
     this.doneTasksFilter.set(filter);
-  }
-
-  constructor() {
-    if (Meteor.isAppTest) {
-      const t = this;
-      window.msoTestApi.tasksEditor = {
-        reject: () => assert.fail("Rejected"),
-        get tasks() {
-          return t.tasks();
-        },
-        getTasksSerialized: () => {
-          return this.tasks().map((task) => task.serialize());
-        },
-        registerTask: async () => {
-          const task = new Task();
-          task.title = "Test Task";
-          await task.register();
-        },
-      };
-    }
-    // Reactively invalidate the tracker when the done tasks filter changes
-    effect(() => {
-      const filter = this.filter();
-      this.tracker?.invalidate();
-      this.doneTasksFilterPopup().setValue(filter.doneFilter);
-    });
   }
 
   clearSearch(): void {
