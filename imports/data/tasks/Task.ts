@@ -1,8 +1,8 @@
 import type { Document } from "#pomidor/data/Document";
 import MsoObject from "#pomidor/common/mso/MsoObject";
 
-@MsoObject.Meta({
-  collectionName: "tasks.Task",
+@MsoObject.Class({
+  namespace: "pomidor.tasks",
 })
 export class Task extends MsoObject {
   //ID of user who created the task

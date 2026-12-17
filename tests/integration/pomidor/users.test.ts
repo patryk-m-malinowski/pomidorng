@@ -19,7 +19,7 @@ if (Meteor.isServer && Meteor.isAppTest) {
       sandbox = sinon.createSandbox();
       updateSpy = sandbox.spy(
         (Meteor as any).server.method_handlers,
-        "users.update",
+        "pomidor.users.PomidorUser.update",
       );
     });
 
@@ -68,14 +68,17 @@ if (Meteor.isServer && Meteor.isAppTest) {
       await page.locator("[name='acceptTerms']").click();
 
       sandbox
-        .stub((Meteor as any).server.method_handlers, "users.create")
+        .stub(
+          (Meteor as any).server.method_handlers,
+          "pomidor.users.PomidorUser.insert",
+        )
         .resolves({ error: "account-limit-reached" });
 
       await page.getByTestId("btn-register").click();
 
       await page.waitForSelector("[data-testid='error-account-limit']");
     });
-    it("ensure users.update is called when we change its admin property", async function () {
+    it("ensure pomidor.users.PomidorUser.update is called when we change its admin property", async function () {
       const page = await browser.newPage();
       await page.goto("http://localhost:3000");
       await registerInClient(page, "user1");

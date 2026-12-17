@@ -1,7 +1,7 @@
 import { Meteor } from "meteor/meteor";
 import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
 
-Meteor.publish("users.allUsers", function () {
+Meteor.publish("pomidor.users.PomidorUser", function () {
   //Unfortunately, when a user is registered, partial data is inserted into the database,
   //so we don't want partial data to be sent to the client,
   //hence we check the isAdmin flag

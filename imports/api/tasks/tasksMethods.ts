@@ -32,7 +32,7 @@ Meteor.methods({
   /**
    * @returns The ID of the newly created task, or an error code if this failed
    */
-  "tasks.Task.insert": mutexPerUser(async function (
+  "pomidor.tasks.Task.insert": mutexPerUser(async function (
     task: ServerPojo,
   ): Promise<string> {
     if (!(await reqIsAdmin())) {
@@ -66,13 +66,13 @@ Meteor.methods({
     }
     return id;
   }),
-  "tasks.Task.delete": async function (taskId: string): Promise<void> {
+  "pomidor.tasks.Task.delete": async function (taskId: string): Promise<void> {
     if (!Meteor.userId()) {
       throw new Meteor.Error("not-authorized");
     }
     await tasks.removeAsync(taskId);
   },
-  "tasks.Task.update": async function (
+  "pomidor.tasks.Task.update": async function (
     taskId: string,
     propertyName: string,
     value: any,

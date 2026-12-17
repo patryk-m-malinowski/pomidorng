@@ -1,8 +1,9 @@
 import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
 import MsoObject from "#pomidor/common/mso/MsoObject";
 
-@MsoObject.Meta({
+@MsoObject.Class({
   collectionName: "users",
+  namespace: "pomidor.users",
   clientRegisterable: false,
 })
 //Note: For now, you cannot re-use the object after it's been registered on the server.

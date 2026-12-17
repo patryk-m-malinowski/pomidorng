@@ -114,7 +114,7 @@ export class UserProfileEditor {
     if (!newUsername) return;
 
     const { error } = (await Meteor.callAsync(
-      "users.setUsername",
+      "pomidor.users.PomidorUser.setUsername",
       this.value()._id,
       newUsername,
     )) as { ok?: boolean; error?: string };
@@ -139,7 +139,7 @@ export class UserProfileEditor {
       "Are you sure you want to delete your account? Your account will be gone forever!",
     );
     if (confirm) {
-      Meteor.callAsync("users.remove", this.value()._id);
+      Meteor.callAsync("pomidor.users.PomidorUser.delete", this.value()._id);
       this.router.navigateByUrl("/");
     }
   }
@@ -156,7 +156,7 @@ export class UserProfileEditor {
   }
 
   async showConnectionInfo(): Promise<void> {
-    const data = await Meteor.callAsync("users.getConnectionInfo");
+    const data = await Meteor.callAsync("pomidor.users.getConnectionInfo");
     this.dialogsApi.showInfo("Connection Info", JSON.stringify(data, null, 2));
   }
 }

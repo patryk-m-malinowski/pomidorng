@@ -39,10 +39,10 @@ if (Meteor.isServer && Meteor.isTest) {
     afterEach(function () {
       sandbox.restore();
     });
-    describe.only("tasks.Task.insert", function () {
+    describe("pomidor.tasks.Task.insert", function () {
       it("success: authorized user can insert tasks", async function () {
         currentUser = "user1";
-        let taskId = await callMeteorMethod("tasks.Task.insert", null, {
+        let taskId = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Test Task",
           description: "Test Description",
         });
@@ -55,7 +55,7 @@ if (Meteor.isServer && Meteor.isTest) {
       it("security: non-authorized user cannot insert a task", async function () {
         currentUser = null;
         try {
-          await callMeteorMethod("tasks.Task.insert", null, {
+          await callMeteorMethod("pomidor.tasks.Task.insert", null, {
             title: "Test Task",
             description: "Test Description",
           });
@@ -69,13 +69,13 @@ if (Meteor.isServer && Meteor.isTest) {
       it(`security: maximum of ${TASKS_CONSTANTS.MAX_TASKS_PER_USER} tasks can be created by a user, series`, async function () {
         currentUser = "user1";
         for (let i = 0; i < TASKS_CONSTANTS.MAX_TASKS_PER_USER; i++) {
-          await callMeteorMethod("tasks.Task.insert", null, {
+          await callMeteorMethod("pomidor.tasks.Task.insert", null, {
             title: `Task ${i}`,
             description: "Test Description",
           });
         }
         try {
-          await callMeteorMethod("tasks.Task.insert", null, {
+          await callMeteorMethod("pomidor.tasks.Task.insert", null, {
             title: "Exceed Task",
             description: "Test Description",
           });
@@ -88,9 +88,13 @@ if (Meteor.isServer && Meteor.isTest) {
 
         //Remove one task and make sure you can create another one again
         let randomTask = (await tasks.findOneAsync({}))!;
-        await callMeteorMethod("tasks.Task.delete", null, randomTask._id);
+        await callMeteorMethod(
+          "pomidor.tasks.Task.delete",
+          null,
+          randomTask._id,
+        );
 
-        await callMeteorMethod("tasks.Task.insert", null, {
+        await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Final Task",
           description: "Test Description",
         });
@@ -102,7 +106,7 @@ if (Meteor.isServer && Meteor.isTest) {
 
         for (let i = 0; i < TASKS_CONSTANTS.MAX_TASKS_PER_USER + 1; i++) {
           promises.push(
-            callMeteorMethod("tasks.Task.insert", null, {
+            callMeteorMethod("pomidor.tasks.Task.insert", null, {
               title: `Task ${i}`,
               description: "Test Description",
             }),
@@ -120,9 +124,13 @@ if (Meteor.isServer && Meteor.isTest) {
         //Remove one task and make sure you can create another one again
         let randomTask = await tasks.findOneAsync({});
         assert.ok(randomTask);
-        await callMeteorMethod("tasks.Task.delete", null, randomTask._id);
+        await callMeteorMethod(
+          "pomidor.tasks.Task.delete",
+          null,
+          randomTask._id,
+        );
 
-        await callMeteorMethod("tasks.Task.insert", null, {
+        await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Final Task",
           description: "Test Description",
         });
@@ -130,7 +138,7 @@ if (Meteor.isServer && Meteor.isTest) {
       it("rejection: task title too long", async function () {
         currentUser = "user1";
         try {
-          await callMeteorMethod("tasks.Task.insert", null, {
+          await callMeteorMethod("pomidor.tasks.Task.insert", null, {
             title: "A".repeat(TASKS_CONSTANTS.MAX_TITLE_LENGTH + 1),
             description: "Test Description",
           });
@@ -144,7 +152,7 @@ if (Meteor.isServer && Meteor.isTest) {
       it("rejection: task description too long", async function () {
         currentUser = "user1";
         try {
-          await callMeteorMethod("tasks.Task.insert", null, {
+          await callMeteorMethod("pomidor.tasks.Task.insert", null, {
             title: "Test Title",
             description: "A".repeat(TASKS_CONSTANTS.MAX_DESCRIPTION_LENGTH + 1),
           });
@@ -163,11 +171,11 @@ if (Meteor.isServer && Meteor.isTest) {
       });
       it("requirement: returns code on duplicate task ID", async function () {
         currentUser = "user1";
-        let taskId = await callMeteorMethod("tasks.Task.insert", null, {
+        let taskId = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Test Task",
           description: "Test Description",
         });
-        let result = await callMeteorMethod("tasks.Task.insert", null, {
+        let result = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           _id: taskId,
           title: "Test Task",
           description: "Test Description",
@@ -175,26 +183,26 @@ if (Meteor.isServer && Meteor.isTest) {
         assert.equal(result, "idExists");
       });
     });
-    describe("tasks.Task.delete", function () {
+    describe("pomidor.tasks.Task.delete", function () {
       it("success: authorized users can delete tasks", async function () {
         currentUser = "user1";
-        let taskId = await callMeteorMethod("tasks.Task.insert", null, {
+        let taskId = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Test Task",
           description: "Test Description",
         });
-        await callMeteorMethod("tasks.Task.delete", null, taskId);
+        await callMeteorMethod("pomidor.tasks.Task.delete", null, taskId);
         let task = await tasks.findOneAsync({ _id: taskId });
         assert.isNotOk(task);
       });
       it("security: non-authorized users cannot delete tasks", async function () {
         currentUser = "user1";
-        let taskId = await callMeteorMethod("tasks.Task.insert", null, {
+        let taskId = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Test Task",
           description: "Test Description",
         });
         currentUser = null;
         try {
-          await callMeteorMethod("tasks.Task.delete", null, taskId);
+          await callMeteorMethod("pomidor.tasks.Task.delete", null, taskId);
           assert.fail(
             "Expected method to throw an error for unauthorized user",
           );
@@ -205,15 +213,15 @@ if (Meteor.isServer && Meteor.isTest) {
       });
     });
 
-    describe("tasks.Task.update", function () {
+    describe("pomidor.tasks.Task.update", function () {
       it("success: authorized users can update tasks", async function () {
         currentUser = "user1";
-        let taskId = await callMeteorMethod("tasks.Task.insert", null, {
+        let taskId = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Test Task",
           description: "Test Description",
         });
         await callMeteorMethod(
-          "tasks.Task.update",
+          "pomidor.tasks.Task.update",
           null,
           taskId,
           "title",
@@ -224,14 +232,14 @@ if (Meteor.isServer && Meteor.isTest) {
       });
       it("security: non-authorized users cannot update tasks", async function () {
         currentUser = "user1";
-        let taskId = await callMeteorMethod("tasks.Task.insert", null, {
+        let taskId = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
           title: "Test Task",
           description: "Test Description",
         });
         currentUser = null;
         try {
           await callMeteorMethod(
-            "tasks.Task.update",
+            "pomidor.tasks.Task.update",
             null,
             taskId,
             "title",
@@ -247,14 +255,14 @@ if (Meteor.isServer && Meteor.isTest) {
       for (const admin of [true, false]) {
         it(`security: cannot change createdBy of task, when admin is ${admin}`, async function () {
           currentUser = "user1";
-          let id = await callMeteorMethod("tasks.Task.insert", null, {
+          let id = await callMeteorMethod("pomidor.tasks.Task.insert", null, {
             title: `Test`,
             description: "Test Description",
           });
 
           try {
             await callMeteorMethod(
-              "tasks.Task.update",
+              "pomidor.tasks.Task.update",
               null,
               id,
               "createdBy",
@@ -278,7 +286,7 @@ if (Meteor.isServer && Meteor.isTest) {
         });
         try {
           await callMeteorMethod(
-            "tasks.Task.update",
+            "pomidor.tasks.Task.update",
             null,
             "taskId",
             "title",
@@ -299,7 +307,7 @@ if (Meteor.isServer && Meteor.isTest) {
         });
         try {
           await callMeteorMethod(
-            "tasks.Task.update",
+            "pomidor.tasks.Task.update",
             null,
             "taskId",
             "description",

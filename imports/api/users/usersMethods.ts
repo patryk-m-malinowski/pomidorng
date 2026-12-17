@@ -21,7 +21,7 @@ Meteor.methods({
    * @param property Name of property we are modifying
    * @param value Value of the property to set
    */
-  "users.update": async function (
+  "pomidor.users.PomidorUser.update": async function (
     id: string,
     property: string,
     value: any,
@@ -39,7 +39,7 @@ Meteor.methods({
 
     await pomidorUsers.updateAsync(id, { $set: { [property]: value } });
   },
-  "users.setUsername": async function (
+  "pomidor.users.PomidorUser.setUsername": async function (
     id: string,
     username: string,
   ): Promise<{ ok?: boolean; error?: string }> {
@@ -59,7 +59,7 @@ Meteor.methods({
     return { ok: true };
   },
 
-  "users.setPassword": async function (
+  "pomidor.users.PomidorUser.setPassword": async function (
     userId: string,
     password: string,
   ): Promise<void> {
@@ -81,7 +81,7 @@ Meteor.methods({
     await Accounts.setPasswordAsync(userId, password, { logout: false });
   },
 
-  "users.create": async function ({
+  "pomidor.users.PomidorUser.insert": async function ({
     username,
     password,
     playgroundUser,
@@ -161,7 +161,9 @@ Meteor.methods({
     return await mutexCreateUser.queue(ipHash, impl);
   },
 
-  "users.remove": async function (id: string): Promise<void> {
+  "pomidor.users.PomidorUser.delete": async function (
+    id: string,
+  ): Promise<void> {
     let user = await pomidorUsers.findOneAsync(id);
 
     if (!user) {
@@ -189,7 +191,7 @@ Meteor.methods({
     }
   },
 
-  "users.getConnectionInfo": async function (): Promise<Object> {
+  "pomidor.users.getConnectionInfo": async function (): Promise<Object> {
     return {
       clientAddress: this.connection!.clientAddress,
       httpHeaders: this.connection!.httpHeaders,

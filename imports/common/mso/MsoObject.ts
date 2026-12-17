@@ -5,15 +5,45 @@ import { PoolFactory } from "./PoolFactory";
 import { Random } from "meteor/random";
 import { Tracker } from "meteor/tracker";
 
-export interface ClassMeta {
-  collectionName: string;
+export interface ClassDecOptions {
+  /**
+   * Name of Mongo collection.
+   * By default, it's the same as the namespace.
+   */
+  collectionName?: string;
+  /**
+   * Whether this class can be registered on the client
+   */
   clientRegisterable?: boolean;
+  /**
+   * Fully-qualified namespace of the class. Must exclude the class name itself.
+   * A good convention would be [app name].[module name], e.g. "pomidor.tasks"
+   */
+  namespace: string;
+}
+
+export interface ClassMeta extends ClassDecOptions {
+  /**
+   * The fully-qualified name of the class, comprising its namespace and the name of class itself.
+   * Used a prefix for Meteor server methods.
+   */
+  fqName: string;
+  /**
+   * @override
+   * This option is now mandatory.
+   */
+  collectionName: string;
+  /**
+   * @override
+   * This option is now mandatory.
+   */
+  clientRegisterable: boolean;
 }
 
 /**
  * This is defined by the user
  */
-export interface PropertyMeta {
+export interface PropertyDecOptions {
   /**
    * What the default value is when the object is first created and registered.
    */
@@ -25,6 +55,10 @@ export interface PropertyMeta {
   client?: "readonly" | "hidden" | "readwrite";
 }
 
+export interface PropertyMeta extends PropertyDecOptions {
+  client: "readonly" | "hidden" | "readwrite";
+}
+
 const symMeta = Symbol("mso.metaData"); //Used when we want to attach MSO-specific metadata to a class/object.
 const symProperties = Symbol("mso.properties");
 export default abstract class MsoObject {
@@ -32,18 +66,26 @@ export default abstract class MsoObject {
   /**
    * @decorator
    */
-  public static Meta(meta: ClassMeta) {
+  public static Class(options: ClassDecOptions) {
     return function (constructor: new () => MsoObject) {
-      meta.clientRegisterable ??= true;
+      let meta: ClassMeta = {
+        fqName: `${options.namespace}.${constructor.name}`,
+        collectionName: options.namespace,
+        clientRegisterable: true,
+        ...options,
+      };
+      MsoObject.classByName[meta.fqName] = constructor;
       (constructor as any)[symMeta] = meta;
     };
   }
   /**
    * @decorator
    */
-  public static Property(meta?: PropertyMeta) {
-    meta ??= {};
-    meta.client ??= "readwrite";
+  public static Property(options?: PropertyDecOptions) {
+    let meta: PropertyMeta = {
+      client: "readwrite",
+      ...options,
+    };
     return function (prototype: MsoObject, propertyKey: string) {
       prototype[symProperties] ??= {};
       prototype[symProperties][propertyKey] = meta;
@@ -86,13 +128,14 @@ export default abstract class MsoObject {
     }
     if (!(this.constructor as any)[symMeta]) {
       throw new Error(
-        `Class metadata is not defined for ${this.constructor.name}. Did you forget to add the @MsoObject.Meta decorator?`,
+        `Class metadata is not defined for ${this.constructor.name}. Did you forget to add the @MsoObject.Class decorator?`,
       );
     }
     for (let property in this[symProperties]) {
       this.propertySignals[property] = signal(undefined);
     }
   }
+  private static classByName: Record<string, new () => MsoObject> = {};
   /**
    * Whether it's updating with data from the server
    */
@@ -115,6 +158,10 @@ export default abstract class MsoObject {
    * Defined on the prototype
    */
   declare [symProperties]: Record<string, PropertyMeta>;
+
+  public static getClassByName(fqName: string): new () => MsoObject {
+    return MsoObject.classByName[fqName];
+  }
 
   public get registered(): boolean {
     return !!this._id && !this.registering;
@@ -166,9 +213,7 @@ export default abstract class MsoObject {
         )) as string;
       } else {
         if (!meta.clientRegisterable) {
-          throw new Error(
-            `Class ${meta.collectionName} is not client-registrable.`,
-          );
+          throw new Error(`Class '${meta.fqName}' is not client-registrable.`);
         }
         while (true) {
           this._id = Random.id();
@@ -177,7 +222,7 @@ export default abstract class MsoObject {
           }
           pool.addObject(this);
           let out = await Meteor.callAsync(
-            meta.collectionName + ".insert",
+            meta.fqName + ".insert",
             this.serialize(),
           );
 
@@ -229,7 +274,7 @@ export default abstract class MsoObject {
       const collection = getServerCollection(meta.collectionName);
       await collection.removeAsync(this._id);
     } else {
-      await Meteor.callAsync(meta.collectionName + ".delete", this._id);
+      await Meteor.callAsync(meta.fqName + ".delete", this._id);
     }
 
     PoolFactory.instance
@@ -304,12 +349,7 @@ export default abstract class MsoObject {
         .catch((e) => console.error(e));
       return;
     }
-    Meteor.callAsync(
-      meta.collectionName + ".update",
-      this._id,
-      propertyKey,
-      value,
-    );
+    Meteor.callAsync(meta.fqName + ".update", this._id, propertyKey, value);
   }
 
   private setPropertyFromServer(propertyKey: string, value: any): void {
@@ -384,4 +424,11 @@ export default abstract class MsoObject {
   public isDeleted(): boolean {
     return this.deleted;
   }
+}
+
+/**
+ * Make this class globally accessible.
+ */
+if (Meteor.isClient) {
+  window.MsoObject = MsoObject;
 }

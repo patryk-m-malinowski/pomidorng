@@ -31,13 +31,13 @@ if (Meteor.isServer && Meteor.isTest) {
     });
     it("users publication blocks correct properties", async function () {
       const context = { connection: { clientAddress: "127.0.0.1" } };
-      await callMeteorMethod("users.create", context, {
+      await callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
         username: "user1",
         password: "password",
       });
 
       let cursor = (Meteor as any).server.publish_handlers[
-        "users.allUsers"
+        "pomidor.users.PomidorUser"
       ].call(null);
 
       let users = await cursor.fetchAsync();

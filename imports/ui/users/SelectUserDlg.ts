@@ -47,7 +47,7 @@ export class SelectUserDlg implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.tracker = Tracker.autorun(() => {
-      const handle = Meteor.subscribe("users.allUsers");
+      const handle = Meteor.subscribe("pomidor.users.PomidorUser");
       const pojos = pomidorUsers.find({}).fetch() as unknown as ServerPojo[];
       this.users.set(
         pojos.map((pojo) =>

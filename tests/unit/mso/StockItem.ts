@@ -1,7 +1,7 @@
 import MsoObject from "#pomidor/common/mso/MsoObject";
 
-@MsoObject.Meta({
-  collectionName: "msoTest.StockItem",
+@MsoObject.Class({
+  namespace: "mso.test",
 })
 export class StockItem extends MsoObject {
   @MsoObject.Property({ init: "123456" })

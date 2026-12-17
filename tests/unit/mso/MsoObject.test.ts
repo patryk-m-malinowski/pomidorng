@@ -73,7 +73,7 @@ if (Meteor.isClient && !Meteor.isAppTest) {
         methodName: string,
         ...args: any[]
       ) {
-        if (!methodName.startsWith("msoTest.StockItem")) {
+        if (!methodName.startsWith("mso.test.StockItem")) {
           throw new Error("Unexpected method call: " + methodName);
         }
 
@@ -381,8 +381,8 @@ if (Meteor.isClient && !Meteor.isAppTest) {
     });
 
     it("Error when client-editable property has not been set and has not init value", async function () {
-      @MsoObject.Meta({
-        collectionName: "test_collection",
+      @MsoObject.Class({
+        namespace: "pomidor.test",
       })
       class TestClass extends MsoObject {
         @MsoObject.Property()
@@ -400,6 +400,31 @@ if (Meteor.isClient && !Meteor.isAppTest) {
           e,
           Error,
           "Client-editable property 'foo' is undefined and has no init value", //cbh
+        );
+      }
+    });
+
+    it("Cannot register object when clientRegisterable is set to false", async function () {
+      @MsoObject.Class({
+        namespace: "mso.test",
+        clientRegisterable: false,
+      })
+      class TestClass extends MsoObject {
+        @MsoObject.Property({ init: "foo" })
+        declare foo: string;
+      }
+
+      let item = new TestClass();
+      try {
+        await item.register();
+        assert.fail(
+          "Registration should fail when clientRegisterable is false",
+        );
+      } catch (e) {
+        assert.instanceOf(
+          e,
+          Error,
+          "Class 'mso.test.TestClass' is not client-registerable",
         );
       }
     });

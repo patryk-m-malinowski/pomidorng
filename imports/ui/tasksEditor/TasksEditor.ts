@@ -307,7 +307,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   }
   ngOnInit(): void {
     this.tracker = Tracker.autorun(async () => {
-      let handle = Meteor.subscribe("tasks", this.filter());
+      let handle = Meteor.subscribe("pomidor.tasks.Task", this.filter());
       const pojos = tasks.find({}).fetch() as ServerPojo[];
       this.loading.set(!handle.ready());
       this.tasks.set(

@@ -15,7 +15,7 @@ export interface DoneTasksFilter {
 }
 
 if (Meteor.isServer) {
-  Meteor.publish("tasks", function (filterParams: TasksFilter) {
+  Meteor.publish("pomidor.tasks.Task", function (filterParams: TasksFilter) {
     const doneFrom = dates.makeStartOfDay(filterParams.doneFilter.doneFrom);
     const doneTo = dates.makeEndOfDay(filterParams.doneFilter.doneTo);
 

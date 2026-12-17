@@ -10,10 +10,10 @@ export class PoolFactory {
   public getPool<T extends MsoObject>(clazz: new () => T): ObjectsPool<T> {
     const classMeta: ClassMeta = MsoObject.getClassMeta(clazz);
 
-    let pool = this.poolByColName[classMeta.collectionName];
+    let pool = this.poolByColName[classMeta.fqName];
     if (!pool) {
       pool = new ObjectsPool(clazz);
-      this.poolByColName[classMeta.collectionName] = pool;
+      this.poolByColName[classMeta.fqName] = pool;
     }
     return pool as ObjectsPool<T>;
   }

@@ -10,7 +10,7 @@ export default class UserService {
   public user = signal<PomidorUser | null>(null);
   constructor() {
     Tracker.autorun(() => {
-      let handle = Meteor.subscribe("users.allUsers");
+      let handle = Meteor.subscribe("pomidor.users.PomidorUser");
       if (!handle.ready()) return;
       const pojo = getPomidorUser();
       this.user.set(

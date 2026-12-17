@@ -76,7 +76,7 @@ if (Meteor.isServer && Meteor.isAppTest) {
         });
       }
 
-      it.only("Escape button settles the promise", async function () {
+      it("Escape button settles the promise", async function () {
         await page.evaluate(async () => {
           const api = window.pomidorTestApi.commonDialogs;
           api.promise = api.service.showConfirmation("Title", "Message");

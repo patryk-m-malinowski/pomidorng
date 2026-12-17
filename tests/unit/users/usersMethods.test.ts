@@ -83,12 +83,12 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       sandbox.restore();
     });
 
-    describe("users.create", function () {
+    describe("pomidor.users.PomidorUser.insert", function () {
       const context = { connection: { clientAddress: "127.0.0.1" } };
 
       it("success: Normal user registration", async function () {
         currentUser = null;
-        await callMeteorMethod("users.create", context, {
+        await callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
           username: "normaluser",
           password: "password",
           playgroundUser: false,
@@ -112,7 +112,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         await assertRejects(
           () =>
             callMeteorMethod(
-              "users.create",
+              "pomidor.users.PomidorUser.insert",
               { connection: {} },
               {
                 username: "test",
@@ -129,7 +129,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         currentUser = null;
         await assertRejects(
           () =>
-            callMeteorMethod("users.create", context, {
+            callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
               username: "test",
               password: "password",
               playgroundUser: true,
@@ -144,12 +144,12 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         currentUser = null;
         const username = "duplicateuser";
         const promises = [
-          callMeteorMethod("users.create", context, {
+          callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
             username,
             password: "password",
             playgroundUser: false,
           }),
-          callMeteorMethod("users.create", context, {
+          callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
             username,
             password: "password",
             playgroundUser: false,
@@ -172,11 +172,15 @@ if (Meteor.isServer && !Meteor.isAppTest) {
 
       it("success: successful playground user registration", async function () {
         currentUser = userIds.user1;
-        const result = await callMeteorMethod("users.create", context, {
-          username: "playgrounduser",
-          password: "password",
-          playgroundUser: true,
-        });
+        const result = await callMeteorMethod(
+          "pomidor.users.PomidorUser.insert",
+          context,
+          {
+            username: "playgrounduser",
+            password: "password",
+            playgroundUser: true,
+          },
+        );
         const user = await pomidorUsers.findOneAsync({
           username: "playgrounduser",
         });
@@ -188,21 +192,25 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       it("security: users registration limit", async function () {
         let limit = getPomidorSettings().public.users.maxAccountsPerIp;
         for (let i = 0; i < limit; i++) {
-          await callMeteorMethod("users.create", context, {
+          await callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
             username: `test${i}`,
             password: "password",
           });
         }
 
-        let result = await callMeteorMethod("users.create", context, {
-          username: `testfail`,
-          password: "password",
-        });
+        let result = await callMeteorMethod(
+          "pomidor.users.PomidorUser.insert",
+          context,
+          {
+            username: `testfail`,
+            password: "password",
+          },
+        );
 
         assert.deepEqual(result, { error: "account-limit-reached" });
 
         await callMeteorMethod(
-          "users.create",
+          "pomidor.users.PomidorUser.insert",
           { connection: { clientAddress: "127.0.0.2" } },
           {
             username: `testotheraddr`,
@@ -233,7 +241,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           i++
         ) {
           promises.push(
-            callMeteorMethod("users.create", context, {
+            callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
               username: `test${i}`,
               password: "password",
             }),
@@ -258,7 +266,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           i++
         ) {
           promises.push(
-            callMeteorMethod("users.create", context, {
+            callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
               username: `test${i}`,
               password: "password",
             }),
@@ -286,7 +294,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       });
       it("rejection: username too long", async function () {
         try {
-          await callMeteorMethod("users.create", context, {
+          await callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
             username: "A".repeat(1000),
             password: "password",
           });
@@ -299,7 +307,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       });
       it("rejection: password too long", async function () {
         try {
-          await callMeteorMethod("users.create", context, {
+          await callMeteorMethod("pomidor.users.PomidorUser.insert", context, {
             username: "testuser",
             password: "A".repeat(1000),
           });
@@ -312,10 +320,14 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       });
     });
 
-    describe("users.remove", function () {
+    describe("pomidor.users.PomidorUser.delete", function () {
       it("success: can delete another user if admin", async function () {
         currentUser = userIds.admin1;
-        await callMeteorMethod("users.remove", null, userIds.user2);
+        await callMeteorMethod(
+          "pomidor.users.PomidorUser.delete",
+          null,
+          userIds.user2,
+        );
         assert.deepEqual(removeAsyncSpy.args, [[userIds.user2]]);
         let present = await pomidorUsers.findOneAsync(userIds.user2);
         assert.notOk(present);
@@ -323,7 +335,12 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       it("security: cannot delete user if unauthenticated", async function () {
         currentUser = null;
         await assertRejects(
-          () => callMeteorMethod("users.remove", null, userIds.user1),
+          () =>
+            callMeteorMethod(
+              "pomidor.users.PomidorUser.delete",
+              null,
+              userIds.user1,
+            ),
           "not-authorized",
           "Method call does not reject as expected.",
         );
@@ -331,14 +348,23 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       });
       it("success: user can delete themselves", async function () {
         currentUser = userIds.user1;
-        await callMeteorMethod("users.remove", null, userIds.user1);
+        await callMeteorMethod(
+          "pomidor.users.PomidorUser.delete",
+          null,
+          userIds.user1,
+        );
         await new Promise((resolve) => setTimeout(resolve, 50)); //Because the user deletes themselves, it's not deleted from database yet when the method call resolves; it's in a separate microtask, hence the timeout
         assert.deepEqual(removeAsyncSpy.args, [[userIds.user1]]);
       });
       it("security: cannot delete another user if not admin", async function () {
         currentUser = userIds.user1;
         await assertRejects(
-          () => callMeteorMethod("users.remove", null, userIds.user2),
+          () =>
+            callMeteorMethod(
+              "pomidor.users.PomidorUser.delete",
+              null,
+              userIds.user2,
+            ),
           "not-authorized",
           "Method call does not reject as expected.",
         );
@@ -347,7 +373,12 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       it("security: cannot delete playground user if unauthenticated", async function () {
         currentUser = null;
         await assertRejects(
-          () => callMeteorMethod("users.remove", null, userIds.playground1),
+          () =>
+            callMeteorMethod(
+              "pomidor.users.PomidorUser.delete",
+              null,
+              userIds.playground1,
+            ),
           "not-authorized",
           "Method call does not reject as expected.",
         );
@@ -355,26 +386,34 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       });
       it("success: can delete playground user if not admin", async function () {
         currentUser = userIds.user1;
-        await callMeteorMethod("users.remove", null, userIds.playground1);
+        await callMeteorMethod(
+          "pomidor.users.PomidorUser.delete",
+          null,
+          userIds.playground1,
+        );
         assert.deepEqual(removeAsyncSpy.args, [[userIds.playground1]]);
         let user = await pomidorUsers.findOneAsync(userIds.playground1);
         assert.notOk(user);
       });
       it("success: can safely delete a non-existent user", async function () {
         currentUser = userIds.admin1;
-        await callMeteorMethod("users.remove", null, "non-existent-user");
+        await callMeteorMethod(
+          "pomidor.users.PomidorUser.delete",
+          null,
+          "non-existent-user",
+        );
         sinon.assert.notCalled(removeAsyncSpy);
       });
     });
 
-    describe("users.update", function () {
+    describe("pomidor.users.PomidorUser.update", function () {
       for (const value of [true, false]) {
         it(`security: does not let a non-admin set their own isAdmin to ${value}`, async function () {
           currentUser = userIds.user1;
           await assertRejects(
             () =>
               callMeteorMethod(
-                "users.update",
+                "pomidor.users.PomidorUser.update",
                 null,
                 userIds.user1,
                 "isAdmin",
@@ -391,7 +430,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           await assertRejects(
             () =>
               callMeteorMethod(
-                "users.update",
+                "pomidor.users.PomidorUser.update",
                 null,
                 userIds.admin1,
                 "isAdmin",
@@ -409,7 +448,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         await assertRejects(
           () =>
             callMeteorMethod(
-              "users.update",
+              "pomidor.users.PomidorUser.update",
               null,
               userIds.user2,
               "isAdmin",
@@ -424,7 +463,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       it("success: lets an admin change another user's isAdmin", async function () {
         currentUser = userIds.admin1;
         await callMeteorMethod(
-          "users.update",
+          "pomidor.users.PomidorUser.update",
           null,
           userIds.user2,
           "isAdmin",
@@ -455,7 +494,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
               await assertRejects(
                 () =>
                   callMeteorMethod(
-                    "users.update",
+                    "pomidor.users.PomidorUser.update",
                     null,
                     userIds.user1,
                     property,
@@ -471,11 +510,11 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       });
     });
 
-    describe("users.setUsername", function () {
+    describe("pomidor.users.PomidorUser.setUsername", function () {
       it("success: can change username for themselves", async function () {
         currentUser = userIds.user1;
         await callMeteorMethod(
-          "users.setUsername",
+          "pomidor.users.PomidorUser.setUsername",
           null,
           userIds.user1,
           "newUsername",
@@ -490,7 +529,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
           await assertRejects(
             () =>
               callMeteorMethod(
-                "users.setUsername",
+                "pomidor.users.PomidorUser.setUsername",
                 null,
                 isPlayground ? userIds.playground1 : userIds.user1,
                 "newUsername",
@@ -503,11 +542,11 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       }
     });
 
-    describe("users.setPassword", function () {
+    describe("pomidor.users.PomidorUser.setPassword", function () {
       it("success: can change password for themselves", async function () {
         currentUser = userIds.user1;
         await callMeteorMethod(
-          "users.setPassword",
+          "pomidor.users.PomidorUser.setPassword",
           null,
           userIds.user1,
           "newPassword",
@@ -521,7 +560,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         await assertRejects(
           () =>
             callMeteorMethod(
-              "users.setPassword",
+              "pomidor.users.PomidorUser.setPassword",
               null,
               userIds.user2,
               "newPassword",
@@ -535,7 +574,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       it("success: can change password for non-playground user if not themselves but admin", async function () {
         currentUser = userIds.admin1;
         await callMeteorMethod(
-          "users.setPassword",
+          "pomidor.users.PomidorUser.setPassword",
           null,
           userIds.user2,
           "newPassword",
@@ -548,7 +587,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       it("success: playground users can have their password changed by any registered user", async function () {
         currentUser = userIds.user1;
         await callMeteorMethod(
-          "users.setPassword",
+          "pomidor.users.PomidorUser.setPassword",
           null,
           userIds.playground1,
           "newPassword",
@@ -563,7 +602,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
         await assertRejects(
           () =>
             callMeteorMethod(
-              "users.setPassword",
+              "pomidor.users.PomidorUser.setPassword",
               null,
               userIds.user2,
               "newPassword",
@@ -577,7 +616,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
       it("success: can safely change password for non-existent user", async function () {
         currentUser = userIds.admin1;
         await callMeteorMethod(
-          "users.setPassword",
+          "pomidor.users.PomidorUser.setPassword",
           null,
           "non-existent-user",
           "newPassword",

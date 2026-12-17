@@ -230,7 +230,7 @@ export class UsersEditor implements OnInit, OnDestroy {
     // Loading is cleared in the same computation that reads the data, so the
     // template never renders before the ready data has been processed.
     this.tracker = Tracker.autorun(() => {
-      let handle = Meteor.subscribe("users.allUsers");
+      let handle = Meteor.subscribe("pomidor.users.PomidorUser");
       const ready = handle.ready();
       this.loading.set(!ready);
 
@@ -281,7 +281,7 @@ export class UsersEditor implements OnInit, OnDestroy {
     );
     if (!confirm) return;
 
-    await Meteor.callAsync("users.remove", user._id);
+    await Meteor.callAsync("pomidor.users.PomidorUser.delete", user._id);
   }
 
   async onChangePasswordPressed(): Promise<void> {
@@ -289,7 +289,11 @@ export class UsersEditor implements OnInit, OnDestroy {
     if (!user) return;
     const userData = await this.changePasswordDlg!.open();
     if (!userData) return;
-    await Meteor.callAsync("users.setPassword", user._id, userData.newPassword);
+    await Meteor.callAsync(
+      "pomidor.users.PomidorUser.setPassword",
+      user._id,
+      userData.newPassword,
+    );
     await this.dialogsApi.showInfo(
       "Password changed",
       "Password changed successfully",
