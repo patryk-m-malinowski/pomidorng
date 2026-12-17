@@ -1,4 +1,4 @@
-import type { ServerPojo } from "./ObjectsPool";
+import type { ServerPojo } from "../mso/ObjectsPool";
 
 /**
  * Looks up a collection previously defined with `new Mongo.Collection(name)`.

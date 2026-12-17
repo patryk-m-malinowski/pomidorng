@@ -1,8 +1,8 @@
 import { Component, computed, inject, input, Signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import type { PomidorUser } from "#pomidor/data/users/PomidorUser";
+import type { PomidorUser } from "#pomidor/common/users/PomidorUser";
 import { CheckBox } from "#pomidor/ui/util/CheckBox";
-import UserService from "#pomidor/ui/UserService";
+import UserService from "#pomidor/ui/users/UserService";
 import { formatDate } from "#pomidor/common/PomidorGlobals";
 
 @Component({

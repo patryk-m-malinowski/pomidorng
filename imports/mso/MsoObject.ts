@@ -1,6 +1,6 @@
 import { getServerCollection } from "./getServerCollection";
 import { signal, type WritableSignal } from "@angular/core";
-import { ServerPojo } from "./ObjectsPool";
+import { ServerPojo } from "../mso/ObjectsPool";
 import { PoolFactory } from "./PoolFactory";
 import { Random } from "meteor/random";
 import { Tracker } from "meteor/tracker";

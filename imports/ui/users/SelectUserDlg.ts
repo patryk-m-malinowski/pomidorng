@@ -1,10 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
 import { Tracker } from "meteor/tracker";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
-import { PomidorUser } from "#pomidor/data/users/PomidorUser";
-import type { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
-import { PoolFactory } from "#pomidor/common/mso/PoolFactory";
-import { UserField } from "#pomidor/ui/tasksEditor/UserField";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { PomidorUser } from "#pomidor/common/users/PomidorUser";
+import type { ServerPojo } from "#pomidor/mso/ObjectsPool";
+import { PoolFactory } from "#pomidor/mso/PoolFactory";
+import { UserField } from "#pomidor/ui/tasks/UserField";
 import { DialogButtons } from "#pomidor/ui/util/dialog/DialogButtons";
 import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
 

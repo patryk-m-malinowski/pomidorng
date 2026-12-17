@@ -4,5 +4,6 @@
     "types": ["meteor", "node"],
     "skipLibCheck": true
   },
-  "include": ["./**/*.ts"]
+  "include": ["./**/*.ts"],
+  
 }

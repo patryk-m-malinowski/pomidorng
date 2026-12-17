@@ -1,5 +1,5 @@
 import { Meteor } from "meteor/meteor";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 
 Meteor.publish("pomidor.users.PomidorUser", function () {
   //Unfortunately, when a user is registered, partial data is inserted into the database,

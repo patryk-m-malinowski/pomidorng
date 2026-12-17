@@ -1,9 +1,9 @@
 import { Component, Input, inject } from "@angular/core";
 import { CdkPortalOutlet } from "@angular/cdk/portal";
-import { HeaderPortalService } from "#pomidor/ui/HeaderPortalService";
-import { ThemeSelector } from "./ThemeSelector";
-import { SaveIndicator } from "./header/SaveIndicator";
-import CommonDialogsService from "./util/dialog/CommonDialogsService";
+import { HeaderPortalService } from "#pomidor/ui/header/HeaderPortalService";
+import { ThemeSelector } from "../ThemeSelector";
+import { SaveIndicator } from "./SaveIndicator";
+import CommonDialogsService from "../util/dialog/CommonDialogsService";
 import { Router } from "@angular/router";
 
 @Component({
@@ -60,7 +60,7 @@ import { Router } from "@angular/router";
   `,
 })
 export class Header {
-  @Input() username = "";
+  @Input() username: string | null = null;
   @Input() isApp = false;
   readonly router = inject(Router);
 

@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import UserService from "#pomidor/ui/UserService";
+import UserService from "#pomidor/ui/users/UserService";
 import { UserProfileEditor } from "./UserProfileEditor";
 
 /**

@@ -1,16 +1,16 @@
 import { Accounts } from "meteor/accounts-base";
 import { Meteor } from "meteor/meteor";
-import * as ConnectionUtils from "#pomidor/util/ConnectionUtils";
+import * as ConnectionUtils from "#pomidor/srv/ConnectionUtils";
 import {
   getPomidorUserAsync,
   pomidorUsers,
-} from "#pomidor/db/users/PomidorUsers";
-import { MutexByKey } from "../../util/MutexByKey";
+} from "#pomidor/common/users/PomidorUsers";
+import { MutexByKey } from "#pomidor/common/util/MutexByKey";
 import { getPomidorSettings } from "#pomidor/common/PomidorSettings";
-import { tasks } from "#pomidor/db/tasks/TaskCollection";
+import { tasks } from "#pomidor/common/tasks/TaskCollection";
 import { reqIsAdmin } from "../apiUtils";
-import { PomidorUser } from "#pomidor/data/users/PomidorUser";
-import MsoObject from "#pomidor/common/mso/MsoObject";
+import { PomidorUser } from "#pomidor/common/users/PomidorUser";
+import MsoObject from "#pomidor/mso/MsoObject";
 
 let mutexCreateUser = new MutexByKey();
 

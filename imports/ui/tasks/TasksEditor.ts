@@ -13,27 +13,27 @@ import {
   signal,
   viewChild,
 } from "@angular/core";
-import { tasks } from "#pomidor/db/tasks/TaskCollection";
+import { tasks } from "#pomidor/common/tasks/TaskCollection";
 import { Tracker } from "meteor/tracker";
 
-import { Task } from "#pomidor/data/tasks/Task";
+import { Task } from "#pomidor/common/tasks/Task";
 import TasksService from "./TasksService";
-import { TaskBox } from "#pomidor/ui/tasksEditor/TaskBox";
-import { TasksColumn } from "#pomidor/ui/tasksEditor/TasksColumn";
+import { TaskBox } from "#pomidor/ui/tasks/TaskBox";
+import { TasksColumn } from "#pomidor/ui/tasks/TasksColumn";
 import { SearchField } from "#pomidor/ui/util/SearchField";
 import { EditTaskDlg } from "./EditTaskDlg";
-import { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
+import { ServerPojo } from "#pomidor/mso/ObjectsPool";
 import CommonDialogsService from "../util/dialog/CommonDialogsService";
-import UserService from "../UserService";
+import UserService from "../users/UserService";
 import ProgressPopupService from "../util/dialog/ProgressPopupService";
-import { PoolFactory } from "#pomidor/common/mso/PoolFactory";
+import { PoolFactory } from "#pomidor/mso/PoolFactory";
 import { DoneTasksFilterPopup } from "./DoneTasksFilterPopup";
 import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";
-import * as dates from "#pomidor/util/Dates";
+import * as dates from "#pomidor/common/util/Dates";
 import {
   DoneTasksFilter,
   TasksFilter,
-} from "#pomidor/api/tasks/tasksPublications.js";
+} from "#pomidor/srv/tasks/tasksPublications";
 
 @Component({
   selector: "pomidor-tasks-editor",
@@ -169,7 +169,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     };
   });
 
-  readonly tasksTodo = computed(() => {
+  readonly tasksTodo: Signal<Task[]> = computed(() => {
     return this.tasks().filter((task: Task) => task.status === "todo");
   });
 

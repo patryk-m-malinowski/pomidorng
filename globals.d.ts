@@ -1,6 +1,6 @@
 /// <reference types="mocha" />
 
-import type MsoObject from "#pomidor/common/mso/MsoObject.ts";
+import type MsoObject from "#pomidor/mso/MsoObject.ts";
 
 export {};
 

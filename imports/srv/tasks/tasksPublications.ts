@@ -1,6 +1,6 @@
 import { Meteor } from "meteor/meteor";
-import { tasks } from "#pomidor/db/tasks/TaskCollection";
-import * as dates from "#pomidor/util/Dates";
+import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import * as dates from "#pomidor/common/util/Dates";
 
 export interface TasksFilter {
   textMatch?: string;

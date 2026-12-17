@@ -11,11 +11,11 @@ import {
 import { MatIcon } from "@angular/material/icon";
 import { NavigationEnd, Router } from "@angular/router";
 import { filter } from "rxjs/operators";
-import { HeaderPortalService } from "#pomidor/ui/HeaderPortalService";
+import { HeaderPortalService } from "#pomidor/ui/header/HeaderPortalService";
 import { HeaderMenu } from "#pomidor/ui/header/HeaderMenu";
 import { HeaderTabs } from "#pomidor/ui/header/HeaderTabs";
 import type { Page } from "#pomidor/ui/header/Page";
-import { TasksEditor } from "#pomidor/ui/tasksEditor/TasksEditor";
+import { TasksEditor } from "#pomidor/ui/tasks/TasksEditor";
 import { MyProfileEditor } from "#pomidor/ui/users/MyProfileEditor";
 import { UsersEditor } from "#pomidor/ui/users/UsersEditor";
 

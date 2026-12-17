@@ -4,9 +4,9 @@ import { MatIcon } from "@angular/material/icon";
 import { CursorTooltip } from "#pomidor/ui/util/CursorTooltip";
 import { Accounts } from "meteor/accounts-base";
 import dayjs from "dayjs";
-import type { PomidorUser } from "#pomidor/data/users/PomidorUser";
+import type { PomidorUser } from "#pomidor/common/users/PomidorUser";
 import CommonDialogsService from "#pomidor/ui/util/dialog/CommonDialogsService";
-import UserService from "#pomidor/ui/UserService";
+import UserService from "#pomidor/ui/users/UserService";
 import { ChangePasswordDlg } from "./ChangePasswordDlg";
 
 /**

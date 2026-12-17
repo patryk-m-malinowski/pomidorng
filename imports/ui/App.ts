@@ -10,9 +10,9 @@ import {
 import { GlobalErrorDlg } from "./util/dialog/GlobalErrorDlg";
 import { OfflineDlg } from "./OfflineDlg";
 import PendingRequestsService from "#pomidor/client/PendingRequestsService";
-import UserService from "./UserService";
+import UserService from "./users/UserService";
 import { NavigationEnd, Router, RouterOutlet } from "@angular/router";
-import { Header } from "./Header";
+import { Header } from "./header/Header";
 import { CommonDialogs } from "./util/dialog/CommonDialogs";
 import { CdkPortalOutlet } from "@angular/cdk/portal";
 import { Subscription } from "rxjs";
@@ -36,7 +36,7 @@ import { ProgressPopupDlg } from "./util/dialog/ProgressPopupDlg";
     class="com-patrykmalinowski-avocado-web-app flex flex-col h-screen w-screen"
   >
     <pomidor-header
-      [username]="userService.user()?.username"
+      [username]="userService.user()?.username ?? null"
       [isApp]="isApp()"
     ></pomidor-header>
     <div id="window-portal">

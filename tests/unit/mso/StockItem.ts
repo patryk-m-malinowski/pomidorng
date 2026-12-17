@@ -1,4 +1,4 @@
-import MsoObject from "#pomidor/common/mso/MsoObject";
+import MsoObject from "#pomidor/mso/MsoObject";
 
 @MsoObject.Class({
   namespace: "mso.test",

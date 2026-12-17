@@ -1,7 +1,7 @@
 import { launchChromium } from "#tests/util/PlaywrightUtil";
 import { assert } from "chai";
 import { Browser, BrowserContext, Page } from "playwright";
-import { registerInClient } from "../../TestUtil";
+import { registerInClient } from "../../util/TestUtil";
 
 if (Meteor.isServer && Meteor.isAppTest) {
   describe("mso integration", function () {

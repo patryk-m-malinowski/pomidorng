@@ -1,11 +1,11 @@
 import { Meteor } from "meteor/meteor";
 import { assert } from "chai";
 import * as sinon from "sinon";
-import { assertRejects, callMeteorMethod } from "../../TestUtil";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import { assertRejects, callMeteorMethod } from "../../util/TestUtil";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import {
   getPomidorSettings,
-  PomidorSettings,
+  type PomidorSettings,
 } from "#pomidor/common/PomidorSettings";
 
 if (Meteor.isServer && !Meteor.isAppTest) {
@@ -33,7 +33,7 @@ if (Meteor.isServer && !Meteor.isAppTest) {
 
     before(async function () {
       //has to be dynamic import so we don't load this on the client
-      await import("#pomidor/api/users/usersMethods");
+      await import("#pomidor/srv/users/usersMethods");
     });
 
     beforeEach(async function () {

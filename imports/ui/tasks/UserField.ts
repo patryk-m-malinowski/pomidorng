@@ -1,7 +1,7 @@
 import { Component, computed, effect, input, signal } from "@angular/core";
 import { MatIcon } from "@angular/material/icon";
-import type { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import type { ServerPojo } from "#pomidor/mso/ObjectsPool";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import { asyncComputedSignal } from "../../client/util/asyncComputedSignal";
 
 /**
@@ -22,7 +22,7 @@ import { asyncComputedSignal } from "../../client/util/asyncComputedSignal";
         } @else if (user().value === null) {
           <i>(deleted user)</i>
         } @else {
-          {{ user().value.username }}
+          {{ user().value!.username }}
         }
       </span>
     </div>

@@ -1,4 +1,4 @@
-import { MutexByKey } from "#pomidor/util/MutexByKey";
+import { MutexByKey } from "#pomidor/common/util/MutexByKey";
 import { assert } from "chai";
 
 if (Meteor.isServer && !Meteor.isAppTest) {

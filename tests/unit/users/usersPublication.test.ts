@@ -1,6 +1,6 @@
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import { assert } from "chai";
-import { callMeteorMethod } from "../../TestUtil";
+import { callMeteorMethod } from "../../util/TestUtil";
 import { PomidorSettings } from "#pomidor/common/PomidorSettings";
 import * as sinon from "sinon";
 
@@ -20,7 +20,7 @@ if (Meteor.isServer && Meteor.isTest) {
     };
     before(async function () {
       //has to be dynamic import so we don't load this on the client
-      await import("#pomidor/api/users/usersPublications");
+      await import("#pomidor/srv/users/usersPublications");
     });
     beforeEach(async function () {
       // Setup code for each test, if needed

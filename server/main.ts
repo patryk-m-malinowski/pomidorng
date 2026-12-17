@@ -1,12 +1,12 @@
-import * as Dates from "#pomidor/util/Dates";
-import "#pomidor/api/users/usersMethods";
-import "#pomidor/api/users/usersPublications";
+import * as Dates from "#pomidor/common/util/Dates";
+import "#pomidor/srv/users/usersMethods";
+import "#pomidor/srv/users/usersPublications";
 import { Accounts } from "meteor/accounts-base";
-import type { PomidorUser } from "#pomidor/data/users/PomidorUser";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
-import { deletePomidorUser } from "#pomidor/api/users/usersMethods";
-import "#pomidor/api/tasks/tasksPublications";
-import "#pomidor/api/tasks/tasksMethods";
+import type { PomidorUser } from "#pomidor/common/users/PomidorUser";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { deletePomidorUser } from "#pomidor/srv/users/usersMethods";
+import "#pomidor/srv/tasks/tasksPublications";
+import "#pomidor/srv/tasks/tasksMethods";
 
 async function cleanupOldUsers() {
   const cutoffDate = Dates.addDays(new Date(), -7);

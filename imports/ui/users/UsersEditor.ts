@@ -13,13 +13,13 @@ import { NavigationEnd, Router } from "@angular/router";
 import type { Subscription } from "rxjs";
 import { Tracker } from "meteor/tracker";
 import { MatIcon } from "@angular/material/icon";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
-import { PomidorUser } from "#pomidor/data/users/PomidorUser";
-import type { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
-import { PoolFactory } from "#pomidor/common/mso/PoolFactory";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import { PomidorUser } from "#pomidor/common/users/PomidorUser";
+import type { ServerPojo } from "#pomidor/mso/ObjectsPool";
+import { PoolFactory } from "#pomidor/mso/PoolFactory";
 import { formatDate } from "#pomidor/common/PomidorGlobals";
 import CommonDialogsService from "#pomidor/ui/util/dialog/CommonDialogsService";
-import UserService from "#pomidor/ui/UserService";
+import UserService from "#pomidor/ui/users/UserService";
 import {
   Column,
   Columns,

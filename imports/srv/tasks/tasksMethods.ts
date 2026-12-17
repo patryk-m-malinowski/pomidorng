@@ -1,9 +1,9 @@
 import { Meteor } from "meteor/meteor";
-import { tasks } from "#pomidor/db/tasks/TaskCollection";
-import type { Task } from "#pomidor/data/tasks/Task";
-import type { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
+import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import type { Task } from "#pomidor/common/tasks/Task";
+import type { ServerPojo } from "#pomidor/mso/ObjectsPool";
 import { mutexPerUser } from "#pomidor/srv/util/MutexByUser";
-import { TASKS_CONSTANTS } from "../../common/TasksConstants";
+import { TASKS_CONSTANTS } from "../../common/tasks/TasksConstants";
 import { reqIsAdmin } from "../apiUtils";
 
 function validateTask(task: Partial<Task>) {

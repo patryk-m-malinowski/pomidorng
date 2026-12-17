@@ -1,5 +1,5 @@
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
-import MsoObject from "#pomidor/common/mso/MsoObject";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
+import MsoObject from "#pomidor/mso/MsoObject";
 
 @MsoObject.Class({
   collectionName: "users",

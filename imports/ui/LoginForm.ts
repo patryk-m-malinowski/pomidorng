@@ -3,7 +3,7 @@ import { Component, effect, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Meteor } from "meteor/meteor";
 import { Router } from "@angular/router";
-import UserService from "./UserService";
+import UserService from "./users/UserService";
 import { CentralBox } from "./util/CentralBox";
 import { PasswordEditor } from "./util/PasswordEditor";
 import { StackLayout, StackPage } from "./util/StackLayout";

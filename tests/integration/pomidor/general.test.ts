@@ -2,7 +2,7 @@ import { launchChromium } from "#tests/util/PlaywrightUtil";
 import { assert, expect } from "chai";
 import { Browser, BrowserContext, Page } from "playwright";
 import { REQUEST_TIMEOUT } from "../../../imports/client/PendingRequestsService";
-import { registerInClient } from "../../TestUtil";
+import { registerInClient } from "../../util/TestUtil";
 
 if (Meteor.isServer && Meteor.isAppTest) {
   describe("Pomidor General Integration Tests", async function () {

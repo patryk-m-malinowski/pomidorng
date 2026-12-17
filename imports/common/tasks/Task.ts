@@ -1,5 +1,4 @@
-import type { Document } from "#pomidor/data/Document";
-import MsoObject from "#pomidor/common/mso/MsoObject";
+import MsoObject from "#pomidor/mso/MsoObject";
 
 @MsoObject.Class({
   namespace: "pomidor.tasks",

@@ -1,6 +1,6 @@
 import type { Mongo } from "meteor/mongo";
 import { Meteor } from "meteor/meteor";
-import { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
+import { ServerPojo } from "#pomidor/mso/ObjectsPool";
 
 export const pomidorUsers = Meteor.users as any as Mongo.Collection<ServerPojo>;
 

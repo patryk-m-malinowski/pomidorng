@@ -1,11 +1,11 @@
 import { assert } from "chai";
 import { Browser, chromium } from "playwright";
-import { registerInClient, waitUntil } from "../../TestUtil";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import { registerInClient, waitUntil } from "../../util/TestUtil";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import * as sinon from "sinon";
-import "#pomidor/api/users/usersMethods";
+import "#pomidor/srv/users/usersMethods";
 import { launchChromium } from "#tests/util/PlaywrightUtil";
-import { ServerPojo } from "#pomidor/common/mso/ObjectsPool.js";
+import { ServerPojo } from "#pomidor/mso/ObjectsPool";
 
 if (Meteor.isServer && Meteor.isAppTest) {
   describe("Users integration tests", function () {

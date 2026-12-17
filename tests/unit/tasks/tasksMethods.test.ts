@@ -1,9 +1,9 @@
-import { tasks } from "#pomidor/db/tasks/TaskCollection";
-import { pomidorUsers } from "#pomidor/db/users/PomidorUsers";
+import { tasks } from "#pomidor/common/tasks/TaskCollection";
+import { pomidorUsers } from "#pomidor/common/users/PomidorUsers";
 import { assert } from "chai";
 import * as sinon from "sinon";
-import { callMeteorMethod } from "../../TestUtil";
-import { TASKS_CONSTANTS } from "#pomidor/common/TasksConstants";
+import { callMeteorMethod } from "../../util/TestUtil";
+import { TASKS_CONSTANTS } from "#pomidor/common/tasks/TasksConstants";
 
 if (Meteor.isServer && Meteor.isTest) {
   if (Meteor.isAppTest) {
@@ -16,7 +16,7 @@ if (Meteor.isServer && Meteor.isTest) {
 
     before(async function () {
       //has to be dynamic import so we don't load this on the client
-      await import("#pomidor/api/tasks/tasksMethods");
+      await import("#pomidor/srv/tasks/tasksMethods");
     });
 
     beforeEach(async function () {

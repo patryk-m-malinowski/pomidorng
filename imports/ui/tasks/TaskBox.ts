@@ -2,9 +2,9 @@ import { CommonModule } from "@angular/common";
 import { Component, inject, Input, Output, EventEmitter } from "@angular/core";
 import { UserField } from "./UserField";
 import { MatIcon } from "@angular/material/icon";
-import UserService from "../UserService";
+import UserService from "../users/UserService";
 
-import type { Task } from "#pomidor/data/tasks/Task";
+import type { Task } from "#pomidor/common/tasks/Task";
 import { CursorTooltip } from "../util/CursorTooltip";
 import CommonDialogsService from "../util/dialog/CommonDialogsService";
 import * as pomidorGlobals from "#pomidor/common/PomidorGlobals";

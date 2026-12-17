@@ -1,5 +1,5 @@
 import { Mongo } from "meteor/mongo";
-import { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
+import { ServerPojo } from "#pomidor/mso/ObjectsPool";
 
 /**
  * @type {Mongo.Collection<ServerPojo, ServerPojo>}

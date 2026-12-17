@@ -1,8 +1,23 @@
+# Pomidor Project
+
+## Structure
+
+The imports folder contains the main source code.
+It contains the following sub-folders:
+
+client/ - Non UI code used in the client
+common/ - Things shared between server and client
+mso/ - Meteor Server Objects library. May get separated into its own open source project in the future.
+srv/ - Code that runs on the server only
+ui/ - User interface code: components and code needed directly by the components.
+
+The `tests` folder contains the unit, integration and end-to-end tests.
+
 ## Mandatory conventions
 
 - No `.js` suffix when `import`ing a TypeScript file.
 
-## let and const and var
+### let and const and var
 
 - Use const and UPPER_SNAKE_CASE for statically-known constants, for example `const WIDTH = 600;`. This is like C++'s constexpr. If they depend on variables (i.e. non-literals), those dependencies must be known statically as well.
 - Use const and camelCase for values which won't be known statically but will not change reference or experience deep changes, **via said reference** (like in const C++).

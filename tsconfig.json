@@ -33,5 +33,8 @@
     "./public/build-assets/**",
     "./imports-react/**",
     "./imports/unused/**"
-  ]
+  ],
+  // "angularCompilerOptions": {
+  //   "strictTemplates": true 
+  // }
 }

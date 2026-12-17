@@ -1,6 +1,6 @@
-import MsoObject from "#pomidor/common/mso/MsoObject";
-import { ServerPojo } from "#pomidor/common/mso/ObjectsPool";
-import { PoolFactory } from "#pomidor/common/mso/PoolFactory";
+import MsoObject from "#pomidor/mso/MsoObject";
+import { ServerPojo } from "#pomidor/mso/ObjectsPool";
+import { PoolFactory } from "#pomidor/mso/PoolFactory";
 import { assert } from "chai";
 import * as sinon from "sinon";
 import { StockItem } from "./StockItem";
