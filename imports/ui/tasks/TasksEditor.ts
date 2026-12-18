@@ -112,14 +112,10 @@ import {
                   <p class="text-sm text-wrap flex-1 flex items-center">
                     {{ doneTasksFilterLabel() }}
                     <pomidor-done-tasks-filter-popup
-                      #doneTasksFilterPopup
-                      (changeValue)="doneTasksFilter.set($event)"
-                      (resetClicked)="
-                        this.doneTasksFilterPopup().setValue(
-                          this.DEFAULT_DONE_FILTER
-                        )
-                      "
-                    ></pomidor-done-tasks-filter-popup>
+                      [defaultFilter]="DEFAULT_DONE_FILTER"
+                      (openClicked)="onDoneFilterClicked()"
+                    >
+                    </pomidor-done-tasks-filter-popup>
                   </p>
                 </div>
                 @for (task of tasksDone(); track task._id) {
@@ -155,7 +151,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
   @ViewChild("editTaskDlg")
   private editTaskDlg!: EditTaskDlg;
 
-  doneTasksFilterPopup: Signal<DoneTasksFilterPopup> =
+  doneFilterPopup: Signal<DoneTasksFilterPopup> =
     viewChild.required(DoneTasksFilterPopup);
 
   readonly loading = signal(true);
@@ -232,9 +228,8 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     }
     // Reactively invalidate the tracker when the done tasks filter changes
     effect(() => {
-      const filter = this.filter();
+      this.filter();
       this.tracker?.invalidate();
-      this.doneTasksFilterPopup().setValue(filter.doneFilter);
     });
   }
 
@@ -308,6 +303,13 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     if (this.tracker) {
       this.tracker.stop();
       this.tracker = null;
+    }
+  }
+
+  async onDoneFilterClicked(): Promise<void> {
+    const filter = await this.doneFilterPopup().show(this.doneTasksFilter());
+    if (filter) {
+      this.doneTasksFilter.set(filter);
     }
   }
 }

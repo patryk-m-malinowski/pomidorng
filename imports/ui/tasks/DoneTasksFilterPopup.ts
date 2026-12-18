@@ -1,4 +1,4 @@
-import { Component, EventEmitter, model, Output, signal } from "@angular/core";
+import { Component, EventEmitter, Input, Output, signal } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { CdkConnectedOverlay, CdkOverlayOrigin } from "@angular/cdk/overlay";
 import { MatIcon } from "@angular/material/icon";
@@ -23,7 +23,7 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
       type="button"
       cdkOverlayOrigin
       #filterOrigin="cdkOverlayOrigin"
-      (click)="open.set(!open())"
+      (click)="openClicked.emit()"
       class="com-patrykmalinowski-avocado-inline-button inline-flex items-center italic gap-0"
       style="font-size: inherit; color: inherit"
       cursorTooltip="Edit filter"
@@ -39,7 +39,6 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
       [cdkConnectedOverlayHasBackdrop]="true"
       cdkConnectedOverlayBackdropClass="cdk-overlay-transparent-backdrop"
       [cdkConnectedOverlayOffsetY]="8"
-      (backdropClick)="open.set(false)"
     >
       <div class="pomidor-popup">
         <div class="rounded-sm shadow-lg p-4 min-w-80">
@@ -80,14 +79,14 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
               <button
                 class="max-w-fit"
                 type="button"
-                (click)="this.resetClicked.emit()"
+                (click)="onResetPressed()"
               >
                 <mat-icon>refresh</mat-icon> Reset
               </button>
 
               <pomidor-dialog-buttons
                 [show]="'ok,cancel'"
-                (press)="onDialogClick($event)"
+                (press)="onDialogButtonPressed($event)"
               />
             }
           </div>
@@ -97,22 +96,36 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
   `,
 })
 export class DoneTasksFilterPopup {
-  readonly open = signal(false);
-  readonly value = signal<DoneTasksFilter | null>(null);
+  @Input({ required: true }) defaultFilter!: DoneTasksFilter;
+  @Output() openClicked = new EventEmitter<void>();
 
-  @Output() changeValue = new EventEmitter<DoneTasksFilter>();
-  @Output() resetClicked = new EventEmitter<void>();
+  protected readonly open = signal(false);
+  protected readonly value = signal<DoneTasksFilter | null>(null);
+  private openPromise: PromiseWithResolvers<DoneTasksFilter | null> | null =
+    null;
 
-  public setValue(value: DoneTasksFilter): void {
-    this.value.set(value);
+  public show(filter: DoneTasksFilter): Promise<DoneTasksFilter | null> {
+    this.value.set(filter);
+    this.open.set(true);
+    this.openPromise = Promise.withResolvers<DoneTasksFilter | null>();
+    return this.openPromise.promise;
   }
 
-  formatDateForInput(date: Date): string {
+  protected submit(value: DoneTasksFilter | null): void {
+    if (!this.openPromise) {
+      throw new Error("No open promise. This means dialog is not open.");
+    }
+    this.openPromise.resolve(value);
+    this.openPromise = null;
+    this.open.set(false);
+  }
+
+  protected formatDateForInput(date: Date): string {
     if (!date) return "";
     return date.toISOString().split("T")[0];
   }
 
-  onFromDateChange(event: Event): void {
+  protected onFromDateChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.value) {
       this.value.update((value) => ({
@@ -122,7 +135,7 @@ export class DoneTasksFilterPopup {
     }
   }
 
-  onToDateChange(event: Event): void {
+  protected onToDateChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.value) {
       this.value.update((value) => ({
@@ -132,7 +145,7 @@ export class DoneTasksFilterPopup {
     }
   }
 
-  onLimitChange(event: Event): void {
+  protected onLimitChange(event: Event): void {
     const input = event.target as HTMLInputElement;
     if (input.value) {
       this.value.update((value) => ({
@@ -142,20 +155,11 @@ export class DoneTasksFilterPopup {
     }
   }
 
-  onCancel(): void {
-    this.open.set(false);
+  protected onDialogButtonPressed(action: string): void {
+    this.submit(action === "ok" ? this.value()! : null);
   }
 
-  onApply(): void {
-    this.changeValue.emit(this.value()!);
-    this.open.set(false);
-  }
-
-  onDialogClick(action: string): void {
-    if (action === "ok") {
-      this.onApply();
-    } else if (action === "cancel") {
-      this.onCancel();
-    }
+  protected onResetPressed(): void {
+    this.value.set(this.defaultFilter);
   }
 }
