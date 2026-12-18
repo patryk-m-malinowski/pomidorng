@@ -171,7 +171,8 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
 })
 export class UsersEditor implements OnInit, OnDestroy {
   private readonly dialogsApi = inject(CommonDialogsService);
-  readonly appUser: Signal<PomidorUser | null> = inject(UserService).user;
+  protected readonly appUser: Signal<PomidorUser | null> =
+    inject(UserService).user;
   private readonly router = inject(Router);
   private routerSub: Subscription | null = null;
 
@@ -180,28 +181,30 @@ export class UsersEditor implements OnInit, OnDestroy {
   @ViewChild("newUserDlg") private newUserDlg?: NewUserDialog;
   @ViewChild("changePasswordDlg") private changePasswordDlg?: ChangePasswordDlg;
 
-  readonly formatDate = formatDate;
-  readonly loading = signal(true);
+  protected readonly formatDate = formatDate;
+  protected readonly loading = signal(true);
   /**
    * ID of the user whose details are shown (from /pomidorapp/users/:id), or null for the list
    */
-  readonly detailsUserId = signal<string | null>(this.parseUserIdFromUrl());
-  readonly selectedUserId = signal<string | null>(null);
+  protected readonly detailsUserId = signal<string | null>(
+    this.parseUserIdFromUrl(),
+  );
+  protected readonly selectedUserId = signal<string | null>(null);
 
   /**
    * All users shown in the table, sorted by username
    */
-  readonly users = signal<PomidorUser[]>([]);
+  protected readonly users = signal<PomidorUser[]>([]);
 
-  readonly selectedUser = computed<PomidorUser | null>(
+  protected readonly selectedUser = computed<PomidorUser | null>(
     () => this.users().find((u) => u._id === this.selectedUserId()) ?? null,
   );
 
-  readonly detailsUser = computed<PomidorUser | null>(
+  protected readonly detailsUser = computed<PomidorUser | null>(
     () => this.users().find((u) => u._id === this.detailsUserId()) ?? null,
   );
 
-  readonly canModifyUser = computed(() => {
+  protected readonly canModifyUser = computed(() => {
     const selected = this.selectedUser();
     const app = this.appUser();
     return (
@@ -220,7 +223,10 @@ export class UsersEditor implements OnInit, OnDestroy {
     }
   }
 
-  ngOnInit(): void {
+  /**
+   * Interface implementation
+   */
+  public ngOnInit(): void {
     this.routerSub = this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.detailsUserId.set(this.parseUserIdFromUrl());
@@ -244,7 +250,10 @@ export class UsersEditor implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy(): void {
+  /**
+   * Interface implementation
+   */
+  public ngOnDestroy(): void {
     this.tracker?.stop();
     this.routerSub?.unsubscribe();
   }
@@ -254,25 +263,25 @@ export class UsersEditor implements OnInit, OnDestroy {
     return path.match(/^\/pomidorapp\/users\/([^/]+)$/)?.[1] ?? null;
   }
 
-  openDetails(): void {
+  protected openDetails(): void {
     const user = this.selectedUser();
     if (user) {
       void this.router.navigateByUrl(`/pomidorapp/users/${user._id}`);
     }
   }
 
-  closeDetails(): void {
+  protected closeDetails(): void {
     this.router.navigateByUrl("/pomidorapp/users");
   }
 
-  async onCreateUserPressed(): Promise<void> {
+  protected async onCreateUserPressed(): Promise<void> {
     const userId = await this.newUserDlg!.open();
     if (userId) {
       this.selectedUserId.set(userId);
     }
   }
 
-  async onDeleteUserPressed(): Promise<void> {
+  protected async onDeleteUserPressed(): Promise<void> {
     const user = this.selectedUser();
     if (!user) return;
     const confirm = await this.dialogsApi.showConfirmation(
@@ -284,7 +293,7 @@ export class UsersEditor implements OnInit, OnDestroy {
     await Meteor.callAsync("pomidor.users.PomidorUser.delete", user._id);
   }
 
-  async onChangePasswordPressed(): Promise<void> {
+  protected async onChangePasswordPressed(): Promise<void> {
     const user = this.selectedUser();
     if (!user) return;
     const userData = await this.changePasswordDlg!.open();

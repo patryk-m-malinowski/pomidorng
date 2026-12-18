@@ -20,7 +20,7 @@ import {
   </div>`,
 })
 export class CursorTooltipSurface {
-  readonly text = signal("");
+  public readonly text = signal("");
 }
 
 /**
@@ -30,36 +30,35 @@ export class CursorTooltipSurface {
  */
 @Directive({ selector: "[cursorTooltip]", standalone: true })
 export class CursorTooltip implements OnDestroy {
-  readonly text = input.required<string>({ alias: "cursorTooltip" });
+  public readonly text = input.required<string>({ alias: "cursorTooltip" });
 
   private readonly overlay = inject(Overlay);
   private overlayRef: OverlayRef | null = null;
   private showTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastEvent: MouseEvent | null = null;
 
   @HostListener("mouseenter", ["$event"])
-  onEnter(event: MouseEvent): void {
+  protected onEnter(event: MouseEvent): void {
     this.clearTimer();
     this.showTimer = setTimeout(() => this.show(event), 300);
     this.lastEvent = event;
   }
 
-  private lastEvent: MouseEvent | null = null;
-
   @HostListener("mousemove", ["$event"])
-  onMove(event: MouseEvent): void {
+  protected onMove(event: MouseEvent): void {
     this.lastEvent = event;
   }
 
   @HostListener("mouseleave")
   @HostListener("mousedown")
   @HostListener("blur")
-  hide(): void {
+  protected hide(): void {
     this.clearTimer();
     this.overlayRef?.dispose();
     this.overlayRef = null;
   }
 
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     this.hide();
   }
 

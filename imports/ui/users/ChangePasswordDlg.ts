@@ -71,18 +71,18 @@ export interface ChangePasswordResult {
   `,
 })
 export class ChangePasswordDlg {
-  @Input() isAdmin = false;
-  @Input() username = "";
+  @Input() public isAdmin = false;
+  @Input() public username = "";
 
   @ViewChild(SubmittableDlg)
   private dialog!: SubmittableDlg<ChangePasswordResult>;
 
-  readonly errorMessage = signal("");
-  readonly password = signal("");
-  readonly currentPassword = signal("");
-  readonly confirmPassword = signal("");
+  protected readonly errorMessage = signal("");
+  protected readonly password = signal("");
+  protected readonly currentPassword = signal("");
+  protected readonly confirmPassword = signal("");
 
-  open(): Promise<ChangePasswordResult | null> {
+  public open(): Promise<ChangePasswordResult | null> {
     this.errorMessage.set("");
     this.currentPassword.set("");
     this.password.set("");
@@ -90,13 +90,13 @@ export class ChangePasswordDlg {
     return this.dialog.open();
   }
 
-  onDlgButton(btn: string): void {
+  protected onDlgButton(btn: string): void {
     if (btn === "cancel") {
       this.dialog.submit(null);
     }
   }
 
-  onSubmit(): void {
+  protected onSubmit(): void {
     if (this.password() !== this.confirmPassword()) {
       this.errorMessage.set("passwords-do-not-match");
       return;

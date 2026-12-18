@@ -24,22 +24,22 @@ import { SubmittableDlg } from "./SubmittableDlg";
   `,
 })
 export class CommonDlg {
-  @Input() buttons: ButtonKind[] | string = "ok";
-  @Input() icon = "info";
+  @Input() public buttons: ButtonKind[] | string = "ok";
+  @Input() public icon = "info";
 
   @ViewChild(SubmittableDlg)
   private dialog?: SubmittableDlg<ButtonKind>;
 
-  title = signal("");
-  message = signal("");
+  protected title = signal("");
+  protected message = signal("");
 
-  open(title: string, message: string): Promise<ButtonKind | null> {
+  public open(title: string, message: string): Promise<ButtonKind | null> {
     this.title.set(title);
     this.message.set(message);
     return this.dialog?.open() ?? Promise.resolve(null);
   }
 
-  onPress(btn: ButtonKind): void {
+  protected onPress(btn: ButtonKind): void {
     this.dialog?.submit(btn);
   }
 }

@@ -64,25 +64,25 @@ import { WindowPortalService } from "./WindowPortalService";
   ],
 })
 export class Window implements AfterViewInit, OnDestroy {
-  @Input() title = "";
-  @Input() className?: string;
-  @Input() children?: unknown;
-  @Input() initWidth?: string | number = "300px";
-  @Input() initHeight?: string | number = "200px";
+  @Input() public title = "";
+  @Input() public className?: string;
+  @Input() public children?: unknown;
+  @Input() public initWidth?: string | number = "300px";
+  @Input() public initHeight?: string | number = "200px";
   @Input()
-  get isOpen(): boolean {
+  public get isOpen(): boolean {
     return this._isOpen;
   }
-  set isOpen(value: boolean) {
+  public set isOpen(value: boolean) {
     this._isOpen = value;
     this.syncPortal();
   }
   private _isOpen = false;
 
-  @Input() resizable = false;
-  @Input() draggable = true;
-  @Input() userCloseable = true;
-  @Output() onClose = new EventEmitter<Event | void>();
+  @Input() public resizable = false;
+  @Input() public draggable = true;
+  @Input() public userCloseable = true;
+  @Output() private onClose = new EventEmitter<Event | void>();
 
   @ViewChild(CdkPortal, { static: true })
   private portal?: CdkPortal;
@@ -91,12 +91,12 @@ export class Window implements AfterViewInit, OnDestroy {
   private readonly windowPortal = inject(WindowPortalService);
   private readonly injector = inject(Injector);
 
-  readonly left = signal(0);
-  readonly top = signal(0);
+  protected readonly left = signal(0);
+  protected readonly top = signal(0);
 
-  public windowWidth: number | null = null;
-  public windowHeight: number | null = null;
-  readonly resizeCursor = signal("default");
+  private windowWidth: number | null = null;
+  private windowHeight: number | null = null;
+  protected readonly resizeCursor = signal("default");
 
   private dragState: DragState | null = null;
   private resizeState: ResizeState | null = null;
@@ -105,11 +105,17 @@ export class Window implements AfterViewInit, OnDestroy {
 
   constructor(private readonly elementRef: ElementRef<HTMLElement>) {}
 
-  ngAfterViewInit(): void {
+  /**
+   * Interface implementation
+   */
+  public ngAfterViewInit(): void {
     this.syncPortal();
   }
 
-  ngOnDestroy(): void {
+  /**
+   * Interface implementation
+   */
+  public ngOnDestroy(): void {
     this.windowPortal.remove(this.portal);
   }
 
@@ -137,27 +143,23 @@ export class Window implements AfterViewInit, OnDestroy {
   }
 
   @HostListener("document:keydown.escape", ["$event"])
-  handleEscape(event: Event): void {
+  protected handleEscape(event: Event): void {
     if (this.isOpen && this.userCloseable) {
       this.close();
       event.preventDefault();
     }
   }
 
-  open(): void {
+  public open(): void {
     this.isOpen = true;
   }
 
-  close(): void {
+  public close(): void {
     this.isOpen = false;
     this.onClose.emit();
   }
 
-  toCssSize(value: string | number): string {
-    return typeof value === "number" ? `${value}px` : value;
-  }
-
-  onMouseDownHeader(event: MouseEvent): void {
+  protected onMouseDownHeader(event: MouseEvent): void {
     if (!this.draggable) {
       return;
     }
@@ -174,7 +176,7 @@ export class Window implements AfterViewInit, OnDestroy {
     document.addEventListener("mouseup", this.onMouseUpHeader);
   }
 
-  onDragMove = (event: MouseEvent): void => {
+  protected onDragMove = (event: MouseEvent): void => {
     if (!this.dragState) {
       return;
     }
@@ -192,13 +194,13 @@ export class Window implements AfterViewInit, OnDestroy {
     this.top.set(nextTop);
   };
 
-  onMouseUpHeader = (): void => {
+  protected onMouseUpHeader = (): void => {
     this.dragState = null;
     document.removeEventListener("mousemove", this.onDragMove);
     document.removeEventListener("mouseup", this.onMouseUpHeader);
   };
 
-  onResizeMove = (event: MouseEvent): void => {
+  protected onResizeMove = (event: MouseEvent): void => {
     const state = this.resizeState;
     if (!state || !state.isResizing) {
       return;
@@ -233,7 +235,7 @@ export class Window implements AfterViewInit, OnDestroy {
     this.top.set(newTop);
   };
 
-  onResizeMouseUp = (): void => {
+  protected onResizeMouseUp = (): void => {
     if (!this.resizeState) {
       return;
     }
@@ -243,7 +245,7 @@ export class Window implements AfterViewInit, OnDestroy {
     document.removeEventListener("mouseup", this.onResizeMouseUp);
   };
 
-  onResizeMouseDown(event: MouseEvent): void {
+  protected onResizeMouseDown(event: MouseEvent): void {
     if (!this.resizable) return;
     const rect = this.windowElement!.getBoundingClientRect();
     const direction = this.getResizeDirection(event, rect);
@@ -267,7 +269,7 @@ export class Window implements AfterViewInit, OnDestroy {
     document.addEventListener("mouseup", this.onResizeMouseUp);
   }
 
-  onMouseMoveDialog(event: MouseEvent): void {
+  protected onMouseMoveDialog(event: MouseEvent): void {
     if (!this.resizable) {
       return;
     }

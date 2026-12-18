@@ -16,9 +16,9 @@ import { MatIcon } from "@angular/material/icon";
   `,
 })
 export class HeaderMenu {
-  readonly open = model<boolean>(false);
+  protected readonly open = model<boolean>(false);
 
-  onClick(event: MouseEvent): void {
+  protected onClick(event: MouseEvent): void {
     if (this.open() === false) {
       event.stopPropagation(); // required for the click-away listener to work
       this.open.set(true);

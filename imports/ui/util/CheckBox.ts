@@ -113,33 +113,42 @@ import { MatIcon } from "@angular/material/icon";
   ],
 })
 export class CheckBox implements ControlValueAccessor {
-  readonly label = input("");
+  public readonly label = input("");
   /** When true the value is shown but cannot be changed by the user. */
-  readonly readOnly = input(false);
+  public readonly readOnly = input(false);
 
-  readonly checked = signal(false);
-  readonly disabled = signal(false);
+  public readonly checked = signal(false);
+  public readonly disabled = signal(false);
 
   private onChange: (value: boolean) => void = () => {};
-  onTouched: () => void = () => {};
+  protected onTouched: () => void = () => {};
 
-  writeValue(value: boolean | null): void {
+  public writeValue(value: boolean | null): void {
     this.checked.set(!!value);
   }
 
-  registerOnChange(fn: (value: boolean) => void): void {
+  /**
+   * Interface implementation
+   */
+  public registerOnChange(fn: (value: boolean) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: () => void): void {
+  /**
+   * Interface implementation
+   */
+  public registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  setDisabledState(isDisabled: boolean): void {
+  /**
+   * Interface implementation
+   */
+  public setDisabledState(isDisabled: boolean): void {
     this.disabled.set(isDisabled);
   }
 
-  onCheckboxClick(event: MouseEvent): void {
+  protected onCheckboxClick(event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
     if (this.disabled() || this.readOnly()) {
@@ -148,7 +157,7 @@ export class CheckBox implements ControlValueAccessor {
     this.toggle();
   }
 
-  onLabelClick(event: MouseEvent): void {
+  protected onLabelClick(event: MouseEvent): void {
     // Only toggle if click target is the label text, not the checkbox
     // The checkbox click handler stops propagation, so this only fires for label text
     if (this.disabled() || this.readOnly()) {
@@ -158,7 +167,7 @@ export class CheckBox implements ControlValueAccessor {
     this.toggle();
   }
 
-  onKeydown(event: Event): void {
+  protected onKeydown(event: Event): void {
     if (this.disabled() || this.readOnly()) {
       event.preventDefault();
       return;

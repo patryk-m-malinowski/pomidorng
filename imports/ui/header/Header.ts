@@ -60,14 +60,14 @@ import { Router } from "@angular/router";
   `,
 })
 export class Header {
-  @Input() username: string | null = null;
-  @Input() isApp = false;
-  readonly router = inject(Router);
+  @Input() public username: string | null = null;
+  @Input() public isApp = false;
+  private readonly router = inject(Router);
 
-  readonly dialogsApi = inject(CommonDialogsService);
-  readonly headerPortalService = inject(HeaderPortalService);
+  private readonly dialogsApi = inject(CommonDialogsService);
+  protected readonly headerPortalService = inject(HeaderPortalService);
 
-  async onLogoClick(): Promise<void> {
+  protected async onLogoClick(): Promise<void> {
     if (this.isApp) {
       const confirm = await this.dialogsApi.showConfirmation(
         "Go back to main page",

@@ -40,19 +40,20 @@ import { formatDate } from "#pomidor/common/pomidorGlobals";
   `,
 })
 export class UserEditor {
-  readonly value = input.required<PomidorUser>();
+  protected readonly value = input.required<PomidorUser>();
   private readonly userService = inject(UserService);
-  readonly currentUser: Signal<PomidorUser | null> = this.userService.user;
+  protected readonly currentUser: Signal<PomidorUser | null> =
+    this.userService.user;
 
-  readonly canEditAdmin = computed(() => {
+  protected readonly canEditAdmin = computed(() => {
     const current = this.userService.user();
     return !!current && current._id !== this.value()._id && !!current.isAdmin;
   });
-  readonly createdAt = computed(() => {
+  protected readonly createdAt = computed(() => {
     const date = this.value().createdAt;
     return date ? formatDate(date) : "";
   });
-  readonly lastLogin = computed(() => {
+  protected readonly lastLogin = computed(() => {
     const date = this.value().lastLogin;
     return date ? formatDate(date, true) : "Never";
   });

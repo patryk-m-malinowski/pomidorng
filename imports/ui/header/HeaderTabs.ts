@@ -28,11 +28,11 @@ import type { Page } from "./Page";
   `,
 })
 export class HeaderTabs {
-  readonly Object = Object;
-  readonly selectedPage = model<string>("");
-  @Input() pages: Record<string, Page> = {};
+  protected readonly Object = Object;
+  protected readonly selectedPage = model<string>("");
+  @Input() public pages: Record<string, Page> = {};
 
-  get pageEntries(): [string, Page][] {
+  protected get pageEntries(): [string, Page][] {
     return Object.entries(this.pages) as [string, Page][];
   }
 }

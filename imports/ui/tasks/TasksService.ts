@@ -7,7 +7,10 @@ import { EditTaskDlg, type EditTaskDlgMode } from "./EditTaskDlg";
 export default class TasksService {
   public editDlg!: EditTaskDlg;
 
-  registerHost(host: EditTaskDlg): void {
+  /**
+   * Internal use only
+   */
+  public registerHost(host: EditTaskDlg): void {
     this.editDlg = host;
   }
 }

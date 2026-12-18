@@ -151,13 +151,13 @@ import { StackLayout, StackPage } from "./util/StackLayout";
   },
 })
 export class LoginForm {
-  readonly userService = inject(UserService);
-  readonly router = inject(Router);
+  protected readonly userService = inject(UserService);
+  private readonly router = inject(Router);
 
-  readonly username = signal("");
-  readonly password = signal("");
-  readonly errorMessage = signal<string | null>(null);
-  readonly loginMethod = signal<"continue" | "user" | "guest">("continue");
+  protected readonly username = signal("");
+  protected readonly password = signal("");
+  protected readonly errorMessage = signal<string | null>(null);
+  protected readonly loginMethod = signal<"continue" | "user" | "guest">("continue");
 
   constructor() {
     effect(() => {
@@ -166,12 +166,12 @@ export class LoginForm {
     });
   }
 
-  navigateToApp(): void {
+  protected navigateToApp(): void {
     const page = window.localStorage.getItem("pomidor.selectedPage") ?? "tasks";
     this.router.navigateByUrl(`/pomidorapp/${page}`);
   }
 
-  async onSubmit(): Promise<void> {
+  protected async onSubmit(): Promise<void> {
     this.errorMessage.set(null);
 
     const loginError = await new Promise<boolean>((resolve) => {
@@ -191,15 +191,15 @@ export class LoginForm {
     }
   }
 
-  onGuestLogin(): void {
+  protected onGuestLogin(): void {
     Meteor.logout(() => this.navigateToApp());
   }
 
-  openRegister(): void {
+  protected openRegister(): void {
     this.router.navigateByUrl("/register");
   }
 
-  openIntroduction(): void {
+  protected openIntroduction(): void {
     this.router.navigateByUrl("/introduction");
   }
 }

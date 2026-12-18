@@ -37,18 +37,18 @@ import { Window } from "./Window";
   `,
 })
 export class GlobalErrorDlg {
-  readonly email = getPomidorSettings().public.developer.email;
-  readonly detail = signal("Unknown Error");
+  protected readonly email = getPomidorSettings().public.developer.email;
+  protected readonly detail = signal("Unknown Error");
 
   @ViewChild(Window)
   private window?: Window;
 
-  open(detail: unknown): void {
+  public open(detail: unknown): void {
     this.detail.set(GlobalErrorDlg.stringify(detail));
     this.window?.open();
   }
 
-  reload(): void {
+  protected reload(): void {
     document.location.href = document.location.href;
   }
 

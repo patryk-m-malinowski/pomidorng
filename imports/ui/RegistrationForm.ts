@@ -139,20 +139,20 @@ import { StackLayout, StackPage } from "./util/StackLayout";
   },
 })
 export class RegistrationForm {
-  readonly router = inject(Router);
+  private readonly router = inject(Router);
 
-  readonly username = signal("");
-  readonly password = signal("");
-  readonly confirmPassword = signal("");
-  readonly acceptedTerms = signal(false);
-  readonly errorMessage = signal<string | null>(null);
+  protected readonly username = signal("");
+  protected readonly password = signal("");
+  protected readonly confirmPassword = signal("");
+  protected readonly acceptedTerms = signal(false);
+  protected readonly errorMessage = signal<string | null>(null);
 
-  readonly usersConstants = USERS_CONSTANTS;
-  readonly accountLimit =
+  protected readonly usersConstants = USERS_CONSTANTS;
+  protected readonly accountLimit =
     (Meteor.settings as { public?: { users?: { maxAccountsPerIp?: number } } })
       ?.public?.users?.maxAccountsPerIp ?? 0;
 
-  async onSubmit(): Promise<void> {
+  protected async onSubmit(): Promise<void> {
     this.errorMessage.set(null);
 
     if (this.password() !== this.confirmPassword()) {
@@ -184,15 +184,15 @@ export class RegistrationForm {
     );
   }
 
-  navigateToApp(): void {
+  private navigateToApp(): void {
     this.router.navigateByUrl(`/pomidorapp/`);
   }
 
-  openLogin(): void {
+  protected openLogin(): void {
     this.router.navigateByUrl("/");
   }
 
-  openPrivacyPolicy(): void {
+  protected openPrivacyPolicy(): void {
     this.router.navigateByUrl("/privacy-policy");
   }
 }

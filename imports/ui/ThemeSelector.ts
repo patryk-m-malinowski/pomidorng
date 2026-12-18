@@ -51,13 +51,13 @@ import { MatIcon } from "@angular/material/icon";
   `,
 })
 export class ThemeSelector {
-  readonly THEMES = THEMES;
-  readonly themeService = inject(ThemeService);
-  readonly themeIds = Object.keys(THEMES) as ThemeId[];
+  protected readonly THEMES = THEMES;
+  protected readonly themeService = inject(ThemeService);
+  protected readonly themeIds = Object.keys(THEMES) as ThemeId[];
 
-  readonly open = signal(false);
+  protected readonly open = signal(false);
 
-  selectTheme(themeId: ThemeId): void {
+  protected selectTheme(themeId: ThemeId): void {
     this.themeService.userChoice.set(themeId);
     this.open.set(false);
   }

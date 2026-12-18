@@ -7,8 +7,8 @@ import { Injectable, signal } from "@angular/core";
 @Injectable({ providedIn: "root" })
 export class WindowPortalService {
   private nextId = 1;
-  readonly windowToId = new Map<CdkPortal, number>();
-  readonly windows = signal<{ portal: CdkPortal; id: number }[]>([]);
+  protected readonly windowToId = new Map<CdkPortal, number>();
+  public readonly windows = signal<{ portal: CdkPortal; id: number }[]>([]);
 
   private updateOutput(): void {
     const entries = Array.from(this.windowToId.entries());
@@ -16,7 +16,7 @@ export class WindowPortalService {
     this.windows.set(out);
   }
 
-  add(portal: CdkPortal): void {
+  public add(portal: CdkPortal): void {
     if (!this.windowToId.has(portal)) {
       const id = this.nextId++;
       this.windowToId.set(portal, id);
@@ -24,7 +24,7 @@ export class WindowPortalService {
     }
   }
 
-  remove(portal: CdkPortal | undefined): void {
+  public remove(portal: CdkPortal | undefined): void {
     if (portal && this.windowToId.has(portal)) {
       this.windowToId.delete(portal);
       this.updateOutput();

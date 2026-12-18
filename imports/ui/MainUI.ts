@@ -82,10 +82,10 @@ export class MainUI implements OnInit, OnDestroy {
   private readonly headerPortalService = inject(HeaderPortalService);
   private readonly router = inject(Router);
 
-  readonly selectedPage = model<string>("tasks");
-  readonly isMenuOpen = model<boolean>(false);
+  protected readonly selectedPage = model<string>("tasks");
+  protected readonly isMenuOpen = model<boolean>(false);
   private onWindowClicked?: () => void;
-  readonly pages: Record<string, Page> = {
+  protected readonly pages: Record<string, Page> = {
     tasks: {
       title: "Tasks",
       icon: "list",
@@ -103,7 +103,7 @@ export class MainUI implements OnInit, OnDestroy {
     },
   };
 
-  get pageEntries(): [string, Page][] {
+  protected get pageEntries(): [string, Page][] {
     return Object.entries(this.pages) as [string, Page][];
   }
 
@@ -134,7 +134,7 @@ export class MainUI implements OnInit, OnDestroy {
       .subscribe(() => this.syncSelectedPage());
   }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.onWindowClicked = () => {
       if (this.isMenuOpen()) {
         this.isMenuOpen.set(false);
@@ -145,7 +145,7 @@ export class MainUI implements OnInit, OnDestroy {
   /**
    * @implements OnDestroy
    */
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     if (this.onWindowClicked) {
       window.removeEventListener("click", this.onWindowClicked);
       this.onWindowClicked = undefined;
@@ -155,16 +155,16 @@ export class MainUI implements OnInit, OnDestroy {
   }
 
   @ViewChild("rightPortal")
-  set rightPortal(portal: CdkPortal | undefined) {
+  protected set rightPortal(portal: CdkPortal | undefined) {
     this.headerPortalService.rightPortal.set(portal ?? null);
   }
 
   @ViewChild("menuPortal")
-  set menuPortal(portal: CdkPortal | undefined) {
+  protected set menuPortal(portal: CdkPortal | undefined) {
     this.headerPortalService.menuPortal.set(portal ?? null);
   }
 
-  onSelectPageFromMenu(pageId: string): void {
+  protected onSelectPageFromMenu(pageId: string): void {
     this.isMenuOpen.set(false);
     this.selectedPage.set(pageId);
   }

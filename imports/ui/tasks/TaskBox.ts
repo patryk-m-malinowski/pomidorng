@@ -84,21 +84,25 @@ import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
   `,
 })
 export class TaskBox {
-  @Input({ required: true }) task!: Task;
-  @Output() editPressed = new EventEmitter<void>();
-  @Output() deletePressed = new EventEmitter<void>();
+  @Input({ required: true }) public task!: Task;
+  @Output() public editPressed = new EventEmitter<void>();
+  @Output() public deletePressed = new EventEmitter<void>();
 
-  static readonly statusOrder: Task["status"][] = [
+  private static readonly statusOrder: Task["status"][] = [
     "todo",
     "inProgress",
     "done",
   ];
-  readonly dialogsApi = inject(CommonDialogsService);
+  private readonly dialogsApi = inject(CommonDialogsService);
 
-  readonly user = inject(UserService).user;
-  readonly pomidorGlobals = pomidorGlobals;
+  protected readonly user = inject(UserService).user;
+  protected readonly pomidorGlobals = pomidorGlobals;
 
-  async onMoveLeftPressed() {
+  protected onMoveLeftPressed(): void {
+    this.doMoveLeftPressed();
+  }
+
+  private async doMoveLeftPressed(): Promise<void> {
     if (this.task.status === "done") {
       const confirm = await this.dialogsApi.showConfirmation(
         "Move task from done?",
@@ -111,7 +115,11 @@ export class TaskBox {
     this.task.status = nextStatus;
   }
 
-  onMoveRightPressed(): void {
+  protected onMoveRightPressed(): void {
+    this.doMoveRightPressed();
+  }
+
+  private doMoveRightPressed(): void {
     const index = TaskBox.statusOrder.indexOf(this.task.status);
     const nextStatus = TaskBox.statusOrder[index + 1];
     this.task.status = nextStatus;

@@ -27,12 +27,12 @@ import { UserProfileEditor } from "./UserProfileEditor";
   `,
 })
 export class MyProfileEditor implements OnInit {
-  readonly loading = signal(true);
-  ngOnInit(): void {
+  protected readonly loading = signal(true);
+  public ngOnInit(): void {
     Meteor.subscribe("pomidor.users.PomidorUser", {
       onReady: () => this.loading.set(false),
       onStop: () => this.loading.set(false),
     });
   }
-  readonly userService = inject(UserService);
+  protected readonly userService = inject(UserService);
 }

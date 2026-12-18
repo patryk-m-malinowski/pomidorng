@@ -67,19 +67,19 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
   `,
 })
 export class UserProfileEditor {
-  readonly value = input.required<PomidorUser>();
+  protected readonly value = input.required<PomidorUser>();
 
   private readonly dialogsApi = inject(CommonDialogsService);
   private readonly router = inject(Router);
-  readonly currentUser = inject(UserService).user;
+  protected readonly currentUser = inject(UserService).user;
 
   @ViewChild(ChangePasswordDlg) private changePasswordDlg!: ChangePasswordDlg;
 
-  readonly dateJoined = computed(() =>
+  protected readonly dateJoined = computed(() =>
     dayjs(this.value().createdAt).format("DD/MM/YYYY"),
   );
 
-  async changePassword(): Promise<void> {
+  protected async changePassword(): Promise<void> {
     const userData = await this.changePasswordDlg.open();
     if (!userData) return;
     const { currentPassword, newPassword } = userData;
@@ -105,7 +105,7 @@ export class UserProfileEditor {
     }
   }
 
-  async changeUsername(usernameToShow?: string): Promise<void> {
+  protected async changeUsername(usernameToShow?: string): Promise<void> {
     const newUsername = await this.dialogsApi.showPrompt(
       "Change Username",
       "Enter your new username:",
@@ -133,7 +133,7 @@ export class UserProfileEditor {
     }
   }
 
-  async deleteAccount(): Promise<void> {
+  protected async deleteAccount(): Promise<void> {
     const confirm = await this.dialogsApi.showConfirmation(
       "Delete Account",
       "Are you sure you want to delete your account? Your account will be gone forever!",
@@ -144,7 +144,7 @@ export class UserProfileEditor {
     }
   }
 
-  async logOut(): Promise<void> {
+  protected async logOut(): Promise<void> {
     const choice = await this.dialogsApi.showConfirmation(
       "Log Out",
       "Are you sure you want to log out?",
@@ -155,7 +155,7 @@ export class UserProfileEditor {
     }
   }
 
-  async showConnectionInfo(): Promise<void> {
+  protected async showConnectionInfo(): Promise<void> {
     const data = await Meteor.callAsync("pomidor.users.getConnectionInfo");
     this.dialogsApi.showInfo("Connection Info", JSON.stringify(data, null, 2));
   }

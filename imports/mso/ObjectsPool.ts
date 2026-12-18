@@ -50,7 +50,7 @@ export default class ObjectsPool<T extends MsoObject> {
    * @param obj
    * @returns
    */
-  addObject(obj: T) {
+  public addObject(obj: T) {
     if (!obj._id) {
       throw new Error("Cannot add object without _id to the pool.");
     }
@@ -66,7 +66,7 @@ export default class ObjectsPool<T extends MsoObject> {
    * Internal use only. Do not call manually.
    * @param obj
    */
-  removeObject(obj: T) {
+  public removeObject(obj: T) {
     if (!obj._id) {
       throw new Error("Cannot remove object without _id from the pool.");
     }

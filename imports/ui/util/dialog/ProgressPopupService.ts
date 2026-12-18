@@ -12,17 +12,17 @@ export default class ProgressPopupService {
   private messageMap = new Map<number, string>();
   private nextTaskId = 0;
 
-  registerHost(host: ProgressPopupDlg): void {
+  public registerHost(host: ProgressPopupDlg): void {
     this.host = host;
   }
 
-  unregisterHost(host: ProgressPopupDlg): void {
+  public unregisterHost(host: ProgressPopupDlg): void {
     if (this.host === host) {
       this.host = null;
     }
   }
 
-  addTask(message: string): ProgressTask {
+  public addTask(message: string): ProgressTask {
     const taskId = this.nextTaskId++;
     this.messageMap.set(taskId, message);
     this.taskCount++;

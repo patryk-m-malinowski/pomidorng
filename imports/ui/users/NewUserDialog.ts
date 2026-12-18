@@ -78,17 +78,17 @@ export class NewUserDialog {
   @ViewChild(SubmittableDlg)
   private dialog!: SubmittableDlg<string>;
 
-  readonly USERS_CONSTANTS = USERS_CONSTANTS;
+  protected readonly USERS_CONSTANTS = USERS_CONSTANTS;
 
-  readonly username = signal("");
-  readonly password = signal("");
-  readonly confirmPassword = signal("");
-  readonly errorMessage = signal("");
+  protected readonly username = signal("");
+  protected readonly password = signal("");
+  protected readonly confirmPassword = signal("");
+  protected readonly errorMessage = signal("");
 
   /**
    * @returns The user ID if one was created, null if not
    */
-  async open(): Promise<string | null> {
+  public async open(): Promise<string | null> {
     this.username.set("");
     this.password.set("");
     this.confirmPassword.set("");
@@ -96,13 +96,13 @@ export class NewUserDialog {
     return await this.dialog.open();
   }
 
-  onDlgButton(btn: string): void {
+  protected onDlgButton(btn: string): void {
     if (btn === "cancel") {
       this.dialog.submit(null);
     }
   }
 
-  async onSubmit(): Promise<void> {
+  protected async onSubmit(): Promise<void> {
     if (this.password() !== this.confirmPassword()) {
       this.errorMessage.set("passwords-do-not-match");
       return;

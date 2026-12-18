@@ -24,6 +24,6 @@ import { Component, Input } from "@angular/core";
   `,
 })
 export class TasksColumn {
-  @Input({ required: true }) label = "";
-  @Input() color = "transparent";
+  @Input({ required: true }) public label = "";
+  @Input() public color = "transparent";
 }

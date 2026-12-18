@@ -157,7 +157,7 @@ export default abstract class MsoObject {
   /**
    * Defined on the prototype
    */
-  declare [symProperties]: Record<string, PropertyMeta>;
+  declare private [symProperties]: Record<string, PropertyMeta>;
 
   public static getClassByName(fqName: string): new () => MsoObject {
     return MsoObject.classByName[fqName];
@@ -259,7 +259,7 @@ export default abstract class MsoObject {
   /**
    * Deletes the object from the server.
    */
-  async delete() {
+  public async delete() {
     if (!this._id) {
       throw new Error(`Object is not registered.`);
     }

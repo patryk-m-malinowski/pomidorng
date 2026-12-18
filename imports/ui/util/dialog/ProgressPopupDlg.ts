@@ -46,35 +46,38 @@ export class ProgressPopupDlg {
   private window?: Window;
 
   private readonly progressService = inject(ProgressPopupService);
-  readonly messages = signal<Array<{ id: number; text: string }>>([]);
+  protected readonly messages = signal<Array<{ id: number; text: string }>>([]);
   private _isOpen = false;
 
   constructor() {
     this.progressService.registerHost(this);
   }
 
-  ngOnDestroy(): void {
+  /**
+   * Interface implementation.
+   */
+  public ngOnDestroy(): void {
     this.progressService.unregisterHost(this);
   }
 
-  addMessage(taskId: number, message: string): void {
+  public addMessage(taskId: number, message: string): void {
     this.messages.update((msgs) => [...msgs, { id: taskId, text: message }]);
   }
 
-  removeMessage(taskId: number): void {
+  public removeMessage(taskId: number): void {
     this.messages.update((msgs) => msgs.filter((m) => m.id !== taskId));
   }
 
-  isOpen(): boolean {
+  public isOpen(): boolean {
     return this._isOpen;
   }
 
-  open(): void {
+  public open(): void {
     this._isOpen = true;
     this.window?.open();
   }
 
-  close(): void {
+  public close(): void {
     this._isOpen = false;
     this.window?.close();
   }

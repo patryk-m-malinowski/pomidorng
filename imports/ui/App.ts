@@ -50,23 +50,22 @@ import { ProgressPopupDlg } from "./util/dialog/ProgressPopupDlg";
   </div>`,
 })
 export class App implements OnInit, OnDestroy {
-  title = "Angular Meteor App";
-  userService: UserService = inject(UserService);
-  pendingRequestsService: PendingRequestsService = inject(
+  protected readonly userService: UserService = inject(UserService);
+  private readonly pendingRequestsService: PendingRequestsService = inject(
     PendingRequestsService,
   );
   private readonly globalErrorHandler = inject(GlobalErrorHandler);
-  readonly router = inject(Router);
-  readonly isApp = signal(this.router.url.startsWith("/pomidorapp"));
+  private readonly router = inject(Router);
+  protected readonly isApp = signal(this.router.url.startsWith("/pomidorapp"));
   private readonly routerEventsSubscription: Subscription;
 
-  readonly windowPortalService = inject(WindowPortalService);
+  protected readonly windowPortalService = inject(WindowPortalService);
 
   @ViewChild(OfflineDlg)
-  offlineDlg!: OfflineDlg;
+  protected offlineDlg!: OfflineDlg;
 
   @ViewChild(GlobalErrorDlg)
-  errorDlg!: GlobalErrorDlg;
+  protected errorDlg!: GlobalErrorDlg;
 
   private errorShown = false;
 
@@ -108,13 +107,13 @@ export class App implements OnInit, OnDestroy {
     });
   }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     window.addEventListener("unhandledrejection", this.rejectionHandler);
     window.addEventListener("error", this.errorHandler);
     GlobalErrorHandler.listener = this.showError;
   }
 
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     window.removeEventListener("unhandledrejection", this.rejectionHandler);
     window.removeEventListener("error", this.errorHandler);
     GlobalErrorHandler.listener = undefined;

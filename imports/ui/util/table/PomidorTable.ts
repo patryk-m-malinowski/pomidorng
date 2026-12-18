@@ -34,24 +34,26 @@ import {
 })
 export class Column {
   /** A unique ID for this column. */
-  readonly id = input.required<string>();
+  public readonly id = input.required<string>();
   /** Title of the column displayed in the header. */
-  readonly title = input.required<string>();
+  public readonly title = input.required<string>();
   /** Whether this column is sortable. */
-  readonly sortable = input(false);
+  public readonly sortable = input(false);
   /**
    * Only relevant when sortable is true.
    * Returns a number indicating the order of the two rows.
    * If omitted, the text of the cells is compared.
    * Arguments are the IDs of the rows to compare.
    */
-  readonly comparator = input<((a: string, b: string) => number) | undefined>();
+  public readonly comparator = input<
+    ((a: string, b: string) => number) | undefined
+  >();
   /** Initial column width. */
-  readonly width = input<number | string | undefined>();
+  public readonly width = input<number | string | undefined>();
   /** Minimum width in pixels respected by resize. */
-  readonly minWidth = input<number | undefined>();
+  public readonly minWidth = input<number | undefined>();
   /** Maximum width in pixels respected by resize. */
-  readonly maxWidth = input<number | undefined>();
+  public readonly maxWidth = input<number | undefined>();
 }
 
 /**
@@ -63,7 +65,7 @@ export class Column {
   template: "",
 })
 export class Columns {
-  readonly columns = contentChildren(Column);
+  public readonly columns = contentChildren(Column);
 }
 
 /**
@@ -76,10 +78,10 @@ export class Columns {
 })
 export class Row {
   /** A unique ID for this row. Used to identify the row when it is selected. */
-  readonly id = input.required<string>();
+  public readonly id = input.required<string>();
 
   @ViewChild("content", { static: true })
-  readonly content!: TemplateRef<unknown>;
+  public readonly content!: TemplateRef<unknown>;
 }
 
 interface SortState {
@@ -139,11 +141,13 @@ export class PomidorTable {
   private readonly el = inject<ElementRef<HTMLElement>>(ElementRef);
 
   /** The IDs of the rows that are currently selected. */
-  readonly selection = input<string[]>([]);
-  readonly selectionMode = input<"none" | "single" | "multiple">("single");
-  readonly resizeable = input(false);
+  public readonly selection = input<string[]>([]);
+  public readonly selectionMode = input<"none" | "single" | "multiple">(
+    "single",
+  );
+  public readonly resizeable = input(false);
   /** Emitted when the selection is changed by the user. */
-  readonly selectionChange = output<string[]>();
+  public readonly selectionChange = output<string[]>();
 
   private readonly columnsGroup = contentChildren(Columns);
   private readonly rows = contentChildren(Row, { descendants: true });
@@ -151,11 +155,11 @@ export class PomidorTable {
   private readonly sortState = signal<SortState | null>(null);
   private readonly columnWidths = signal<Record<string, number>>({});
 
-  readonly columns = computed(() =>
+  protected readonly columns = computed(() =>
     this.columnsGroup().flatMap((group) => group.columns()),
   );
 
-  readonly visibleRows = computed(() => {
+  protected readonly visibleRows = computed(() => {
     const rows = this.rows();
     const sort = this.sortState();
     const column = sort && this.columns().find((c) => c.id() === sort.columnId);
@@ -186,21 +190,21 @@ export class PomidorTable {
     return tr?.children[columnIndex]?.textContent?.trim() ?? "";
   }
 
-  isSelected(row: Row): boolean {
+  protected isSelected(row: Row): boolean {
     return this.selection().includes(row.id());
   }
 
-  widthOf(column: Column): number | string | undefined {
+  protected widthOf(column: Column): number | string | undefined {
     return this.columnWidths()[column.id()] ?? column.width();
   }
 
-  sortMarker(column: Column): string {
+  protected sortMarker(column: Column): string {
     const sort = this.sortState();
     if (sort?.columnId !== column.id()) return "";
     return sort.direction === "asc" ? " ▲" : " ▼";
   }
 
-  onHeaderClick(column: Column): void {
+  protected onHeaderClick(column: Column): void {
     if (!column.sortable()) return;
     this.sortState.update((prev) => {
       if (!prev || prev.columnId !== column.id()) {
@@ -213,7 +217,7 @@ export class PomidorTable {
     });
   }
 
-  onRowClick(row: Row): void {
+  protected onRowClick(row: Row): void {
     const mode = this.selectionMode();
     if (mode === "none") return;
 
@@ -230,7 +234,7 @@ export class PomidorTable {
     this.selectionChange.emit(next);
   }
 
-  startResize(column: Column, event: MouseEvent): void {
+  protected startResize(column: Column, event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
 

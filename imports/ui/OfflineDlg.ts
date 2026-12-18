@@ -19,11 +19,11 @@ export class OfflineDlg {
   @ViewChild(Window)
   private window?: Window;
 
-  open(): void {
+  public open(): void {
     this.window?.open();
   }
 
-  close(): void {
+  public close(): void {
     this.window?.close();
   }
 }

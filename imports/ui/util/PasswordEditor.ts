@@ -56,52 +56,64 @@ import { MatIconModule, MatIcon } from "@angular/material/icon";
   ],
 })
 export class PasswordEditor implements ControlValueAccessor {
-  @Input() id = "";
-  @Input() name = "";
-  @Input() autocomplete = "";
-  @Input() required = true;
-  @Input() maxLength?: number = 32;
-  @Input() tabIndex: number | null = 0;
-  @Input() set value(v: string) {
+  @Input() public id = "";
+  @Input() public name = "";
+  @Input() public autocomplete = "";
+  @Input() public required = true;
+  @Input() public maxLength?: number = 32;
+  @Input() public tabIndex: number | null = 0;
+  @Input() public set value(v: string) {
     this.currentValue.set(v ?? "");
   }
-  get value(): string {
+  public get value(): string {
     return this.currentValue();
   }
-  @Input() placeholder = "";
+  @Input() public placeholder = "";
 
-  @Output() valueChange = new EventEmitter<string>();
+  @Output() public valueChange = new EventEmitter<string>();
 
-  readonly isVisible = signal(false);
-  readonly currentValue = signal("");
+  protected readonly isVisible = signal(false);
+  protected readonly currentValue = signal("");
 
-  private onChange: (value: string) => void = () => {};
-  onTouched: () => void = () => {};
+  private onChange: (value: string) => void = () => {}; //!todo no callbacks!
+  protected onTouched: () => void = () => {};
 
-  writeValue(value: string | null): void {
+  /**
+   * Interface implementation
+   */
+  public writeValue(value: string | null): void {
     this.currentValue.set(value ?? "");
   }
 
-  registerOnChange(fn: (value: string) => void): void {
+  /**
+   * Interface implementation
+   */
+  public registerOnChange(fn: (value: string) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: () => void): void {
+  /**
+   * Interface implementation
+   */
+  public registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
 
-  setDisabledState(): void {
+  /**
+   * Interface implementation
+   */
+  public setDisabledState(): void {
     // Intentionally left blank; this editor is not used in a disabled state.
   }
 
-  handleInput(event: Event): void {
+  protected handleInput(event: Event): void {
     const target = event.target as HTMLInputElement;
     this.currentValue.set(target.value);
     this.onChange(target.value);
     this.valueChange.emit(target.value);
   }
 
-  toggleVisibility(): void {
+  protected toggleVisibility(): void {
     this.isVisible.update((v) => !v);
   }
 }

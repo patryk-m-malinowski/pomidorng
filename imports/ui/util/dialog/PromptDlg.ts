@@ -31,16 +31,16 @@ import { SubmittableDlg } from "./SubmittableDlg";
   `,
 })
 export class PromptDlg {
-  @Input() maxLength?: number;
+  @Input() public maxLength?: number;
 
   @ViewChild(SubmittableDlg)
   private dialog?: SubmittableDlg<string>;
 
-  readonly title = signal("Prompt");
-  readonly message = signal("Enter a value:");
-  readonly value = signal("");
+  protected readonly title = signal("Prompt");
+  protected readonly message = signal("Enter a value:");
+  protected readonly value = signal("");
 
-  open(
+  public open(
     title: string,
     message: string,
     defaultValue?: string,
@@ -51,11 +51,11 @@ export class PromptDlg {
     return this.dialog?.open() ?? Promise.resolve(null);
   }
 
-  onCancel(): void {
+  protected onCancel(): void {
     this.dialog?.submit(null);
   }
 
-  onSubmit(event: Event): void {
+  protected onSubmit(event: Event): void {
     event.preventDefault();
     this.dialog?.submit(this.value());
   }

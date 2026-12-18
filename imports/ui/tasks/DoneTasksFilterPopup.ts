@@ -96,8 +96,8 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
   `,
 })
 export class DoneTasksFilterPopup {
-  @Input({ required: true }) defaultFilter!: DoneTasksFilter;
-  @Output() openClicked = new EventEmitter<void>();
+  @Input({ required: true }) public defaultFilter!: DoneTasksFilter;
+  @Output() public openClicked = new EventEmitter<void>();
 
   protected readonly open = signal(false);
   protected readonly value = signal<DoneTasksFilter | null>(null);
@@ -111,7 +111,7 @@ export class DoneTasksFilterPopup {
     return this.openPromise.promise;
   }
 
-  protected submit(value: DoneTasksFilter | null): void {
+  private submit(value: DoneTasksFilter | null): void {
     if (!this.openPromise) {
       throw new Error("No open promise. This means dialog is not open.");
     }

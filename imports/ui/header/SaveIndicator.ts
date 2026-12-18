@@ -23,5 +23,5 @@ import PendingRequestsService from "#pomidor/client/PendingRequestsService";
   `,
 })
 export class SaveIndicator {
-  readonly methodCallState = inject(PendingRequestsService);
+  protected readonly methodCallState = inject(PendingRequestsService);
 }

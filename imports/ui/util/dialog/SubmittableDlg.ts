@@ -12,21 +12,21 @@ import { Window } from "./Window";
   `,
 })
 export class SubmittableDlg<T = unknown> {
-  @Input() title = "";
+  @Input() public title = "";
 
   @ViewChild(Window)
   private window?: Window;
 
   private resolveOpen: ((result: T | null) => void) | null = null;
 
-  open(): Promise<T | null> {
+  public open(): Promise<T | null> {
     this.window!.open();
     return new Promise<T | null>((resolve) => {
       this.resolveOpen = resolve;
     });
   }
 
-  submit(result: T | null): void {
+  public submit(result: T | null): void {
     if (!this.resolveOpen) {
       throw new Error("Dialog is not open.");
     }
@@ -37,7 +37,7 @@ export class SubmittableDlg<T = unknown> {
     this.window?.close();
   }
 
-  onWindowClose(): void {
+  public onWindowClose(): void {
     if (this.resolveOpen) {
       this.submit(null);
     }

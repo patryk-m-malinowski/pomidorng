@@ -97,7 +97,7 @@ import { Router, RouterLink } from "@angular/router";
 export class PrivacyPolicy {
   constructor(private router: Router) {}
 
-  goBack() {
+  protected goBack() {
     history.back();
   }
 }

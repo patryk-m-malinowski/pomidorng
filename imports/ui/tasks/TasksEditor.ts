@@ -134,43 +134,45 @@ import {
   `,
 })
 export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
-  readonly DEFAULT_DONE_FILTER = {
+  protected readonly DEFAULT_DONE_FILTER = {
     doneFrom: new Date(dates.addDays(new Date(), -30)),
     doneTo: dates.makeEndOfDay(new Date()),
     limit: 50,
   };
   private tracker: Tracker.Computation | null = null;
 
-  readonly tasksService = inject(TasksService)!;
-  readonly dialogsApi = inject(CommonDialogsService)!;
-  readonly userService = inject(UserService)!;
-  readonly progressPopupService = inject(ProgressPopupService)!;
+  protected readonly tasksService = inject(TasksService)!;
+  protected readonly dialogsApi = inject(CommonDialogsService)!;
+  protected readonly userService = inject(UserService)!;
+  protected readonly progressPopupService = inject(ProgressPopupService)!;
 
   @ViewChild("editTaskDlg")
   private editTaskDlg!: EditTaskDlg;
 
-  doneFilterPopup: Signal<DoneTasksFilterPopup> =
+  protected readonly doneFilterPopup: Signal<DoneTasksFilterPopup> =
     viewChild.required(DoneTasksFilterPopup);
 
-  readonly loading = signal(true);
-  readonly searchQuery = signal("");
-  readonly tasks = signal<Task[]>([]);
-  readonly doneTasksFilter = signal<DoneTasksFilter>(this.DEFAULT_DONE_FILTER);
-  readonly filter: Signal<TasksFilter> = computed(() => {
+  protected readonly loading = signal(true);
+  protected readonly searchQuery = signal("");
+  protected readonly tasks = signal<Task[]>([]);
+  protected readonly doneTasksFilter = signal<DoneTasksFilter>(
+    this.DEFAULT_DONE_FILTER,
+  );
+  protected readonly filter: Signal<TasksFilter> = computed(() => {
     return {
       doneFilter: this.doneTasksFilter(),
       textMatch: this.searchQuery(),
     };
   });
 
-  readonly tasksTodo: Signal<Task[]> = computed(() => {
+  protected readonly tasksTodo: Signal<Task[]> = computed(() => {
     return this.tasks().filter((task: Task) => task.status === "todo");
   });
 
-  readonly tasksInProgress = computed(() =>
+  protected readonly tasksInProgress = computed(() =>
     this.tasks().filter((task: Task) => task.status === "inProgress"),
   );
-  readonly tasksDone = computed(() => {
+  protected readonly tasksDone = computed(() => {
     let tasks = this.tasks().filter((task: Task) => task.status === "done");
     tasks.sort((a, b) => {
       const aDate = new Date(a.completedAt || 0).getTime();
@@ -180,7 +182,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     return tasks;
   });
 
-  readonly doneTasksFilterLabel: Signal<string> = computed(() => {
+  protected readonly doneTasksFilterLabel: Signal<string> = computed(() => {
     const filter = this.doneTasksFilter();
 
     const getRange = () => {
@@ -231,11 +233,11 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     });
   }
 
-  async openEditTask(task: Task): Promise<void> {
+  protected async openEditTask(task: Task): Promise<void> {
     await this.tasksService.editDlg.open("edit", task);
   }
 
-  async deleteTask(task: Task): Promise<void> {
+  protected async deleteTask(task: Task): Promise<void> {
     if (task.status === "done") {
       const userInput = await this.dialogsApi.showPrompt(
         "Delete task",
@@ -266,15 +268,15 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     task.delete();
   }
 
-  onDoneTasksFilterApplied(filter: DoneTasksFilter): void {
+  protected onDoneTasksFilterApplied(filter: DoneTasksFilter): void {
     this.doneTasksFilter.set(filter);
   }
 
-  clearSearch(): void {
+  protected clearSearch(): void {
     this.searchQuery.set("");
   }
 
-  async createTask(): Promise<void> {
+  protected async createTask(): Promise<void> {
     let task = new Task();
     const okPressed = await this.tasksService.editDlg.open("new", task);
     if (okPressed) {
@@ -284,10 +286,16 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     }
   }
 
-  ngAfterViewInit(): void {
+  /**
+   * Interface implementation
+   */
+  public ngAfterViewInit(): void {
     this.tasksService.registerHost(this.editTaskDlg);
   }
-  ngOnInit(): void {
+  /**
+   * Interface implementation
+   */
+  public ngOnInit(): void {
     this.tracker = Tracker.autorun(async () => {
       let handle = Meteor.subscribe("pomidor.tasks.Task", this.filter());
       const pojos = tasksCollection.find({}).fetch() as ServerPojo[];
@@ -297,14 +305,17 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
       );
     });
   }
-  ngOnDestroy(): void {
+  /**
+   * Interface implementation
+   */
+  public ngOnDestroy(): void {
     if (this.tracker) {
       this.tracker.stop();
       this.tracker = null;
     }
   }
 
-  async onDoneFilterClicked(): Promise<void> {
+  protected async onDoneFilterClicked(): Promise<void> {
     const filter = await this.doneFilterPopup().show(this.doneTasksFilter());
     if (filter) {
       this.doneTasksFilter.set(filter);

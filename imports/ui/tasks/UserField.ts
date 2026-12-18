@@ -29,16 +29,16 @@ import { asyncComputedSignal } from "../../client/util/asyncComputedSignal";
   `,
 })
 export class UserField {
-  readonly userId = input.required<string>();
-  readonly showIcon = input(true);
-  readonly className = input("");
+  protected readonly userId = input.required<string>();
+  protected readonly showIcon = input(true);
+  protected readonly className = input("");
 
-  readonly user = asyncComputedSignal<string, ServerPojo | null>(
+  protected readonly user = asyncComputedSignal<string, ServerPojo | null>(
     this.userId,
     async (id) => (await pomidorUsers.findOneAsync(id)) ?? null,
   );
 
-  readonly color = computed(() => idToColor(this.userId()));
+  protected readonly color = computed(() => idToColor(this.userId()));
 }
 
 function idToColor(id: string): string {

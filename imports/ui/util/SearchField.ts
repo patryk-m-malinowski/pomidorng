@@ -42,28 +42,28 @@ import { MatIcon } from "@angular/material/icon";
   `,
 })
 export class SearchField {
-  @Input() value = "";
-  @Input() placeholder = "";
+  @Input() public value = "";
+  @Input() public placeholder = "";
 
-  @Output() valueChange = new EventEmitter<string>();
-  @Output() search = new EventEmitter<string>();
-  @Output() clear = new EventEmitter<void>();
+  @Output() public valueChange = new EventEmitter<string>();
+  @Output() public search = new EventEmitter<string>();
+  @Output() public clear = new EventEmitter<void>();
 
-  onValueChanged(nextValue: string): void {
+  protected onValueChanged(nextValue: string): void {
     this.value = nextValue;
     this.valueChange.emit(nextValue);
   }
 
-  onEnter(event: Event): void {
+  protected onEnter(event: Event): void {
     event.preventDefault();
     this.emitSearch();
   }
 
-  emitSearch(): void {
+  protected emitSearch(): void {
     this.search.emit(this.value);
   }
 
-  emitClear(): void {
+  protected emitClear(): void {
     this.value = "";
     this.valueChange.emit("");
     this.clear.emit();

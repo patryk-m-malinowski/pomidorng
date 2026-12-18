@@ -14,29 +14,29 @@ import {
   template: "<ng-content></ng-content>",
 })
 export class StackPage {
-  @Input() id = "";
+  @Input() public id = "";
 
-  readonly visible = signal(false);
+  public readonly visible = signal(false);
 
-  @HostBinding("style.gridArea") readonly gridArea = "1 / 1";
+  @HostBinding("style.gridArea") private readonly gridArea = "1 / 1";
 
   @HostBinding("style.opacity")
-  get opacity(): string {
+  protected get opacity(): string {
     return this.visible() ? "1" : "0";
   }
 
   @HostBinding("style.pointerEvents")
-  get pointerEvents(): string {
+  protected get pointerEvents(): string {
     return this.visible() ? "auto" : "none";
   }
 
   @HostBinding("style.zIndex")
-  get zIndex(): string {
+  protected get zIndex(): string {
     return this.visible() ? "1" : "0";
   }
 
   @HostBinding("attr.aria-hidden")
-  get ariaHidden(): string | null {
+  protected get ariaHidden(): string | null {
     return this.visible() ? null : "true";
   }
 }
@@ -51,12 +51,12 @@ export class StackPage {
   `,
 })
 export class StackLayout implements AfterContentChecked {
-  @Input() selection: string | null = null;
+  @Input() private selection: string | null = null;
 
   @ContentChildren(StackPage)
-  pages!: QueryList<StackPage>;
+  private pages!: QueryList<StackPage>;
 
-  ngAfterContentChecked(): void {
+  public ngAfterContentChecked(): void {
     this.pages.forEach((page) => {
       page.visible.set(page.id === this.selection);
     });

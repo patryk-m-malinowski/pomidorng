@@ -125,13 +125,13 @@ export class EditTaskDlg {
   @ViewChild(SubmittableDlg)
   private dialog!: SubmittableDlg<boolean>;
 
-  readonly TASKS_CONSTANTS = TASKS_CONSTANTS;
+  protected readonly TASKS_CONSTANTS = TASKS_CONSTANTS;
 
-  readonly mode = signal<EditTaskDlgMode>("edit");
-  readonly task = signal<Task | null>(null);
-  readonly error = signal("");
+  protected readonly mode = signal<EditTaskDlgMode>("edit");
+  protected readonly task = signal<Task | null>(null);
+  protected readonly error = signal("");
 
-  async open(mode: EditTaskDlgMode, task: Task): Promise<boolean> {
+  public async open(mode: EditTaskDlgMode, task: Task): Promise<boolean> {
     this.error.set("");
     this.task.set(task);
     this.mode.set(mode);
@@ -140,14 +140,14 @@ export class EditTaskDlg {
     return !!result;
   }
 
-  async selectUser(task: Task): Promise<void> {
+  protected async selectUser(task: Task): Promise<void> {
     const userId = await this.selectUserDlg.open();
     if (userId) {
       task.assignedTo = userId;
     }
   }
 
-  onDlgButton(btn: ButtonKind): void {
+  protected onDlgButton(btn: ButtonKind): void {
     if (btn === "cancel") {
       this.dialog.submit(false);
       return;

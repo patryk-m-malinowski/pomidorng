@@ -4,9 +4,9 @@ import { ErrorHandler, Injectable } from "@angular/core";
   providedIn: "root",
 })
 export class GlobalErrorHandler implements ErrorHandler {
-  static listener?: (error: unknown) => void;
+  public static listener?: (error: unknown) => void;
 
-  handleError(error: unknown): void {
+  public handleError(error: unknown): void {
     console.error("" + error + (error instanceof Error ? error.stack : ""));
     //@ts-ignore
     window.pomidorGlobalError = error;

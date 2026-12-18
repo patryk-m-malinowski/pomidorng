@@ -63,3 +63,8 @@ function f1() {
   foo.updateFromServer(); //assume updateFromServer may update this object
 }
 ```
+
+### Access modifiers
+
+- TypeScript access modifiers (public/private/protected) are mandatory, because it's important that the programmer thinks about these things consciously.
+-

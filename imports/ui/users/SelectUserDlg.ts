@@ -40,12 +40,15 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
 })
 export class SelectUserDlg implements OnInit, OnDestroy {
   @ViewChild(SubmittableDlg, { static: true })
-  dialog!: SubmittableDlg<string>;
+  protected dialog!: SubmittableDlg<string>;
 
-  readonly users = signal<PomidorUser[]>([]);
+  protected readonly users = signal<PomidorUser[]>([]);
   private tracker: Tracker.Computation | null = null;
 
-  ngOnInit(): void {
+  /**
+   * Interface implementation
+   */
+  public ngOnInit(): void {
     this.tracker = Tracker.autorun(() => {
       const handle = Meteor.subscribe("pomidor.users.PomidorUser");
       const pojos = pomidorUsers.find({}).fetch() as unknown as ServerPojo[];
@@ -57,14 +60,14 @@ export class SelectUserDlg implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     this.tracker?.stop();
   }
 
   /**
    * @returns The selected user ID, or null if cancelled.
    */
-  open(): Promise<string | null> {
+  public open(): Promise<string | null> {
     return this.dialog.open();
   }
 }

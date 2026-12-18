@@ -51,24 +51,27 @@ export class CommonDialogs implements AfterViewInit, OnDestroy {
   @ViewChild("infoDlg")
   private infoDlg?: CommonDlg;
 
-  ngAfterViewInit(): void {
+  public ngAfterViewInit(): void {
     this.dialogsService.registerHost(this);
   }
 
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     this.dialogsService.unregisterHost(this);
   }
 
-  async showConfirmation(title: string, message: string): Promise<boolean> {
+  public async showConfirmation(
+    title: string,
+    message: string,
+  ): Promise<boolean> {
     const button = await this.confirmDlg!.open(title, message);
     return button === "yes";
   }
 
-  async showError(title: string, message: string): Promise<void> {
+  public async showError(title: string, message: string): Promise<void> {
     await this.errorDlg!.open(title, message);
   }
 
-  async showPrompt(
+  public async showPrompt(
     title: string,
     message: string,
     defaultValue?: string,
@@ -76,7 +79,7 @@ export class CommonDialogs implements AfterViewInit, OnDestroy {
     return this.promptDlg!.open(title, message, defaultValue) ?? null;
   }
 
-  async showInfo(title: string, message: string): Promise<void> {
+  public async showInfo(title: string, message: string): Promise<void> {
     await this.infoDlg!.open(title, message);
   }
 }

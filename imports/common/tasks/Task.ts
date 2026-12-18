@@ -7,16 +7,16 @@ import MsoObject from "#pomidor/mso/MsoObject";
 export class Task extends MsoObject {
   //ID of user who created the task
   @MsoObject.Property({ init: null })
-  declare createdBy: string;
+  declare public createdBy: string;
   //ID of user who is assigned to the task
   @MsoObject.Property({ init: null })
-  declare assignedTo: string | null;
+  declare public assignedTo: string | null;
   @MsoObject.Property({ init: "" })
-  declare title: string;
+  declare public title: string;
   @MsoObject.Property({ init: "" })
-  declare description: string;
+  declare public description: string;
   @MsoObject.Property({ init: "todo" })
-  declare status: "todo" | "inProgress" | "done";
+  declare public status: "todo" | "inProgress" | "done";
   @MsoObject.Property({ init: null })
-  declare completedAt: Date | null;
+  declare public completedAt: Date | null;
 }

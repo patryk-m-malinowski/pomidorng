@@ -41,14 +41,14 @@ export type ButtonKind = keyof typeof BUTTON_INFOS;
   `,
 })
 export class DialogButtons {
-  @Input() show?: ButtonKind[] | string;
-  @Output() press = new EventEmitter<ButtonKind>();
-  @Output() cancel = new EventEmitter<void>();
+  @Input() public show?: ButtonKind[] | string;
+  @Output() public press = new EventEmitter<ButtonKind>();
+  @Output() public cancel = new EventEmitter<void>();
 
-  readonly BUTTON_INFOS = BUTTON_INFOS;
-  readonly BUTTON_IDS = BUTTON_IDS;
+  protected readonly BUTTON_INFOS = BUTTON_INFOS;
+  protected readonly BUTTON_IDS = BUTTON_IDS;
 
-  get normalizedShow(): ButtonKind[] {
+  protected get normalizedShow(): ButtonKind[] {
     if (!this.show) {
       return ["ok", "cancel"];
     }
@@ -64,7 +64,7 @@ export class DialogButtons {
     return this.show.filter((btn): btn is ButtonKind => btn in BUTTON_INFOS);
   }
 
-  onClick(btn: ButtonKind): void {
+  protected onClick(btn: ButtonKind): void {
     this.press.emit(btn);
     if (btn === "cancel") {
       this.cancel.emit();
