@@ -49,9 +49,7 @@ import {
   template: `
     <div class="p-1.5 h-full">
       <div class="flex flex-col gap-1.5 h-full">
-        <div
-          class="com-patrykmalinowski-avocado-toolbar flex items-center gap-1.5"
-        >
+        <div class="avocado-toolbar flex items-center gap-1.5">
           <div class="w-full max-w-sm flex-none">
             <pomidor-search-field
               placeholder="Search tasks"

@@ -92,22 +92,17 @@ import { StackLayout, StackPage } from "./util/StackLayout";
 
           <pomidor-stack-layout [selection]="errorMessage()">
             <pomidor-stack-page id="username-taken">
-              <p
-                class="com-patrykmalinowski-avocado-error-message"
-                data-testid="error-username"
-              >
+              <p class="avocado-error-message" data-testid="error-username">
                 The username is already taken. Please choose a different one.
               </p>
             </pomidor-stack-page>
             <pomidor-stack-page id="passwords-do-not-match">
-              <p class="com-patrykmalinowski-avocado-error-message">
-                Passwords do not match.
-              </p>
+              <p class="avocado-error-message">Passwords do not match.</p>
             </pomidor-stack-page>
             <pomidor-stack-page id="account-limit-reached">
               <p
                 data-testid="error-account-limit"
-                class="com-patrykmalinowski-avocado-error-message"
+                class="avocado-error-message"
               >
                 You have reached the limit of {{ accountLimit }} user accounts
                 from your IP address. Please delete some of your accounts in
@@ -115,7 +110,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
               </p>
             </pomidor-stack-page>
             <pomidor-stack-page id="unknown-error">
-              <p class="com-patrykmalinowski-avocado-error-message">
+              <p class="avocado-error-message">
                 An unknown error occurred. Please try again later.
               </p>
             </pomidor-stack-page>
@@ -130,7 +125,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
           </button>
           <button
             type="button"
-            class="com-patrykmalinowski-avocado-button-extra justify-center"
+            class="avocado-button-extra justify-center"
             (click)="openLogin()"
           >
             Login as existing user

@@ -32,9 +32,7 @@ import { ProgressPopupDlg } from "./util/dialog/ProgressPopupDlg";
     GlobalErrorDlg,
     ProgressPopupDlg,
   ],
-  template: ` <div
-    class="com-patrykmalinowski-avocado-web-app flex flex-col h-screen w-screen"
-  >
+  template: ` <div class="avocado-web-app flex flex-col h-screen w-screen">
     <pomidor-header
       [username]="userService.user()?.username ?? null"
       [isApp]="isApp()"

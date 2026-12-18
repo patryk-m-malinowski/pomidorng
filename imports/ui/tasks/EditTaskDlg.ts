@@ -58,7 +58,7 @@ export type EditTaskDlgMode = "new" | "edit";
             </label>
 
             @if (error()) {
-              <p class="com-patrykmalinowski-avocado-error-message">
+              <p class="avocado-error-message">
                 {{ error() }}
               </p>
             }
@@ -86,7 +86,7 @@ export type EditTaskDlgMode = "new" | "edit";
                 }
               </div>
               <button
-                class="com-patrykmalinowski-avocado-inline-button"
+                class="avocado-inline-button"
                 type="button"
                 aria-label="Select User"
                 cursorTooltip="Select User"
@@ -96,7 +96,7 @@ export type EditTaskDlgMode = "new" | "edit";
               </button>
               @if (currentTask.assignedTo) {
                 <button
-                  class="com-patrykmalinowski-avocado-inline-button"
+                  class="avocado-inline-button"
                   type="button"
                   aria-label="Unassign User"
                   cursorTooltip="Unassign User"

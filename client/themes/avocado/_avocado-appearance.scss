@@ -9,7 +9,7 @@
 
 body {
   font-family: avenir;
-  color: var(--avocado-color-text)
+  color: var(--avocado-color-text);
 }
 
 input[type="text"]:read-only,
@@ -30,7 +30,6 @@ textarea {
   @include textfield;
 }
 
-
 //WIDGETS
 button,
 select {
@@ -46,7 +45,6 @@ select {
 button {
   @apply flex items-center gap-1 cursor-pointer;
   height: 30px;
-
 
   &:hover:not(:disabled):not(:active) {
     transition: background-color 0.2s ease;
@@ -82,9 +80,8 @@ input[type="checkbox"] {
   }
 }
 
-
 input[type="checkbox"]:after {
-  content: ' ';
+  content: " ";
   position: relative;
   left: 40%;
   top: 20%;
@@ -110,7 +107,7 @@ fieldset {
     @apply px-1;
   }
 }
-.com-patrykmalinowski-avocado {
+.avocado {
   &-web-app {
     background-color: var(--avocado-color-background);
   }
@@ -180,10 +177,10 @@ fieldset {
     border: 1px solid var(--avocado-color-window-border);
   }
   &-inline-button {
-    @apply p-0.5 border-none;    
+    @apply p-0.5 border-none;
     background: none;
     color: var(--avocado-color-inline-button-text);
-    height: auto;  
+    height: auto;
 
     &:hover:not(:disabled):not(:active) {
       transition: background-color 0.2s ease;

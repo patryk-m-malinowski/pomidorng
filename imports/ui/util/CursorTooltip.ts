@@ -13,11 +13,8 @@ import {
 @Component({
   selector: "pomidor-cursor-tooltip-surface",
   standalone: true,
-  template: `<div class="com-patrykmalinowski-avocado-tooltip">
-    <div
-      class="com-patrykmalinowski-avocado-tooltip__surface px-2 py-1 text-sm"
-      role="tooltip"
-    >
+  template: `<div class="avocado-tooltip">
+    <div class="avocado-tooltip__surface px-2 py-1 text-sm" role="tooltip">
       {{ text() }}
     </div>
   </div>`,

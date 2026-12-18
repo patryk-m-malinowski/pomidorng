@@ -1,5 +1,5 @@
 import { computed, effect, Injectable, signal } from "@angular/core";
-const darkClassName = "com-patrykmalinowski-avocado-dark-theme";
+const darkClassName = "avocado-dark-theme";
 
 /**
  * The options that the user can select.

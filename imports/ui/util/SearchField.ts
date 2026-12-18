@@ -8,16 +8,14 @@ import { MatIcon } from "@angular/material/icon";
   standalone: true,
   imports: [CommonModule, FormsModule, MatIcon],
   template: `
-    <span
-      class="com-patrykmalinowski-avocado-searchfield relative inline-flex w-full items-stretch"
-    >
+    <span class="avocado-searchfield relative inline-flex w-full items-stretch">
       <input
         type="text"
         [placeholder]="placeholder"
         [ngModel]="value"
         (ngModelChange)="onValueChanged($event)"
         (keydown.enter)="onEnter($event)"
-        class="com-patrykmalinowski-avocado-searchfield__field w-full flex-1"
+        class="avocado-searchfield__field w-full flex-1"
       />
 
       <span
@@ -26,7 +24,7 @@ import { MatIcon } from "@angular/material/icon";
         <button
           type="button"
           aria-label="Search"
-          class="com-patrykmalinowski-avocado-searchfield__btn-search"
+          class="avocado-searchfield__btn-search"
           (click)="emitSearch()"
         >
           <mat-icon>search</mat-icon>
@@ -34,7 +32,7 @@ import { MatIcon } from "@angular/material/icon";
         <button
           type="button"
           aria-label="Clear search"
-          class="com-patrykmalinowski-avocado-searchfield__btn-clear"
+          class="avocado-searchfield__btn-clear"
           (click)="emitClear()"
         >
           <mat-icon>close</mat-icon>

@@ -26,13 +26,11 @@ import { WindowPortalService } from "./WindowPortalService";
   },
   template: `
     <ng-template cdkPortal>
-      <div class="com-patrykmalinowski-avocado-window">
-        <div
-          class="com-patrykmalinowski-avocado-window__blocker fixed inset-0 w-full h-full"
-        ></div>
+      <div class="avocado-window">
+        <div class="avocado-window__blocker fixed inset-0 w-full h-full"></div>
         <div
           #windowRoot
-          class="com-patrykmalinowski-avocado-window__window absolute flex flex-col z-1000"
+          class="avocado-window__window absolute flex flex-col z-1000"
           [ngClass]="className"
           [ngStyle]="{
             left: left() + 'px',
@@ -44,13 +42,13 @@ import { WindowPortalService } from "./WindowPortalService";
           (mousedown)="onResizeMouseDown($event)"
         >
           <div
-            class="com-patrykmalinowski-avocado-window__header flex-none"
+            class="avocado-window__header flex-none"
             [style.cursor]="draggable ? 'move' : 'default'"
             (mousedown)="onMouseDownHeader($event)"
           >
             {{ title }}
           </div>
-          <div class="com-patrykmalinowski-avocado-window__content flex-1">
+          <div class="avocado-window__content flex-1">
             <ng-content></ng-content>
           </div>
         </div>
@@ -58,11 +56,11 @@ import { WindowPortalService } from "./WindowPortalService";
     </ng-template>
   `,
   styles: [
-    ".com-patrykmalinowski-avocado-window { position: fixed; inset: 0; z-index: 1000; }",
-    ".com-patrykmalinowski-avocado-window__blocker { background: rgba(0, 0, 0, 0.2); }",
-    ".com-patrykmalinowski-avocado-window__window { position: absolute; overflow: hidden; }",
-    ".com-patrykmalinowski-avocado-window__header { user-select: none; cursor: move; }",
-    ".com-patrykmalinowski-avocado-window__content { overflow: auto; }",
+    ".avocado-window { position: fixed; inset: 0; z-index: 1000; }",
+    ".avocado-window__blocker { background: rgba(0, 0, 0, 0.2); }",
+    ".avocado-window__window { position: absolute; overflow: hidden; }",
+    ".avocado-window__header { user-select: none; cursor: move; }",
+    ".avocado-window__content { overflow: auto; }",
   ],
 })
 export class Window implements AfterViewInit, OnDestroy {

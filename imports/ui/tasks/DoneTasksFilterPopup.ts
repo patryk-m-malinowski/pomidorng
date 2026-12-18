@@ -24,7 +24,7 @@ import { DoneTasksFilter } from "#pomidor/srv/tasks/tasksPublications";
       cdkOverlayOrigin
       #filterOrigin="cdkOverlayOrigin"
       (click)="openClicked.emit()"
-      class="com-patrykmalinowski-avocado-inline-button inline-flex items-center italic gap-0"
+      class="avocado-inline-button inline-flex items-center italic gap-0"
       style="font-size: inherit; color: inherit"
       cursorTooltip="Edit filter"
     >

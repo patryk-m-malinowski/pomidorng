@@ -6,10 +6,10 @@ description: Convention on how to write UI forms (with labels and fields)
 - Use this skill when writing UI forms with fields and labels (like EditTaskDlg.ts).
 
 - For submittable forms (i.e. when we input new data or where there is a submit button):
-  - Use <form ngNativeValidate class="com-patrykmalinowski-pomidor-form">
+  - Use <form ngNativeValidate class="pomidor-form">
   - Use dialog buttons like in example.
 - For non-submittable forms (like when we edit existing data and edits are saved in real-time):
-  - Use <div class="com-patrykmalinowski-pomidor-form">. Don't use <form>.
+  - Use <div class="pomidor-form">. Don't use <form>.
 - For labels and fields, do:
   <label>
   Label text:
@@ -29,7 +29,7 @@ Submittable form example:
 
 <form
   ngNativeValidate
-  class="com-patrykmalinowski-pomidor-form"
+  class="pomidor-form"
   (ngSubmit)="onSubmit()"
 >
   <input
@@ -65,7 +65,7 @@ Submittable form example:
   </label>
   <pom-stack-layout [selection]="errorMessage()">
     <pom-stack-page id="passwords-do-not-match">
-      <p class="com-patrykmalinowski-avocado-error-message">
+      <p class="avocado-error-message">
         Passwords do not match.
       </p>
     </pom-stack-page>
@@ -78,7 +78,7 @@ Submittable form example:
 
 Non-submittable form example:
 
-<div class="com-patrykmalinowski-pomidor-form">
+<div class="pomidor-form">
   <label>
     Title:
     <input
@@ -102,7 +102,7 @@ Non-submittable form example:
 
 @if (error()) {
 
-<p class="com-patrykmalinowski-avocado-error-message">
+<p class="avocado-error-message">
 {{ error() }}
 </p>
 }

@@ -104,7 +104,7 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
 
     <ng-template #toolbarAndTable>
       <div class="h-full min-h-0 flex flex-col gap-1.5 p-1.5">
-        <div class="com-patrykmalinowski-avocado-toolbar">
+        <div class="avocado-toolbar">
           <button [disabled]="!appUser()" (click)="onCreateUserPressed()">
             <mat-icon>add</mat-icon>
             Create User

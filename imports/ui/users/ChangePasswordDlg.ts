@@ -59,9 +59,7 @@ export interface ChangePasswordResult {
         </label>
         <pomidor-stack-layout [selection]="errorMessage()">
           <pomidor-stack-page id="passwords-do-not-match">
-            <p class="com-patrykmalinowski-avocado-error-message">
-              Passwords do not match.
-            </p>
+            <p class="avocado-error-message">Passwords do not match.</p>
           </pomidor-stack-page>
         </pomidor-stack-layout>
         <pomidor-dialog-buttons

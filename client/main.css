@@ -36,7 +36,7 @@
     --avocado-color-window-header: #d44d20;
     --avocado-color-window-header-text: white;
   }
-  body.com-patrykmalinowski-avocado-dark-theme {
+  body.avocado-dark-theme {
     --avocado-color-anchor: #9090ff;
     --avocado-color-background: black;
     --avocado-color-border: white;
@@ -188,48 +188,48 @@
     font-weight: bold;
     @apply px-1;
   }
-  .com-patrykmalinowski-avocado-web-app {
+  .avocado-web-app {
     background-color: var(--avocado-color-background);
   }
-  .com-patrykmalinowski-avocado-window__window {
+  .avocado-window__window {
     border: 1px solid var(--avocado-color-window-border);
     border-radius: 5px;
     overflow: hidden;
   }
-  .com-patrykmalinowski-avocado-window__header {
+  .avocado-window__header {
     @apply p-1.5 pl-2 font-bold;
     color: var(--avocado-color-text-on-window-header);
     background-color: var(--avocado-color-window-header);
   }
-  .com-patrykmalinowski-avocado-window__content {
+  .avocado-window__content {
     @apply p-2 bg-(--avocado-color-background);
   }
-  .com-patrykmalinowski-avocado-window__blocker {
+  .avocado-window__blocker {
     background-color: rgba(0, 0, 0, 0.5);
   }
-  .com-patrykmalinowski-avocado-toolbar {
+  .avocado-toolbar {
     background-color: var(--avocado-color-toolbar);
   }
-  .com-patrykmalinowski-avocado-button-extra {
+  .avocado-button-extra {
     background: var(--avocado-color-button-extra-background);
     color: var(--avocado-color-button-extra-text);
     border: 1px solid var(--avocado-color-button-extra-border);
   }
-  .com-patrykmalinowski-avocado-button-extra:hover:not(:disabled) {
+  .avocado-button-extra:hover:not(:disabled) {
     background-color: var(--avocado-color-button-extra-background-hover);
   }
-  .com-patrykmalinowski-avocado-error-message {
+  .avocado-error-message {
     color: var(--avocado-color-error-message);
   }
-  .com-patrykmalinowski-avocado-searchfield {
+  .avocado-searchfield {
     @apply h-7 p-2 rounded outline outline-(--avocado-color-text-input-border) bg-(--avocado-color-text-input-background) transition-colors focus-within:outline-2 focus-within:outline-(--avocado-color-focus);
     @apply p-0;
   }
-  .com-patrykmalinowski-avocado-searchfield__field {
+  .avocado-searchfield__field {
     @apply m-0 h-full border-0 bg-transparent px-2 pr-14 outline-none focus:outline-none;
     color: var(--avocado-color-text) !important;
   }
-  .com-patrykmalinowski-avocado-searchfield__btn-search, .com-patrykmalinowski-avocado-searchfield__btn-clear {
+  .avocado-searchfield__btn-search, .avocado-searchfield__btn-clear {
     @apply cursor-pointer border-none;
     background: transparent !important;
     padding: 0 !important;
@@ -237,42 +237,42 @@
     @apply text-(--avocado-color-text);
     color: var(--avocado-color-text) !important;
   }
-  .com-patrykmalinowski-avocado-tooltip__surface {
+  .avocado-tooltip__surface {
     background-color: var(--avocado-color-box);
     color: var(--avocado-color-text);
     border: 1px solid var(--avocado-color-window-border);
   }
-  .com-patrykmalinowski-avocado-inline-button {
+  .avocado-inline-button {
     @apply p-0.5 border-none;
     background: none;
     color: var(--avocado-color-inline-button-text);
     height: auto;
   }
-  .com-patrykmalinowski-avocado-inline-button:hover:not(:disabled):not(:active) {
+  .avocado-inline-button:hover:not(:disabled):not(:active) {
     transition: background-color 0.2s ease;
     background-color: var(--avocado-color-inline-button-background-hover);
   }
-  .com-patrykmalinowski-avocado-inline-button:active {
+  .avocado-inline-button:active {
     background-color: var(--avocado-color-inline-button-background-pressed);
   }
-  .com-patrykmalinowski-avocado-inline-button:disabled {
+  .avocado-inline-button:disabled {
     color: var(--avocado-color-inline-button-disabled-text);
     background: none;
   }
   .cdk-overlay-container {
     user-select: none;
   }
-  .com-patrykmalinowski-avocado-web-app {
+  .avocado-web-app {
     height: 100vh;
     width: 100vw;
     user-select: none;
   }
-  .com-patrykmalinowski-avocado-toolbar {
+  .avocado-toolbar {
     @apply flex justify-start items-center flex-wrap gap-0.5 rounded p-1;
   }
 }
 @layer base {
-  body:not(.com-patrykmalinowski-avocado-dark-theme) {
+  body:not(.avocado-dark-theme) {
     --pomidor-color-header: var(--avocado-color-window-header);
     --pomidor-color-header-hover: #e66439;
     --pomidor-color-header-selected: #e17f45;
@@ -281,10 +281,10 @@
     --pomidor-color-separator: #e17f45;
     --pomidor-color-task-box-background: white;
     --pomidor-color-tasks-col-done: #bcecbc;
-    --pomidor-color-tasks-col-inprogress: #F9F4B5;
+    --pomidor-color-tasks-col-inprogress: #f9f4b5;
     --pomidor-color-tasks-col-todo: #fbd2d2;
   }
-  body.com-patrykmalinowski-avocado-dark-theme {
+  body.avocado-dark-theme {
     --pomidor-color-header: var(--avocado-color-window-header);
     --pomidor-color-header-hover: #82503f;
     --pomidor-color-header-selected: #a1573d;

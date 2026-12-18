@@ -17,7 +17,7 @@ import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
     <div class="pomidor-tasks-editor-task-box flex flex-col gap-2.5 p-2">
       <div class="flex">
         <button
-          class="com-patrykmalinowski-avocado-inline-button"
+          class="avocado-inline-button"
           aria-label="Move to left column"
           [disabled]="!user() || task.status === 'todo'"
           cursorTooltip="Move to left column"
@@ -27,7 +27,7 @@ import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
         </button>
 
         <button
-          class="com-patrykmalinowski-avocado-inline-button"
+          class="avocado-inline-button"
           type="button"
           aria-label="Edit task"
           [disabled]="!user()"
@@ -38,7 +38,7 @@ import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
         </button>
 
         <button
-          class="com-patrykmalinowski-avocado-inline-button"
+          class="avocado-inline-button"
           type="button"
           aria-label="Delete Task"
           [disabled]="!user()"
@@ -49,7 +49,7 @@ import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
         </button>
 
         <button
-          class="com-patrykmalinowski-avocado-inline-button"
+          class="avocado-inline-button"
           type="button"
           aria-label="Move to right column"
           [disabled]="!user() || task.status === 'done'"

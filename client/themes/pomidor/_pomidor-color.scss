@@ -1,4 +1,4 @@
-body:not(.com-patrykmalinowski-avocado-dark-theme) {
+body:not(.avocado-dark-theme) {
   --pomidor-color-header: var(--avocado-color-window-header);
   --pomidor-color-header-hover: #e66439;
   --pomidor-color-header-selected: #e17f45;
@@ -7,11 +7,11 @@ body:not(.com-patrykmalinowski-avocado-dark-theme) {
   --pomidor-color-separator: #e17f45;
   --pomidor-color-task-box-background: white;
   --pomidor-color-tasks-col-done: #bcecbc;
-  --pomidor-color-tasks-col-inprogress: #F9F4B5;
+  --pomidor-color-tasks-col-inprogress: #f9f4b5;
   --pomidor-color-tasks-col-todo: #fbd2d2;
 }
 
-body.com-patrykmalinowski-avocado-dark-theme {
+body.avocado-dark-theme {
   --pomidor-color-header: var(--avocado-color-window-header);
   --pomidor-color-header-hover: #82503f;
   --pomidor-color-header-selected: #a1573d;

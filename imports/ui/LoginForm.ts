@@ -101,14 +101,14 @@ import { StackLayout, StackPage } from "./util/StackLayout";
 
               <pomidor-stack-layout [selection]="errorMessage()">
                 <pomidor-stack-page id="invalid-username-password">
-                  <p class="com-patrykmalinowski-avocado-error-message">
+                  <p class="avocado-error-message">
                     The account matching the username and password does not
                     exist. Please make sure you've entered the details
                     correctly.
                   </p>
                 </pomidor-stack-page>
                 <pomidor-stack-page id="unknown-error">
-                  <p class="com-patrykmalinowski-avocado-error-message">
+                  <p class="avocado-error-message">
                     An unknown error occurred. Please try again later.
                   </p>
                 </pomidor-stack-page>
@@ -118,7 +118,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
               <button
                 type="button"
                 data-testid="create-account-button"
-                class="com-patrykmalinowski-avocado-button-extra justify-center"
+                class="avocado-button-extra justify-center"
                 (click)="openRegister()"
               >
                 Create Account

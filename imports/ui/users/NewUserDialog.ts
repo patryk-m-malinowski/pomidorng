@@ -58,12 +58,10 @@ import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
         </label>
         <pomidor-stack-layout [selection]="errorMessage()">
           <pomidor-stack-page id="passwords-do-not-match">
-            <p class="com-patrykmalinowski-avocado-error-message">
-              Passwords do not match.
-            </p>
+            <p class="avocado-error-message">Passwords do not match.</p>
           </pomidor-stack-page>
           <pomidor-stack-page id="username-taken">
-            <p class="com-patrykmalinowski-avocado-error-message">
+            <p class="avocado-error-message">
               The username is already taken. Please choose a different one.
             </p>
           </pomidor-stack-page>

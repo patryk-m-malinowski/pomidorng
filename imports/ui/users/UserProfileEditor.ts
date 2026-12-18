@@ -18,7 +18,7 @@ import { ChangePasswordDlg } from "./ChangePasswordDlg";
   imports: [MatIcon, CursorTooltip, ChangePasswordDlg],
   template: `
     <div class="flex flex-col gap-4">
-      <div class="com-patrykmalinowski-avocado-toolbar">
+      <div class="avocado-toolbar">
         <button type="button" (click)="changePassword()">
           <mat-icon>key</mat-icon>Change Password
         </button>
