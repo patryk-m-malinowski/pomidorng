@@ -204,7 +204,7 @@ export class UsersEditor implements OnInit, OnDestroy {
     () => this.users().find((u) => u._id === this.detailsUserId()) ?? null,
   );
 
-  protected readonly canModifyUser = computed(() => {
+  protected readonly canModifyUser = computed<boolean>(() => {
     const selected = this.selectedUser();
     const app = this.appUser();
     return (

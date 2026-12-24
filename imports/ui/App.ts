@@ -56,7 +56,9 @@ export class App implements OnInit, OnDestroy {
   );
   private readonly globalErrorHandler = inject(GlobalErrorHandler);
   private readonly router = inject(Router);
-  protected readonly isApp = signal(this.router.url.startsWith("/pomidorapp"));
+  protected readonly isApp = signal<boolean>(
+    this.router.url.startsWith("/pomidorapp"),
+  );
   private readonly routerEventsSubscription: Subscription;
 
   protected readonly windowPortalService = inject(WindowPortalService);
@@ -69,7 +71,7 @@ export class App implements OnInit, OnDestroy {
 
   private errorShown = false;
 
-  private readonly showError = (error: unknown) => {
+  private readonly showError = (error: unknown): void => {
     if (this.errorShown) return;
     if (!this.errorDlg) {
       // Dialog view not initialized yet (error during first render)
@@ -80,11 +82,11 @@ export class App implements OnInit, OnDestroy {
     this.errorDlg.open(error ?? "Unknown error");
   };
 
-  private readonly rejectionHandler = (evt: PromiseRejectionEvent) => {
+  private readonly rejectionHandler = (evt: PromiseRejectionEvent): void => {
     this.globalErrorHandler.handleError(evt.reason);
   };
 
-  private readonly errorHandler = (evt: ErrorEvent) => {
+  private readonly errorHandler = (evt: ErrorEvent): void => {
     this.globalErrorHandler.handleError(evt.error ?? evt.message);
   };
 

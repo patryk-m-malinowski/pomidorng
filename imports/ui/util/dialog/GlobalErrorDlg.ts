@@ -37,7 +37,7 @@ import { Window } from "./Window";
   `,
 })
 export class GlobalErrorDlg {
-  protected readonly email = getPomidorSettings().public.developer.email;
+  protected readonly email: string = getPomidorSettings().public.developer.email;
   protected readonly detail = signal("Unknown Error");
 
   @ViewChild(Window)

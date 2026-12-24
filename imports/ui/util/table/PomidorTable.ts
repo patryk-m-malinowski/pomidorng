@@ -155,11 +155,11 @@ export class PomidorTable {
   private readonly sortState = signal<SortState | null>(null);
   private readonly columnWidths = signal<Record<string, number>>({});
 
-  protected readonly columns = computed(() =>
+  protected readonly columns = computed<Column[]>(() =>
     this.columnsGroup().flatMap((group) => group.columns()),
   );
 
-  protected readonly visibleRows = computed(() => {
+  protected readonly visibleRows = computed<readonly Row[]>(() => {
     const rows = this.rows();
     const sort = this.sortState();
     const column = sort && this.columns().find((c) => c.id() === sort.columnId);

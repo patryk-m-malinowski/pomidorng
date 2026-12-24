@@ -148,7 +148,7 @@ export class RegistrationForm {
   protected readonly errorMessage = signal<string | null>(null);
 
   protected readonly usersConstants = USERS_CONSTANTS;
-  protected readonly accountLimit =
+  protected readonly accountLimit: number =
     (Meteor.settings as { public?: { users?: { maxAccountsPerIp?: number } } })
       ?.public?.users?.maxAccountsPerIp ?? 0;
 

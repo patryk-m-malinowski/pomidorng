@@ -169,10 +169,10 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     return this.tasks().filter((task: Task) => task.status === "todo");
   });
 
-  protected readonly tasksInProgress = computed(() =>
+  protected readonly tasksInProgress: Signal<Task[]> = computed(() =>
     this.tasks().filter((task: Task) => task.status === "inProgress"),
   );
-  protected readonly tasksDone = computed(() => {
+  protected readonly tasksDone: Signal<Task[]> = computed(() => {
     let tasks = this.tasks().filter((task: Task) => task.status === "done");
     tasks.sort((a, b) => {
       const aDate = new Date(a.completedAt || 0).getTime();

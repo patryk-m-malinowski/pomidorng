@@ -1,10 +1,18 @@
 import { CommonModule } from "@angular/common";
-import { Component, inject, Input, Output, EventEmitter } from "@angular/core";
+import {
+  Component,
+  inject,
+  Input,
+  Output,
+  EventEmitter,
+  WritableSignal,
+} from "@angular/core";
 import { UserField } from "./UserField";
 import { MatIcon } from "@angular/material/icon";
 import UserService from "../users/UserService";
 
 import type { Task } from "#pomidor/common/tasks/Task";
+import type { PomidorUser } from "#pomidor/common/users/PomidorUser";
 import { CursorTooltip } from "../util/CursorTooltip";
 import CommonDialogsService from "../util/dialog/CommonDialogsService";
 import * as pomidorGlobals from "#pomidor/common/pomidorGlobals";
@@ -95,7 +103,8 @@ export class TaskBox {
   ];
   private readonly dialogsApi = inject(CommonDialogsService);
 
-  protected readonly user = inject(UserService).user;
+  protected readonly user: WritableSignal<PomidorUser | null> =
+    inject(UserService).user;
   protected readonly pomidorGlobals = pomidorGlobals;
 
   protected onMoveLeftPressed(): void {

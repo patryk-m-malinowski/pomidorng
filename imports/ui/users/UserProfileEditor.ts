@@ -1,4 +1,11 @@
-import { Component, computed, inject, input, ViewChild } from "@angular/core";
+import {
+  Component,
+  computed,
+  inject,
+  input,
+  ViewChild,
+  WritableSignal,
+} from "@angular/core";
 import { Router } from "@angular/router";
 import { MatIcon } from "@angular/material/icon";
 import { CursorTooltip } from "#pomidor/ui/util/CursorTooltip";
@@ -71,11 +78,12 @@ export class UserProfileEditor {
 
   private readonly dialogsApi = inject(CommonDialogsService);
   private readonly router = inject(Router);
-  protected readonly currentUser = inject(UserService).user;
+  protected readonly currentUser: WritableSignal<PomidorUser | null> =
+    inject(UserService).user;
 
   @ViewChild(ChangePasswordDlg) private changePasswordDlg!: ChangePasswordDlg;
 
-  protected readonly dateJoined = computed(() =>
+  protected readonly dateJoined = computed<string>(() =>
     dayjs(this.value().createdAt).format("DD/MM/YYYY"),
   );
 

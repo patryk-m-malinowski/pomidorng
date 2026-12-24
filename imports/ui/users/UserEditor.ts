@@ -45,15 +45,15 @@ export class UserEditor {
   protected readonly currentUser: Signal<PomidorUser | null> =
     this.userService.user;
 
-  protected readonly canEditAdmin = computed(() => {
+  protected readonly canEditAdmin = computed<boolean>(() => {
     const current = this.userService.user();
     return !!current && current._id !== this.value()._id && !!current.isAdmin;
   });
-  protected readonly createdAt = computed(() => {
+  protected readonly createdAt = computed<string>(() => {
     const date = this.value().createdAt;
     return date ? formatDate(date) : "";
   });
-  protected readonly lastLogin = computed(() => {
+  protected readonly lastLogin = computed<string>(() => {
     const date = this.value().lastLogin;
     return date ? formatDate(date, true) : "Never";
   });

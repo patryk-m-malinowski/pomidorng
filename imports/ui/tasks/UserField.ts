@@ -38,7 +38,7 @@ export class UserField {
     async (id) => (await pomidorUsers.findOneAsync(id)) ?? null,
   );
 
-  protected readonly color = computed(() => idToColor(this.userId()));
+  protected readonly color = computed<string>(() => idToColor(this.userId()));
 }
 
 function idToColor(id: string): string {
