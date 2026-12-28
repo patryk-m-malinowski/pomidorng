@@ -6,7 +6,7 @@ import { Router } from "@angular/router";
 import UserService from "./users/UserService";
 import { CentralBox } from "./util/CentralBox";
 import { PasswordEditor } from "./util/PasswordEditor";
-import { StackLayout, StackPage } from "./util/StackLayout";
+import { StackContainer, StackPage } from "./util/StackContainer";
 
 @Component({
   selector: "pomidor-login-form",
@@ -15,7 +15,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
     CommonModule,
     FormsModule,
     CentralBox,
-    StackLayout,
+    StackContainer,
     StackPage,
     PasswordEditor,
   ],
@@ -66,7 +66,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
           </label>
         </div>
 
-        <pomidor-stack-layout [selection]="loginMethod()">
+        <pomidor-stack-container [selection]="loginMethod()">
           <pomidor-stack-page id="continue">
             <button
               type="button"
@@ -99,7 +99,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
                 ></pomidor-password-editor>
               </label>
 
-              <pomidor-stack-layout [selection]="errorMessage()">
+              <pomidor-stack-container [selection]="errorMessage()">
                 <pomidor-stack-page id="invalid-username-password">
                   <p class="avocado-error-message">
                     The account matching the username and password does not
@@ -112,7 +112,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
                     An unknown error occurred. Please try again later.
                   </p>
                 </pomidor-stack-page>
-              </pomidor-stack-layout>
+              </pomidor-stack-container>
 
               <button class="justify-center" type="submit">Log In</button>
               <button
@@ -142,7 +142,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
               </button>
             </div>
           </pomidor-stack-page>
-        </pomidor-stack-layout>
+        </pomidor-stack-container>
       </div>
     </pomidor-central-box>
   `,
@@ -157,7 +157,9 @@ export class LoginForm {
   protected readonly username = signal("");
   protected readonly password = signal("");
   protected readonly errorMessage = signal<string | null>(null);
-  protected readonly loginMethod = signal<"continue" | "user" | "guest">("continue");
+  protected readonly loginMethod = signal<"continue" | "user" | "guest">(
+    "continue",
+  );
 
   constructor() {
     effect(() => {

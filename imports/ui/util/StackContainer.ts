@@ -42,7 +42,7 @@ export class StackPage {
 }
 
 @Component({
-  selector: "pomidor-stack-layout",
+  selector: "pomidor-stack-container",
   standalone: true,
   template: `
     <div style="display: grid;">
@@ -50,7 +50,7 @@ export class StackPage {
     </div>
   `,
 })
-export class StackLayout implements AfterContentChecked {
+export class StackContainer implements AfterContentChecked {
   @Input() private selection: string | null = null;
 
   @ContentChildren(StackPage)

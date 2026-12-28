@@ -6,7 +6,7 @@ import { Router } from "@angular/router";
 import { USERS_CONSTANTS } from "#pomidor/common/users/usersConstants";
 import { CentralBox } from "./util/CentralBox";
 import { PasswordEditor } from "./util/PasswordEditor";
-import { StackLayout, StackPage } from "./util/StackLayout";
+import { StackContainer, StackPage } from "./util/StackContainer";
 
 @Component({
   selector: "pomidor-registration-form",
@@ -15,7 +15,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
     CommonModule,
     FormsModule,
     CentralBox,
-    StackLayout,
+    StackContainer,
     StackPage,
     PasswordEditor,
   ],
@@ -90,7 +90,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
             </p>
           </div>
 
-          <pomidor-stack-layout [selection]="errorMessage()">
+          <pomidor-stack-container [selection]="errorMessage()">
             <pomidor-stack-page id="username-taken">
               <p class="avocado-error-message" data-testid="error-username">
                 The username is already taken. Please choose a different one.
@@ -114,7 +114,7 @@ import { StackLayout, StackPage } from "./util/StackLayout";
                 An unknown error occurred. Please try again later.
               </p>
             </pomidor-stack-page>
-          </pomidor-stack-layout>
+          </pomidor-stack-container>
 
           <button
             type="submit"

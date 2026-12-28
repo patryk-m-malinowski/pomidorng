@@ -2,7 +2,7 @@ import { Component, Input, signal, ViewChild } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { PasswordEditor } from "#pomidor/ui/util/PasswordEditor";
 import { DialogButtons } from "#pomidor/ui/util/dialog/DialogButtons";
-import { StackLayout, StackPage } from "#pomidor/ui/util/StackLayout";
+import { StackContainer, StackPage } from "#pomidor/ui/util/StackContainer";
 import { SubmittableDlg } from "#pomidor/ui/util/dialog/SubmittableDlg";
 
 export interface ChangePasswordResult {
@@ -18,7 +18,7 @@ export interface ChangePasswordResult {
     SubmittableDlg,
     DialogButtons,
     PasswordEditor,
-    StackLayout,
+    StackContainer,
     StackPage,
   ],
   template: `
@@ -57,11 +57,11 @@ export interface ChangePasswordResult {
             [(ngModel)]="confirmPassword"
           />
         </label>
-        <pomidor-stack-layout [selection]="errorMessage()">
+        <pomidor-stack-container [selection]="errorMessage()">
           <pomidor-stack-page id="passwords-do-not-match">
             <p class="avocado-error-message">Passwords do not match.</p>
           </pomidor-stack-page>
-        </pomidor-stack-layout>
+        </pomidor-stack-container>
         <pomidor-dialog-buttons
           [show]="['ok', 'cancel']"
           (press)="onDlgButton($event)"
