@@ -58,7 +58,7 @@ import { MatIcon } from "@angular/material/icon";
         min-width: 20px;
         min-height: 20px;
         background-color: white;
-        border: 2px solid #ccc;
+        border: 1px solid #ccc;
         border-radius: 3px;
         cursor: pointer;
         flex-shrink: 0;

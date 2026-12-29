@@ -242,7 +242,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
       const userInput = await this.dialogsApi.showPrompt(
         "Delete task",
         "This task is marked as done. Completed tasks should not be deleted and should be kept in the system for record-keeping purposes. " +
-          "If you really, really believe this task was created in error and should not exist, type the text exactly 'Yes, do as I say!' (without quotes)",
+          "If you really, truly believe this task was created in error and should not exist, type the text exactly 'Yes, do as I say!' (without quotes)",
       );
       if (userInput == null) return;
       if (userInput !== "Yes, do as I say!") {
@@ -252,10 +252,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
         );
         return;
       }
-      void this.dialogsApi.showInfo(
-        "Deletion Successful",
-        "Task deleted successfully",
-      );
+      void this.dialogsApi.showInfo("Delete task", "Task deleted successfully");
     } else {
       const confirm = await this.dialogsApi.showConfirmation(
         "Delete Task",
