@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, effect, inject, signal } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { Meteor } from "meteor/meteor";
-import { Router } from "@angular/router";
+import { Router, RouterLink } from "@angular/router";
 import UserService from "./users/UserService";
 import { CentralBox } from "./util/CentralBox";
 import { PasswordEditor } from "./util/PasswordEditor";
@@ -18,6 +18,7 @@ import { StackContainer, StackPage } from "./util/StackContainer";
     StackContainer,
     StackPage,
     PasswordEditor,
+    RouterLink,
   ],
   template: `
     <pomidor-central-box>
@@ -25,11 +26,7 @@ import { StackContainer, StackPage } from "./util/StackContainer";
         <h2 class="text-center font-bold">Welcome to Pomidor!</h2>
         <p>
           New here? Read the
-          <a
-            href="/introduction"
-            (click)="$event.preventDefault(); openIntroduction()"
-            >introduction</a
-          >.
+          <a routerLink="/introduction">introduction</a>.
         </p>
 
         <div>
@@ -67,7 +64,7 @@ import { StackContainer, StackPage } from "./util/StackContainer";
         </div>
 
         <pomidor-stack-container [selection]="loginMethod()">
-          <pomidor-stack-page id="continue">
+          <pomidor-stack-page id="continue" class="flex flex-col justify-end">
             <button
               type="button"
               (click)="navigateToApp()"
@@ -126,21 +123,22 @@ import { StackContainer, StackPage } from "./util/StackContainer";
             </form>
           </pomidor-stack-page>
 
-          <pomidor-stack-page id="guest">
-            <div class="flex flex-col gap-2">
-              <p>
-                You will be able to view the data but you won't be able to make
-                any changes. If you want to make changes, please create an
-                account (no personal information required).
-              </p>
-              <button
-                type="button"
-                (click)="onGuestLogin()"
-                class="justify-center"
-              >
-                Log In
-              </button>
-            </div>
+          <pomidor-stack-page
+            id="guest"
+            class="flex flex-col gap-2 justify-between"
+          >
+            <p>
+              You will be able to view the data but you won't be able to make
+              any changes. If you want to make changes, please create an account
+              (no personal information required).
+            </p>
+            <button
+              type="button"
+              (click)="onGuestLogin()"
+              class="justify-center"
+            >
+              Log In
+            </button>
           </pomidor-stack-page>
         </pomidor-stack-container>
       </div>
@@ -199,9 +197,5 @@ export class LoginForm {
 
   protected openRegister(): void {
     this.router.navigateByUrl("/register");
-  }
-
-  protected openIntroduction(): void {
-    this.router.navigateByUrl("/introduction");
   }
 }
