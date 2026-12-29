@@ -6,7 +6,7 @@ import "./unit/srv/users/users.test";
 import "./unit/common/util/util.test";
 
 if (Meteor.isServer) {
-  beforeEach(async function () {
+  afterEach(async function () {
     await Promise.all([
       pomidorUsers.removeAsync({}),
       tasksCollection.removeAsync({}),

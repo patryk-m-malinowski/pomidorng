@@ -28,10 +28,6 @@ describe("cleanupOldUsers", function () {
     await tasksCollection.insertAsync({ createdBy: "old1", title: "Task 3" });
     await tasksCollection.insertAsync({ createdBy: "old2", title: "Task 4" }); //
   });
-  afterEach(async function () {
-    await pomidorUsers.removeAsync({});
-    await tasksCollection.removeAsync({});
-  });
   it("Only deletes users past the cutoff date", async function () {
     await cleanup();
     let user = await pomidorUsers.findOneAsync({ username: "new1" });

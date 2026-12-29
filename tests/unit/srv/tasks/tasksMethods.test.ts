@@ -20,7 +20,6 @@ if (Meteor.isServer && Meteor.isTest) {
     });
 
     beforeEach(async function () {
-      await tasksCollection.removeAsync({});
       await pomidorUsers.insertAsync({
         _id: "user1",
         username: "user1",
