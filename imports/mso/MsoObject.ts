@@ -433,6 +433,6 @@ export default abstract class MsoObject {
 /**
  * Make this class globally accessible.
  */
-if (Meteor.isClient) {
+if (!Meteor.isProduction && Meteor.isClient) {
   window.MsoObject = MsoObject;
 }

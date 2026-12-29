@@ -94,8 +94,6 @@ export class Window implements AfterViewInit, OnDestroy {
   protected readonly left = signal(0);
   protected readonly top = signal(0);
 
-  private windowWidth: number | null = null;
-  private windowHeight: number | null = null;
   protected readonly resizeCursor = signal("default");
 
   private dragState: DragState | null = null;
@@ -209,28 +207,16 @@ export class Window implements AfterViewInit, OnDestroy {
     const dx = event.clientX - state.startX;
     const dy = event.clientY - state.startY;
 
-    let newWidth = state.startWidth;
-    let newHeight = state.startHeight;
     let newLeft = state.startLeft;
     let newTop = state.startTop;
 
-    if (state.direction.includes("e")) {
-      newWidth = state.startWidth + dx;
-    }
-    if (state.direction.includes("s")) {
-      newHeight = state.startHeight + dy;
-    }
     if (state.direction.includes("w")) {
-      newWidth = state.startWidth - dx;
       newLeft = state.startLeft + dx;
     }
     if (state.direction.includes("n")) {
-      newHeight = state.startHeight - dy;
       newTop = state.startTop + dy;
     }
 
-    this.windowWidth = newWidth;
-    this.windowHeight = newHeight;
     this.left.set(newLeft);
     this.top.set(newTop);
   };

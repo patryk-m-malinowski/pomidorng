@@ -7,6 +7,7 @@ import { USERS_CONSTANTS } from "#pomidor/common/users/usersConstants";
 import { CentralBox } from "./util/CentralBox";
 import { PasswordEditor } from "./util/PasswordEditor";
 import { StackContainer, StackPage } from "./util/StackContainer";
+import { getPomidorSettings } from "#pomidor/common/getPomidorSettings";
 
 @Component({
   selector: "pomidor-registration-form",
@@ -31,7 +32,7 @@ import { StackContainer, StackPage } from "./util/StackContainer";
               type="text"
               name="username"
               autocomplete="username"
-              [maxLength]="usersConstants.MAX_USERNAME_LENGTH"
+              [maxLength]="USERS_CONSTANTS.MAX_USERNAME_LENGTH"
               required
               [(ngModel)]="username"
             />
@@ -42,7 +43,7 @@ import { StackContainer, StackPage } from "./util/StackContainer";
             <pomidor-password-editor
               name="password"
               autocomplete="current-password"
-              [maxLength]="usersConstants.MAX_PASSWORD_LENGTH"
+              [maxLength]="USERS_CONSTANTS.MAX_PASSWORD_LENGTH"
               [(ngModel)]="password"
             ></pomidor-password-editor>
           </label>
@@ -52,7 +53,7 @@ import { StackContainer, StackPage } from "./util/StackContainer";
             <pomidor-password-editor
               name="confirmPassword"
               autocomplete="current-password"
-              [maxLength]="usersConstants.MAX_PASSWORD_LENGTH"
+              [maxLength]="USERS_CONSTANTS.MAX_PASSWORD_LENGTH"
               [(ngModel)]="confirmPassword"
             ></pomidor-password-editor>
           </label>
@@ -147,10 +148,9 @@ export class RegistrationForm {
   protected readonly acceptedTerms = signal(false);
   protected readonly errorMessage = signal<string | null>(null);
 
-  protected readonly usersConstants = USERS_CONSTANTS;
+  protected readonly USERS_CONSTANTS = USERS_CONSTANTS;
   protected readonly accountLimit: number =
-    (Meteor.settings as { public?: { users?: { maxAccountsPerIp?: number } } })
-      ?.public?.users?.maxAccountsPerIp ?? 0;
+    getPomidorSettings().public?.users?.maxAccountsPerIp ?? 0;
 
   protected async onSubmit(): Promise<void> {
     this.errorMessage.set(null);
