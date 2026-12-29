@@ -4,6 +4,9 @@
 
 Pomidor ('tomato' in Polish) is a to-do list web app which I've originally created for a community farm in North Somerset (UK) to help them manage tasks (weeding, planting seeds, transplanting seeds, etc). The problem that it solved was that when members traveled to the farm to help out in the weekends, they sometimes realized they've had nothing to do, hence they've made a wasted journey. This app made it possible for members to view all tasks from anywhere with internet access on either a desktop or mobile device, so that they knew if there was anything to do before they traveled to the farm. It also provided a centralized place for all the information/notes related to the tasks, eliminating the need for paper notes and confusions over outdated information.
 
+![Pomidor app tasks page](public/screenshots/tasks_edit.png)
+![Pomidor app users page](public/screenshots/users.png)
+
 The community farm is unfortunately no longer open, but I've re-purposed Pomidor as a portfolio project to showcase my skills. This app originally only allowed members of the farm to register and not the general public, but it now I've redesigned it slightly so that anyone can register in order to make it as easy as possible for people to try it out! Registration does not require users to enter their email address or any other personal information, and there aren't even password strength checks (minimum length, special characters, etc). This of course would be deemed bad security practice in a real-life commercial app, but is fine for this. Alternatively, you can also log in as a guest, which allows you to view the data but not make any changes.
 
 In order to save server resources, accounts that have been inactive for over 7 days are automatically deleted along with the tasks they have created.
@@ -29,9 +32,9 @@ This project uses Meteor Server Objects (MSO) (folder `/imports/mso`), which is 
 If you want to run Pomidor locally on your machine, please do the following:
 
 1. Install Meteor (https://docs.meteor.com/about/install.html)
-1. Run `git clone https://github.com/patryk-m-malinowski/pomidorng && cd pomidorng`
-1. Run `meteor npm install`
-1. Run `npm run dev`
+1. `git clone https://github.com/patryk-m-malinowski/pomidorng && cd pomidorng`
+1. `meteor npm install`
+1. `npm run dev`
 
 ## Testing
 
