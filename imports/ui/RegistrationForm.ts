@@ -178,21 +178,21 @@ export class RegistrationForm {
         if (error) {
           this.errorMessage.set("unknown-error");
         } else {
-          window.setTimeout(() => this.navigateToApp(), 100);
+          window.setTimeout(() => void this.navigateToApp(), 100);
         }
       },
     );
   }
 
   private navigateToApp(): void {
-    this.router.navigateByUrl(`/pomidorapp/`);
+    void this.router.navigateByUrl(`/pomidorapp/`);
   }
 
   protected openLogin(): void {
-    this.router.navigateByUrl("/");
+    void this.router.navigateByUrl("/");
   }
 
   protected openPrivacyPolicy(): void {
-    this.router.navigateByUrl("/privacy-policy");
+    void this.router.navigateByUrl("/privacy-policy");
   }
 }

@@ -353,7 +353,12 @@ export default abstract class MsoObject {
         .catch((e) => console.error(e));
       return;
     }
-    Meteor.callAsync(meta.fqName + ".update", this._id, propertyKey, value);
+    void Meteor.callAsync(
+      meta.fqName + ".update",
+      this._id,
+      propertyKey,
+      value,
+    );
   }
 
   private setPropertyFromServer(propertyKey: string, value: any): void {

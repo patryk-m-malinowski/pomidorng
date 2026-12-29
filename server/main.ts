@@ -18,7 +18,7 @@ async function cleanupOldUsersLoop() {
     await new Promise((resolve) => setTimeout(resolve, 60 * 1000));
   }
 }
-cleanupOldUsersLoop();
+void cleanupOldUsersLoop();
 
 Accounts.onLogin((info: { user: ServerPojo }) => {
   pomidorUsers.updateAsync(info.user._id!, { $set: { lastLogin: new Date() } });

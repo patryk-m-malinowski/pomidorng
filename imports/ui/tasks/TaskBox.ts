@@ -108,7 +108,7 @@ export class TaskBox {
   protected readonly pomidorGlobals = pomidorGlobals;
 
   protected onMoveLeftPressed(): void {
-    this.doMoveLeftPressed();
+    void this.doMoveLeftPressed();
   }
 
   private async doMoveLeftPressed(): Promise<void> {

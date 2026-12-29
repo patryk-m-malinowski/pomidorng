@@ -75,6 +75,6 @@ export class Header {
       );
       if (!confirm) return;
     }
-    this.router.navigateByUrl("/");
+    void this.router.navigateByUrl("/");
   }
 }

@@ -123,7 +123,7 @@ export class MainUI implements OnInit, OnDestroy {
         currentPath !== expectedPath &&
         !currentPath.startsWith(expectedPath + "/")
       ) {
-        this.router.navigateByUrl(expectedPath);
+        void this.router.navigateByUrl(expectedPath);
       }
     });
 

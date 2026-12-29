@@ -246,10 +246,13 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
       );
       if (userInput == null) return;
       if (userInput !== "Yes, do as I say!") {
-        this.dialogsApi.showError("Deletion cancelled", "Incorrect text typed");
+        void this.dialogsApi.showError(
+          "Deletion cancelled",
+          "Incorrect text typed",
+        );
         return;
       }
-      this.dialogsApi.showInfo(
+      void this.dialogsApi.showInfo(
         "Deletion Successful",
         "Task deleted successfully",
       );
@@ -265,7 +268,7 @@ export class TasksEditor implements AfterViewInit, OnInit, OnDestroy {
     this.tasks.update((tasks: Task[]) =>
       tasks.filter((existingTask: Task) => existingTask._id !== task._id),
     );
-    task.delete();
+    void task.delete();
   }
 
   protected onDoneTasksFilterApplied(filter: DoneTasksFilter): void {

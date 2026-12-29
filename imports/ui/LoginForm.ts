@@ -168,7 +168,7 @@ export class LoginForm {
 
   protected navigateToApp(): void {
     const page = window.localStorage.getItem("pomidor.selectedPage") ?? "tasks";
-    this.router.navigateByUrl(`/pomidorapp/${page}`);
+    void this.router.navigateByUrl(`/pomidorapp/${page}`);
   }
 
   protected async onSubmit(): Promise<void> {
@@ -196,6 +196,6 @@ export class LoginForm {
   }
 
   protected openRegister(): void {
-    this.router.navigateByUrl("/register");
+    void this.router.navigateByUrl("/register");
   }
 }

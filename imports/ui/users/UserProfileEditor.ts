@@ -97,13 +97,13 @@ export class UserProfileEditor {
           err ? reject(err) : resolve(),
         );
       });
-      this.dialogsApi.showInfo(
+      void this.dialogsApi.showInfo(
         "Password Changed",
         "Your password has been changed successfully.",
       );
     } catch (e: any) {
       if (e.error === 403) {
-        this.dialogsApi.showError(
+        void this.dialogsApi.showError(
           "Failed to change password",
           "Wrong password entered.",
         );
@@ -128,13 +128,13 @@ export class UserProfileEditor {
     )) as { ok?: boolean; error?: string };
 
     if (error == "username-taken") {
-      await this.dialogsApi.showError(
+      await void this.dialogsApi.showError(
         "Failed to change username",
         "This username is already taken. Please choose a different username.",
       );
       void this.changeUsername(newUsername);
     } else {
-      this.dialogsApi.showInfo(
+      void this.dialogsApi.showInfo(
         "Username Changed",
         "Your username has been changed successfully.",
       );
@@ -147,8 +147,11 @@ export class UserProfileEditor {
       "Are you sure you want to delete your account? Your account will be gone forever!",
     );
     if (confirm) {
-      Meteor.callAsync("pomidor.users.PomidorUser.delete", this.value()._id);
-      this.router.navigateByUrl("/");
+      void Meteor.callAsync(
+        "pomidor.users.PomidorUser.delete",
+        this.value()._id,
+      );
+      void this.router.navigateByUrl("/");
     }
   }
 
@@ -159,12 +162,15 @@ export class UserProfileEditor {
     );
     if (choice) {
       Meteor.logout();
-      this.router.navigateByUrl("/");
+      void this.router.navigateByUrl("/");
     }
   }
 
   protected async showConnectionInfo(): Promise<void> {
     const data = await Meteor.callAsync("pomidor.users.getConnectionInfo");
-    this.dialogsApi.showInfo("Connection Info", JSON.stringify(data, null, 2));
+    void this.dialogsApi.showInfo(
+      "Connection Info",
+      JSON.stringify(data, null, 2),
+    );
   }
 }

@@ -271,7 +271,7 @@ export class UsersEditor implements OnInit, OnDestroy {
   }
 
   protected closeDetails(): void {
-    this.router.navigateByUrl("/pomidorapp/users");
+    void this.router.navigateByUrl("/pomidorapp/users");
   }
 
   protected async onCreateUserPressed(): Promise<void> {
