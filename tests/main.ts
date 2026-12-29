@@ -1,9 +1,9 @@
 import { tasksCollection } from "#pomidor/common/tasks/tasksCollection";
 import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import "./unit/mso/mso.test";
-import "./unit/tasks/tasks.test";
-import "./unit/users/users.test";
-import "./unit/util/util.test";
+import "./unit/srv/tasks/tasks.test";
+import "./unit/srv/users/users.test";
+import "./unit/common/util/util.test";
 
 if (Meteor.isServer) {
   beforeEach(async function () {

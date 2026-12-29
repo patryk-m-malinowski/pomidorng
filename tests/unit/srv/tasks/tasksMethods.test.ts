@@ -2,7 +2,7 @@ import { tasksCollection } from "#pomidor/common/tasks/tasksCollection";
 import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import { assert } from "chai";
 import * as sinon from "sinon";
-import { callMeteorMethod } from "../../util/TestUtil";
+import { callMeteorMethod } from "../../../util/TestUtil";
 import { TASKS_CONSTANTS } from "#pomidor/common/tasks/tasksConstants";
 
 if (Meteor.isServer && Meteor.isTest) {

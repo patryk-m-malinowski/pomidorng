@@ -1,7 +1,7 @@
 import { Meteor } from "meteor/meteor";
 import { assert } from "chai";
 import * as sinon from "sinon";
-import { assertRejects, callMeteorMethod } from "../../util/TestUtil";
+import { assertRejects, callMeteorMethod } from "../../../util/TestUtil";
 import { pomidorUsers } from "#pomidor/common/users/pomidorUsers";
 import {
   getPomidorSettings,
