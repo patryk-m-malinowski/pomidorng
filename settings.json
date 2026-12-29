@@ -1,0 +1,16 @@
+{
+  "proxy": {
+    "knownProxyCount": 0,
+    "useClientIp": false
+  },
+  "public": {
+    "developer": {
+      "fullName": "John Doe",
+      "email": "jdoe@gmail.com",
+      "homepage": "example.com"
+    },
+    "users": {
+      "maxAccountsPerIp": 0
+    }
+  }
+}

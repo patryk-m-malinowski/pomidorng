@@ -18,7 +18,6 @@ public/main.html
 imports-react
 imports/unused/
 .vscode/
-settings.json
 todo.md
 scratchpad
 mongo-playground.js
