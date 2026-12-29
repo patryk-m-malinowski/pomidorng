@@ -2,10 +2,10 @@
   "name": "pomidor",
   "private": true,
   "scripts": {
-    "dev": "meteor run --settings settings.json & (cd client && sass -w .:.)",
+    "dev": "(cd client && sass -w .:.) & meteor run --settings settings.json",
     "test": "meteor test --once --driver-package meteortesting:mocha",
     "test-watch": "TEST_WATCH=1 meteor test --driver-package meteortesting:mocha",
-    "test-app": "TEST_WATCH=1 meteor test --full-app --driver-package meteortesting:mocha --settings settings.json",
+    "test-app": "TEST_WATCH=1 (cd client && sass -w .:.) & meteor test --full-app --driver-package meteortesting:mocha --settings settings.json",
     "visualize": "meteor --production --extra-packages bundle-visualizer",
     "lint": "eslint \"imports/**/*.ts\""
   },

@@ -1,4 +1,5 @@
-export const USERS_CONSTANTS = {
+export default {
+  DELETE_AFTER_DAYS: 7,
   MAX_USERNAME_LENGTH: 32,
   MAX_PASSWORD_LENGTH: 32,
 };

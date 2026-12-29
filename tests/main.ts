@@ -14,8 +14,8 @@ if (Meteor.isServer) {
   });
 }
 
-//This shouldn't be needed because Meteor is supposed to automatically load the main.ts files when Meteor.isAppTest is set to true
-//However, this doesn't seem to work due to a bug in Meteor so we have to do it manually.
+//This shouldn't be needed because Meteor is supposed to automatically load the main.ts files when Meteor.isAppTest is set to true,
+// however this doesn't seem to work right now due to a bug in Meteor so we have to do it manually.
 if (Meteor.isAppTest) {
   if (Meteor.isClient) {
     import("../client/main");
@@ -25,5 +25,4 @@ if (Meteor.isAppTest) {
     import("./integration/mso/mso.test");
     import("./integration/pomidor/pomidor.test");
   }
-} else {
 }
