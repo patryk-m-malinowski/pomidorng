@@ -41,10 +41,24 @@ import { RouterLink } from "@angular/router";
           for over 7 days are automatically deleted along with the tasks they
           have created.
         </p>
-        <h2>The Tasks Manager</h2>
+        <!-- The paragraph below must be identical to the one in README.md #context -->
+        <h2>Concurrency control</h2>
+        <p>
+          Pomidor uses no locking mechanism when it comes to multiple users
+          editing the same piece of information in a field. If a user edits a
+          data field, the change is sent immediately to the server, and then to
+          other users of the app who can then see the change quickly. If two
+          users update the same field at the same time, the latest update wins.
+          There are no 'save' buttons, which makes user experience smoother, but
+          it can cause data loss if someone accidentally deletes text in a
+          field. This is not a major problem in this app though because the
+          fields store relative small amounts of information, and the user can
+          undo in most cases.
+        </p>
+        <h2>Tasks Manager</h2>
         <img
           class="{{ IMG_CLASS }}"
-          src="/screenshots/tasks.png"
+          src="/screenshots/tasks_edit.png"
           alt="Tasks manager"
         />
         <p>
@@ -52,13 +66,6 @@ import { RouterLink } from "@angular/router";
           "Done". When a task is created, it initially appears in the To Do
           column but can be moved left or right by clicking on the left/right
           arrows respectively.
-        </p>
-        <p>
-          The app uses <b>optimistic locking</b>, meaning that any changes you
-          make are immediately saved and seen by other users of this app in
-          real-time. This is very similar to Google Docs and is there to prevent
-          people's data being overwritten when two people edit the same field
-          and then hit the Save button.
         </p>
         <p>
           Like in small teams project management tools, anyone can edit other
@@ -96,12 +103,12 @@ import { RouterLink } from "@angular/router";
           to creating a maximum of 5 accounts, regular or playground users
           combined.
         </p>
-        <h1>Enjoy!</h1>
+        <h1 class="text-center">Enjoy!</h1>
         <a routerLink="/">← Back to Home</a>
       </div>
     </div>
   `,
 })
 export class Introduction {
-  protected readonly IMG_CLASS = "max-w-lg w-full";
+  protected readonly IMG_CLASS = "max-w-lg w-full self-center";
 }
